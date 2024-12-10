@@ -13,12 +13,14 @@ namespace EMA
 {
     public partial class MainWindow : Window
     {
+        private String correo;
         private bool isReadOnlyMode = true; // Estado inicial: Modo Lectura
         private List<string> rutasImagenes; // Lista de rutas de las imágenes
         private int indiceActual; // Índice de la imagen actual
         private List<Festival> festivales;
-        public MainWindow()
+        public MainWindow(String correo)
         {
+            this.correo = correo;
             InitializeComponent();
             ToggleEditMode(false);
             string rutaArchivo = "Festivales.xml";
@@ -660,6 +662,11 @@ namespace EMA
             }
         }
 
+        private void UsuarioBtn_Click(object sender, RoutedEventArgs e)
+        {
+            VentanaUsuario ventanaUsuario = new VentanaUsuario(this.correo);
+            ventanaUsuario.Show();
+        }
     }
 
 }

@@ -1,0 +1,21 @@
+﻿<Window x:Class="EMA.VentanaUsuario"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EMA"
+        mc:Ignorable="d"
+            Height="450" Width="800">
+    <Grid>
+        <TextBox x:Name="txtBoxNombre" IsReadOnly="True" Text="Mónica" HorizontalAlignment="Center" Height="29" Padding="5,0,0,0" Margin="350,0,0,250" TextWrapping="Wrap" VerticalAlignment="Center" VerticalContentAlignment="Center" Width="250" FontFamily="Arial" FontSize="18" BorderThickness="3"/>
+        <TextBox x:Name="txtBoxApellido" IsReadOnly="True" Text="Novillo" HorizontalAlignment="Center" Height="29" Padding="5,0,0,0" Margin="350,0,0,80" TextWrapping="Wrap" VerticalAlignment="Center" VerticalContentAlignment="Center" Width="250" FontFamily="Arial" FontSize="18"  BorderThickness="3"/>
+        <TextBox x:Name="txtBoxCorreo" IsReadOnly="True" Text="monica.novillo@alu.uclm.es" HorizontalAlignment="Center" Height="29" Padding="5,0,0,0" Margin="350,90,0,0" TextWrapping="Wrap" VerticalAlignment="Center" VerticalContentAlignment="Center" Width="250" FontFamily="Arial" FontSize="18"  BorderThickness="3"/>
+        <TextBox x:Name="txtBoxUltimoAcceso" IsReadOnly="True" HorizontalAlignment="Center" Height="29" Padding="5,0,0,0" Margin="350,270,0,0" TextWrapping="Wrap" VerticalAlignment="Center" VerticalContentAlignment="Center" Width="250" FontFamily="Arial" FontSize="18"  BorderThickness="3"/>
+        <Label Content="NOMBRE:" HorizontalAlignment="Center" Margin="200,0,0,315" VerticalAlignment="Center" FontFamily="Comic Sans MS" FontSize="20"/>
+        <Label Content="APELLIDO:" HorizontalAlignment="Center" Margin="215,0,0,145" VerticalAlignment="Center" FontFamily="Comic Sans MS" FontSize="20"/>
+        <Label Content="CORREO ELECTRÓNICO:" HorizontalAlignment="Center" Margin="345,25,0,0" VerticalAlignment="Center" FontFamily="Comic Sans MS" FontSize="20"/>
+        <Label Content="ÚLTIMO ACCESO:" HorizontalAlignment="Center" Margin="285,200,0,0" VerticalAlignment="Center" FontFamily="Comic Sans MS" FontSize="20"/>
+        <Image Source="ImagesIconosUsuario/calendar-icon.jpg" Width="50" Height="50" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="660,265,0,0"/>
+        <Image Source="ImagesIconosUsuario/FotoPerfilMonica.jpeg" HorizontalAlignment="Center" VerticalAlignment="Center" Width="450" Height="450" Margin="0,0,300,0"/>
+    </Grid>
+</Window>
