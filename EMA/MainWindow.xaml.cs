@@ -1,0 +1,665 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Xml.Linq;
+
+namespace EMA
+{
+    public partial class MainWindow : Window
+    {
+        private bool isReadOnlyMode = true; // Estado inicial: Modo Lectura
+        private List<string> rutasImagenes; // Lista de rutas de las imágenes
+        private int indiceActual; // Índice de la imagen actual
+        private List<Festival> festivales;
+        public MainWindow()
+        {
+            InitializeComponent();
+            ToggleEditMode(false);
+            string rutaArchivo = "Festivales.xml";
+            festivales = CargarFestivales(rutaArchivo);
+            FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
+            // Inicializa la lista con las rutas de las imágenes
+           
+        }
+
+        // Método para mostrar la imagen actual
+        private void MostrarImagen(string rutaImagen)
+        {
+            try
+            {
+                // Verifica que la ruta no sea nula ni vacía
+                if (string.IsNullOrEmpty(rutaImagen))
+                {
+                    throw new Exception("La ruta de la imagen está vacía.");
+                }
+
+                // Carga la imagen desde la ruta
+                var uri = new Uri(rutaImagen, UriKind.RelativeOrAbsolute);
+
+                // Muestra la imagen en el control
+                FotoActual.Source = new BitmapImage(uri);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al cargar la imagen: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+
+        private void BtnAnterior_Click(object sender, RoutedEventArgs e)
+        {
+            if (rutasImagenes != null && rutasImagenes.Count > 0)
+            {
+                indiceActual--;
+                if (indiceActual < 0)
+                {
+                    indiceActual = rutasImagenes.Count - 1; // Regresa al final de la lista
+                }
+                MostrarImagen(rutasImagenes[indiceActual]);
+            }
+        }
+
+        private void BtnSiguiente_Click(object sender, RoutedEventArgs e)
+        {
+            if (rutasImagenes != null && rutasImagenes.Count > 0)
+            {
+                indiceActual++;
+                if (indiceActual >= rutasImagenes.Count)
+                {
+                    indiceActual = 0; // Regresa al inicio de la lista
+                }
+                MostrarImagen(rutasImagenes[indiceActual]);
+            }
+        }
+
+        // Método para alternar entre modos de lectura y escritura
+        private void ToggleEditMode(bool isEditMode)
+        {
+            isReadOnlyMode = !isEditMode;
+
+            // Deshabilitar o habilitar todos los controles del TabControl
+            foreach (TabItem tabItem in MainTabControl.Items)
+            {
+                if (tabItem.Content is Panel panel) // Asegúrate de que el contenido sea un contenedor (StackPanel, Grid, etc.)
+                {
+                    ToggleControls(panel, isEditMode);
+                }
+            }
+            EliminarBtn.IsHitTestVisible = isEditMode;
+            ModificarBtn.IsHitTestVisible = isEditMode;
+            AñadirBtn.IsHitTestVisible = isEditMode;
+
+            double opacity = isEditMode ? 1.0 : 0.5;
+            EliminarBtn.Opacity = opacity;
+            ModificarBtn.Opacity = opacity;
+            AñadirBtn.Opacity = opacity;
+        }
+        private void ToggleControls(UIElement element, bool isEnabled)
+        {
+            if (element is Button specificButton &&
+                (specificButton.Name == "btnYoutubeD" || specificButton.Name == "btnInstagramD" || specificButton.Name == "btnXD" ||
+                specificButton.Name == "BtnAnterior" || specificButton.Name == "BtnSiguiente" || specificButton.Name == "btnEnlaceVideoPromocional"))
+            {
+                // Dejar habilitados estos botones específicos
+                specificButton.IsEnabled = true;
+                return;
+            }
+
+            if (element is RadioButton specificRadioButton && 
+                (specificRadioButton.Name == "rbNormal" || specificRadioButton.Name == "rbVIP" )) {
+                specificRadioButton.IsEnabled = true;
+                return;
+            }
+            if (element is TextBox textBox)
+            {
+                textBox.IsReadOnly = !isEnabled;
+            }
+            else if (element is DatePicker datePicker)
+            {
+                datePicker.IsEnabled = isEnabled;
+            }
+            else if (element is ComboBox comboBox)
+            {
+                comboBox.IsEnabled = isEnabled;
+            }
+            else if (element is RadioButton radioButton)
+            {
+                radioButton.IsEnabled = isEnabled;
+            }
+            else if (element is Button button)
+            {
+                button.IsEnabled = isEnabled;
+            }
+            else if (element is Panel panel)
+            {
+                foreach (UIElement child in panel.Children)
+                {
+                    ToggleControls(child, isEnabled);
+                }
+            }
+            else if (element is ContentControl contentControl && contentControl.Content is UIElement content)
+            {
+                // Maneja casos como GroupBox u otros controles que tengan contenido
+                ToggleControls(content, isEnabled);
+            }
+        }
+
+        private void ModoLecturaBtn_Click(object sender, RoutedEventArgs e) => ToggleEditMode(false);
+        private void ModoEscrituraBtn_Click(object sender, RoutedEventArgs e) => ToggleEditMode(true);
+
+        // Método para abrir un enlace en el navegador
+        private void OpenUrl(string url)
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = url,
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"No se pudo abrir el enlace: {url}\nError: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void btnYoutube_Click(object sender, RoutedEventArgs e) => OpenUrl("https://www.youtube.com/");
+        private void btnInstagram_Click(object sender, RoutedEventArgs e) => OpenUrl("https://www.instagram.com/monicaanovillo/");
+        private void btnX_Click(object sender, RoutedEventArgs e) => OpenUrl("https://x.com/moniiiktw");
+
+        // Actualiza las migas de pan dinámicamente
+        private void AddBreadcrumb(string breadcrumbText)
+        {
+            // Eliminar cualquier nivel existente después de "Festival"
+            if (BreadcrumbPanel.Children.Count > 2)
+            {
+                while (BreadcrumbPanel.Children.Count > 3)
+                {
+                    BreadcrumbPanel.Children.RemoveAt(3);
+                }
+            }
+
+            // Añadir el separador " > "
+            var separator = new TextBlock
+            {
+                Text = " > ",
+                FontWeight = FontWeights.Bold,
+                Margin = new Thickness(0, 0, 5, 0)
+            };
+            BreadcrumbPanel.Children.Add(separator);
+
+            // Añadir el nuevo nivel
+            var breadcrumb = new TextBlock
+            {
+                Text = breadcrumbText,
+                FontWeight = FontWeights.Bold,
+                Foreground = Brushes.Blue,
+                Cursor = Cursors.Hand,
+                Margin = new Thickness(0, 0, 5, 0)
+            };
+
+            breadcrumb.MouseDown += Breadcrumb_Click;
+
+            BreadcrumbPanel.Children.Add(breadcrumb);
+        }
+
+        private void Breadcrumb_Click(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is TextBlock breadcrumb)
+            {
+                MessageBox.Show($"Navegaste a: {breadcrumb.Text}");
+            }
+        }
+
+        private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (e.Source is TabControl tabControl)
+            {
+                if (tabControl.SelectedItem == DetallesTI)
+                    AddBreadcrumb("Detalles");
+                else if (tabControl.SelectedItem == ArtistasTI)
+                    AddBreadcrumb("Artistas");
+                else if (tabControl.SelectedItem == EscenariosTI)
+                    AddBreadcrumb("Escenarios");
+            }
+        }
+        private List<Festival> CargarFestivales(string rutaArchivo)
+        {
+            var festivales = new List<Festival>();
+
+            try
+            {
+                var xml = XDocument.Load(rutaArchivo);
+                festivales = xml.Descendants("Festival").Select(festival => new Festival
+                {
+                    Nombre = festival.Element("Nombre")?.Value,
+                    Ubicacion = festival.Element("Ubicacion")?.Value,
+                    Ediciones = festival.Descendants("Edicion").Select(edicion => new Edicion
+                    {
+                        Anio = edicion.Element("Anio")?.Value,
+                        FechaInicio = DateTime.Parse(edicion.Element("FechaInicio")?.Value),
+                        FechaFin = DateTime.Parse(edicion.Element("FechaFin")?.Value),
+                        Estado = edicion.Element("Estado")?.Value,
+                        PrecioVIP = decimal.Parse(edicion.Element("PrecioVIP")?.Value),
+                        PrecioNormal = decimal.Parse(edicion.Element("PrecioNormal")?.Value),
+                        VideoPromocional = edicion.Element("VideoPromocional")?.Value,
+                        Galeria = edicion.Element("Galeria")?.Elements("Imagen").Select(img => img.Value).ToList(),
+                        Patrocinadores = edicion.Element("Patrocinadores")?.Elements("Imagen").Select(img => img.Value).ToList()
+                    }).ToList()
+                }).ToList();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al cargar el XML: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+
+            return festivales;
+        }
+
+        private void FestivalLstB_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (FestivalLstB.SelectedItem != null)
+            {
+                string nombreFestival = FestivalLstB.SelectedItem.ToString();
+                var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == nombreFestival);
+
+                if (festivalSeleccionado != null)
+                {
+                    // Llenar el ListBox de ediciones con los años
+                    EdicionLstB.ItemsSource = festivalSeleccionado.Ediciones.Select(ed => ed.Anio).ToList();
+                }
+            }
+        }
+        private void EdicionLstB_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (FestivalLstB.SelectedItem != null && EdicionLstB.SelectedItem != null)
+            {
+                string nombreFestival = FestivalLstB.SelectedItem.ToString();
+                string anioEdicion = EdicionLstB.SelectedItem.ToString();
+
+                var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == nombreFestival);
+                var edicionSeleccionada = festivalSeleccionado?.Ediciones.FirstOrDefault(ed => ed.Anio == anioEdicion);
+
+                if (edicionSeleccionada != null)
+                {
+                    // Mostrar datos de la edición seleccionada
+                    txtNombre.Text = festivalSeleccionado.Nombre;
+                    txtUbicacion.Text = festivalSeleccionado.Ubicacion;
+                    dpFechaInicio.SelectedDate = edicionSeleccionada.FechaInicio;
+                    dpFechaFin.SelectedDate = edicionSeleccionada.FechaFin;
+
+                    // Mostrar el estado del concierto marcando el RadioButton correspondiente
+                    MarcarEstado(edicionSeleccionada.Estado);
+
+                    // Establecer un precio inicial dependiendo del tipo de entrada seleccionado
+                    ActualizarPrecioEntrada(edicionSeleccionada);
+
+                    // Cargar las rutas de la galería de imágenes desde el XML
+                    rutasImagenes = edicionSeleccionada.Galeria;
+                    if (rutasImagenes != null && rutasImagenes.Count > 0)
+                    {
+                        indiceActual = 0;
+                        MostrarImagen(rutasImagenes[indiceActual]);
+                    }
+                    else
+                    {
+                        FotoActual.Source = null; // Limpia la imagen si no hay rutas
+                    }
+
+                    // Cargar el enlace del video promocional
+                    btnEnlaceVideoPromocional.Tag = edicionSeleccionada.VideoPromocional;
+
+                    // Mostrar patrocinadores
+                    MostrarPatrocinadores(edicionSeleccionada.Patrocinadores);
+                }
+            }
+        }
+
+
+        private void MarcarEstado(string estado)
+        {
+            // Desmarca todos los RadioButtons
+            rbPlaneado.IsChecked = false;
+            rbPasado.IsChecked = false;
+            rbCancelado.IsChecked = false;
+
+            // Marca el RadioButton correspondiente
+            switch (estado)
+            {
+                case "Planeado":
+                    rbPlaneado.IsChecked = true;
+                    break;
+                case "Pasado":
+                    rbPasado.IsChecked = true;
+                    break;
+                case "Cancelado":
+                    rbCancelado.IsChecked = true;
+                    break;
+                default:
+                    MessageBox.Show("Estado desconocido en el XML.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    break;
+            }
+        }
+
+
+        private void TipoEntrada_Checked(object sender, RoutedEventArgs e)
+        {
+            if (FestivalLstB.SelectedItem != null && EdicionLstB.SelectedItem != null)
+            {
+                string nombreFestival = FestivalLstB.SelectedItem.ToString();
+                string anioEdicion = EdicionLstB.SelectedItem.ToString();
+
+                var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == nombreFestival);
+                var edicionSeleccionada = festivalSeleccionado?.Ediciones.FirstOrDefault(ed => ed.Anio == anioEdicion);
+
+                if (edicionSeleccionada != null)
+                {
+                    // Actualizar el precio de la entrada dependiendo del tipo seleccionado
+                    ActualizarPrecioEntrada(edicionSeleccionada);
+                }
+            }
+        }
+
+        private void ActualizarPrecioEntrada(Edicion edicionSeleccionada)
+        {
+            if (rbVIP.IsChecked == true)
+            {
+                txtPrecioEntrada.Text = $"{edicionSeleccionada.PrecioVIP:C}"; 
+            }
+            else if (rbNormal.IsChecked == true)
+            {
+                txtPrecioEntrada.Text = $"{edicionSeleccionada.PrecioNormal:C}";
+            }
+        }
+
+        private void btnEnlaceVideoPromocional_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (btnEnlaceVideoPromocional.Tag is string url && !string.IsNullOrEmpty(url))
+                {
+                    // Abre la URL en el navegador predeterminado
+                    Process.Start(new ProcessStartInfo
+                    {
+                        FileName = url,
+                        UseShellExecute = true
+                    });
+                }
+                else
+                {
+                    MessageBox.Show("No hay un enlace promocional válido.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al abrir el enlace: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void EliminarBtn_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Verifica si hay un festival seleccionado
+                if (FestivalLstB.SelectedItem != null)
+                {
+                    string nombreFestival = FestivalLstB.SelectedItem.ToString();
+                    var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == nombreFestival);
+
+                    if (festivalSeleccionado != null)
+                    {
+                        // Si hay una edición seleccionada, elimina solo la edición
+                        if (EdicionLstB.SelectedItem != null)
+                        {
+                            string anioEdicion = EdicionLstB.SelectedItem.ToString();
+                            var edicionSeleccionada = festivalSeleccionado.Ediciones.FirstOrDefault(ed => ed.Anio == anioEdicion);
+
+                            if (edicionSeleccionada != null)
+                            {
+                                // Elimina la edición de la lista
+                                festivalSeleccionado.Ediciones.Remove(edicionSeleccionada);
+
+                                // Actualiza la lista de ediciones en el ListBox
+                                EdicionLstB.ItemsSource = festivalSeleccionado.Ediciones.Select(ed => ed.Anio).ToList();
+                                MessageBox.Show($"Edición {anioEdicion} eliminada correctamente.", "Eliminación Exitosa", MessageBoxButton.OK, MessageBoxImage.Information);
+                            }
+                        }
+                        else
+                        {
+                            // Si no hay una edición seleccionada, elimina todo el festival
+                            festivales.Remove(festivalSeleccionado);
+
+                            // Actualiza la lista de festivales en el ListBox
+                            FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
+                            EdicionLstB.ItemsSource = null; // Limpia la lista de ediciones
+                            MessageBox.Show($"Festival {nombreFestival} eliminado correctamente.", "Eliminación Exitosa", MessageBoxButton.OK, MessageBoxImage.Information);
+                        }
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Selecciona un festival o edición para eliminar.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al eliminar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void InsertarBtn_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Validar entrada del usuario
+                if (!ValidarEntrada())
+                {
+                    MessageBox.Show("Por favor, completa todos los campos antes de insertar.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                string festivalNombre = txtNombre.Text;
+                string anioEdicion = dpFechaInicio.SelectedDate?.Year.ToString();
+
+                if (FestivalYaExiste(festivalNombre))
+                {
+                    // Añadir nueva edición si el festival ya existe
+                    AgregarEdicionAFestival(festivalNombre, anioEdicion);
+                }
+                else
+                {
+                    // Crear un nuevo festival si no existe
+                    CrearNuevoFestival();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al insertar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private bool ValidarEntrada()
+        {
+            return !string.IsNullOrEmpty(txtNombre.Text) &&
+                   dpFechaInicio.SelectedDate.HasValue &&
+                   dpFechaFin.SelectedDate.HasValue &&
+                   (rbPlaneado.IsChecked == true || rbPasado.IsChecked == true || rbCancelado.IsChecked == true);
+        }
+
+        private bool FestivalYaExiste(string nombreFestival)
+        {
+            return festivales.Any(f => f.Nombre == nombreFestival);
+        }
+
+        private void AgregarEdicionAFestival(string nombreFestival, string anioEdicion)
+        {
+            var festival = festivales.FirstOrDefault(f => f.Nombre == nombreFestival);
+            if (festival == null) return;
+
+            if (festival.Ediciones.Any(e => e.Anio == anioEdicion))
+            {
+                MessageBox.Show($"El festival '{nombreFestival}' ya tiene una edición registrada para el año {anioEdicion}.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            // Crear y añadir nueva edición
+            var nuevaEdicion = CrearEdicionDesdeFormulario();
+            festival.Ediciones.Add(nuevaEdicion);
+
+            // Actualizar ListBox si es el festival seleccionado
+            if (FestivalLstB.SelectedItem?.ToString() == nombreFestival)
+            {
+                EdicionLstB.ItemsSource = festival.Ediciones.Select(e => e.Anio).ToList();
+            }
+
+            MessageBox.Show($"Edición del año {anioEdicion} añadida correctamente al festival '{nombreFestival}'.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void CrearNuevoFestival()
+        {
+            var nuevoFestival = new Festival
+            {
+                Nombre = txtNombre.Text,
+                Ubicacion = txtUbicacion.Text,
+                Ediciones = new List<Edicion>
+        {
+            CrearEdicionDesdeFormulario()
+        }
+            };
+
+            festivales.Add(nuevoFestival);
+
+            // Actualizar ListBox de festivales
+            FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
+
+            MessageBox.Show($"Festival '{nuevoFestival.Nombre}' añadido correctamente con su primera edición.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private Edicion CrearEdicionDesdeFormulario()
+        {
+            string estado = rbPlaneado.IsChecked == true ? "Planeado" :
+                            rbPasado.IsChecked == true ? "Pasado" :
+                            "Cancelado";
+
+            return new Edicion
+            {
+                Anio = dpFechaInicio.SelectedDate?.Year.ToString(),
+                FechaInicio = dpFechaInicio.SelectedDate.Value,
+                FechaFin = dpFechaFin.SelectedDate.Value,
+                Estado = estado,
+                PrecioVIP = decimal.TryParse(txtPrecioEntrada.Text, out decimal vip) ? vip : 0,
+                PrecioNormal = decimal.TryParse(txtPrecioEntrada.Text, out decimal normal) ? normal : 0,
+                VideoPromocional = null, // Inicializar sin video
+                Galeria = new List<string>() // Inicializar sin imágenes
+            };
+        }
+
+        private void ModificarBtn_Click(object sender, RoutedEventArgs r)
+        {
+            try
+            {
+                // Verificar que se haya seleccionado un festival
+                if (FestivalLstB.SelectedItem == null)
+                {
+                    MessageBox.Show("Selecciona un festival para modificar.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Obtener el festival seleccionado
+                string nombreFestival = FestivalLstB.SelectedItem.ToString();
+                var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == nombreFestival);
+
+                if (festivalSeleccionado == null)
+                {
+                    MessageBox.Show("El festival seleccionado no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                // Verificar si también se seleccionó una edición
+                if (EdicionLstB.SelectedItem != null)
+                {
+                    string anioEdicion = EdicionLstB.SelectedItem.ToString();
+
+                    if (festivalSeleccionado.Ediciones.FirstOrDefault(e => e.Anio == anioEdicion) == null)
+                    {
+                        MessageBox.Show("La edición seleccionada no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+
+                    // Modificar la edición
+                    ModificarEdicion(festivalSeleccionado, festivalSeleccionado.Ediciones.FirstOrDefault(e => e.Anio == anioEdicion));
+                }
+                else
+                {
+                    // Modificar solo la información del festival
+                    ModificarFestival(festivalSeleccionado);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al modificar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void ModificarFestival(Festival festival)
+        {
+            festival.Nombre = txtNombre.Text;
+            festival.Ubicacion = txtUbicacion.Text;
+
+            // Actualizar el ListBox de festivales si el nombre cambió
+            FestivalLstB.ItemsSource = null;
+            FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
+
+            MessageBox.Show("Información del festival modificada correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void ModificarEdicion(Festival festival, Edicion edicion)
+        {
+            // Validar nueva información
+            DateTime? nuevaFechaInicio = dpFechaInicio.SelectedDate;
+            DateTime? nuevaFechaFin = dpFechaFin.SelectedDate;
+            string nuevoEstado = rbPlaneado.IsChecked == true ? "Planeado" :
+                                 rbPasado.IsChecked == true ? "Pasado" :
+                                 rbCancelado.IsChecked == true ? "Cancelado" : null;
+
+            if (!nuevaFechaInicio.HasValue || !nuevaFechaFin.HasValue || nuevoEstado == null)
+            {
+                MessageBox.Show("Completa todos los campos de la edición antes de modificar.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // Modificar la edición seleccionada
+            edicion.FechaInicio = nuevaFechaInicio.Value;
+            edicion.FechaFin = nuevaFechaFin.Value;
+            edicion.Estado = nuevoEstado;
+            edicion.PrecioVIP = decimal.TryParse(txtPrecioEntrada.Text, out decimal vip) ? vip : edicion.PrecioVIP;
+            edicion.PrecioNormal = decimal.TryParse(txtPrecioEntrada.Text, out decimal normal) ? normal : edicion.PrecioNormal;
+
+            // Actualizar la lista de ediciones en el ListBox
+            EdicionLstB.ItemsSource = null;
+            EdicionLstB.ItemsSource = festival.Ediciones.Select(e => e.Anio).ToList();
+
+            MessageBox.Show("Información de la edición modificada correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        private void MostrarPatrocinadores(List<string> patrocinadores)
+        {
+            if (patrocinadores != null && patrocinadores.Count > 0)
+            {
+                PatrocinadoresControl.ItemsSource = patrocinadores;
+            }
+            else
+            {
+                PatrocinadoresControl.ItemsSource = null; // Limpia el control si no hay patrocinadores
+            }
+        }
+
+    }
+
+}
