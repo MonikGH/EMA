@@ -667,6 +667,17 @@ namespace EMA
             VentanaUsuario ventanaUsuario = new VentanaUsuario(this.correo);
             ventanaUsuario.Show();
         }
+
+        private void OnShowDateTime(object sender, RoutedEventArgs e) // DateTimePicker creado a mano para mayor personalización...
+        {
+            if (datePicker.SelectedDate.HasValue && timePicker.SelectedItem is ComboBoxItem selectedTime)
+            {
+                string timeString = selectedTime.Content.ToString();
+                DateTime selectedDateTime = DateTime.Parse($"{datePicker.SelectedDate.Value.ToShortDateString()} {timeString}");
+                MessageBox.Show($"Fecha y Hora seleccionada: {selectedDateTime}");
+            }
+        }
+
     }
 
 }

@@ -701,8 +701,55 @@
                             </Button.Style>
                         </Button>
                     </StackPanel>
-                    <TextBlock Text="Contenido de Escenarios" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Row="1"/>
-                </Grid>
+					<Grid Grid.Row="1" Margin="10">
+						<GroupBox Header="Lista de Escenarios" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center"
+                        Margin="0,-50,460,0" BorderBrush="Black" BorderThickness="2" Width="200" Height="Auto">
+							<StackPanel>
+								<ListBox>
+									<ListBoxItem>Hola</ListBoxItem>
+								</ListBox>
+							</StackPanel>
+						</GroupBox>
+					</Grid>
+					<StackPanel Grid.Row="1">
+						<GroupBox Header="Detalles Escenario" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center"
+                                  Margin="20,-40,0,0" BorderBrush="Black" BorderThickness="2" Width="250" Padding="10">
+							<StackPanel>
+								<TextBlock Text="Nombre:" FontSize="12" Margin="5,0,0,0"/>
+								<TextBox x:Name="txBoxNombre" FontSize="12" HorizontalAlignment="Right" Width="120" Margin="0,0,10,0"></TextBox>
+
+								<TextBlock Text="AforoMaximo:" FontSize="12" Margin="5,0,0,0"/>
+								<TextBox x:Name="txtBoxAforo" FontSize="12" HorizontalAlignment="Right" Width="120" Margin="0,0,10,0"></TextBox>
+
+								<TextBlock Text="Ubicacion:" FontSize="12" Margin="5,0,0,0"/>
+								<TextBox x:Name="ttBoxUbicaciom" FontSize="12" HorizontalAlignment="Right" Width="120" Height="30" Margin="0,0,10,0"></TextBox>
+							</StackPanel>
+						</GroupBox>
+
+						<StackPanel Orientation="Vertical" Width="160" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="480,-90,0,0">
+							<!-- Selector de Fecha -->
+							<DatePicker x:Name="datePicker" /> <!-- DatePicker personalizado -->
+
+							<!-- Selector de Hora -->
+							<ComboBox x:Name="timePicker" Width="120">
+								<ComboBoxItem Content="00:00" />
+								<ComboBoxItem Content="01:00" />
+								<ComboBoxItem Content="02:00" />
+								<!-- Agregar más horas ya que al haber mas de un escenario, cada uno puede tener un horario distinto -->
+							</ComboBox>
+
+							<!-- Botón para obtener el valor combinado -->
+							<Button Content="Mostrar Fecha y Hora" Click="OnShowDateTime" />
+						</StackPanel>
+					</StackPanel>
+					<!-- Falta aniadir tabla con artista/grupo, dia y hora (una opcion es hacerlo con un datagrid)
+					     falta también los puntos de interes del recinto:
+						 -1. Mapa: ver como queremos el mapa (ver como implementar esto)
+						 -2. Carrusel de fotos: hacer con dos botones como en la pantalla detales o
+						 hacer implementación manual de carruseles mediante ItemsControl y StoryBoard
+						 para que mediante eventos que luego definamos en el .xaml.cs, podamos crear una animacion
+						 intuitiva a modo de anterior imagen y otra a modo de siguiente imagen-->
+				</Grid>
             </TabItem>
         </TabControl>
         <!-- Patrocinadores -->
