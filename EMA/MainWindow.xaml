@@ -130,13 +130,15 @@
 
                     <!-- Definir las columnas -->
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="29*"/>
+                        <ColumnDefinition Width="116*"/>
+                        <ColumnDefinition Width="478*"/>
                         <!-- Una columna principal -->
                     </Grid.ColumnDefinitions>
 
                     <!-- Sección Información -->
                     <GroupBox Header="Información" FontSize="14" Grid.Row="0" Margin="10,0,10,94" Padding="10" 
-              BorderBrush="Black" BorderThickness="2">
+              BorderBrush="Black" BorderThickness="2" Grid.ColumnSpan="3">
                         <StackPanel>
                             <TextBlock Text="Nombre:" FontSize="12"/>
                             <TextBox x:Name="txtNombre" Width="200"/>
@@ -164,7 +166,7 @@
                     </GroupBox>
 
                     <GroupBox Header="Galería de Fotos" FontSize="14" Margin="10,10,10,68" Padding="10"
-          BorderBrush="Black" BorderThickness="2" Grid.Row="1">
+          BorderBrush="Black" BorderThickness="2" Grid.Row="1" Grid.ColumnSpan="3">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="*"/>
@@ -210,7 +212,7 @@
                     </GroupBox>
 
                     <!-- Sección Entrada -->
-                    <GroupBox Header="Entrada" FontSize="14" Margin="10,304,10,10" Padding="10" BorderBrush="#FF030303" BorderThickness="2">
+                    <GroupBox Header="Entrada" FontSize="14" Margin="10,304,10,10" Padding="10" BorderBrush="#FF030303" BorderThickness="2" Grid.ColumnSpan="3">
                         <Grid>
                             <!-- Definir las columnas para organizar los elementos -->
                             <Grid.ColumnDefinitions>
@@ -244,7 +246,7 @@
                         </Grid>
                     </GroupBox>
 
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,30,26,315">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,30,26,315" Grid.Column="2">
                         <!-- Botón de YouTube -->
                         <Button x:Name="btnYoutubeD" MinWidth="32" MinHeight="32" Click="btnYoutube_Click" Height="27" RenderTransformOrigin="0.5,0.5" Width="30">
                             <Button.Style>
@@ -487,7 +489,93 @@
                         </Button>
                     </StackPanel>
                     <TextBlock Text ="Contenido de Artistas" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+                    <Grid Grid.Row="1" Margin="10">
+                        <GroupBox Header="Lista Artistas" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" 
+                        Margin="0,10,460,0" BorderBrush="Black" BorderThickness="2" Width="140" Height="Auto">
+                            <StackPanel>
+                                <ListBox>
+                                    <ListBoxItem>Hola</ListBoxItem>
+                                </ListBox>
+                            </StackPanel>
+                        </GroupBox>
+                    </Grid>
+                    
+                    <StackPanel Grid.Row="1">
+                        <GroupBox Header="Datos Artísticos" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" 
+                                  Margin="-55,10,0,0" BorderBrush="Black" BorderThickness="2" Width="250" Padding="10">
+                            <StackPanel>
+                                <TextBlock Text="Nombre:" FontSize="12" Margin="5,0,0,0"/>
+                                <TextBox x:Name="txtBoxNombre" FontSize="12" HorizontalAlignment="Right" Width="120" Margin="0,0,10,0"></TextBox>
+
+                                <TextBlock Text="Género" FontSize="12" Margin="5,0,0,0"/>
+                                <TextBox x:Name="txtBoxGenero" FontSize="12" HorizontalAlignment="Right" Width="120" Margin="0,0,10,0"></TextBox>
+
+                                <TextBlock Text="Biografía" FontSize="12" Margin="5,0,0,0"/>
+                                <TextBox x:Name="txtBoxBiografía" FontSize="12" HorizontalAlignment="Right" Width="120" Height="30" Margin="0,0,10,0"></TextBox>
+
+                                <TextBlock Text="Contacto" FontSize="12" Margin="5,0,0,0"/>
+                                <TextBox x:Name="txtBoxContacto" FontSize="12" HorizontalAlignment="Right" Width="120" Margin="0,0,10,0"></TextBox>
+
+                                <TextBlock Text="Web Oficial" FontSize="12" Margin="5,0,0,0"/>
+                                <TextBlock FontSize="12" Foreground="Blue" HorizontalAlignment="Right" Margin="0,0,10,0">
+                                    <Hyperlink NavigateUri="https://google.es">
+                                        web_oficial
+                                    </Hyperlink>
+                                </TextBlock>
+
+                                <TextBlock Text="Caché" FontSize="12" Margin="5,0,0,0"/>
+                                <TextBox x:Name="txtBoxCache" FontSize="12" HorizontalAlignment="Right" Width="120" Margin="0,0,10,0"></TextBox>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Detalles Actuación" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" 
+                        Margin="-55,10,0,0" BorderBrush="Black" BorderThickness="2" Width="250" Padding="10">
+                            <StackPanel>
+                                <TextBlock Text="Escenario" FontSize="12" Margin="5,0,0,0"/>
+                                <TextBox x:Name="txtBoxEscenario" FontSize="12" HorizontalAlignment="Right" Width="120" Margin="0,0,10,0"></TextBox>
+
+                                <TextBlock Text="Día" FontSize="12" Margin="5,0,0,0"/>
+                                <DatePicker x:Name="dpDia" Width="100" HorizontalAlignment="Right" Margin="0,0,10,0"></DatePicker>
+
+                                <TextBlock Text="Hora" FontSize="12" Margin="5,0,0,0"/>
+                                <TextBox x:Name="txtBoxHora" FontSize="12" HorizontalAlignment="Right" Width="120" Margin="0,0,10,0"></TextBox>
+
+                                <TextBlock Text="Estado" FontSize="12" Margin="5,0,0,0"/>
+                                <StackPanel>
+                                    <RadioButton x:Name="rbConfirmado" Content="Confirmado" GroupName="Estado" Margin="0,0,10,0" HorizontalAlignment="Right"/>
+                                    <RadioButton x:Name="rbCancelado1" Content="Cancelado" GroupName="Estado" Margin="0,0,19,0" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1">
+                        <GroupBox Header="Datos Personales" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" 
+                        Margin="400,10,0,0" BorderBrush="Black" BorderThickness="2" Width="210" Padding="10">
+                            <Image Source="ImagesArtistas/NatosYWaor.jpg" Margin="5,5,5,5"></Image>
+                        </GroupBox>
+
+                        <GroupBox Header="Detalles Adicionales" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" 
+                        Margin="400,10,0,0" BorderBrush="Black" BorderThickness="2" Width="210" Padding="10">
+                            <StackPanel>
+                                <TextBlock Text="Alojamiento" FontSize="12" Margin="5,0,0,0"></TextBlock>
+                                <TextBox FontSize="12" HorizontalAlignment="Right" Width="100" Margin="0,0,0,0"></TextBox>
+
+                                <TextBlock Text="Peticiones" FontSize="12" Margin="5,0,0,0"></TextBlock>
+
+                                <StackPanel>
+                                    <ListBox>
+                                        
+                                    </ListBox>
+                                </StackPanel>
+                            </StackPanel>
+                            
+                        </GroupBox>
+                    </StackPanel>
+
                 </Grid>
+
             </TabItem>
             <!-- Pestaña Escenarios -->
             <TabItem x:Name="EscenariosTI" Header="Escenarios" FontSize="16" Foreground="#FF2A1C78">

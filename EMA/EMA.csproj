@@ -154,6 +154,7 @@
     <Resource Include="ImagesIconosUsuario\img_iconoayuda.png" />
     <Resource Include="ImagesIconosUsuario\calendar-icon.jpg" />
     <Resource Include="ImagesIconosUsuario\FotoPerfilMonica.jpeg" />
+    <Resource Include="ImagesArtistas\NatosYWaor.jpg" />
     <Content Include="ImagesPatrocinadores\patrocinador2.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
