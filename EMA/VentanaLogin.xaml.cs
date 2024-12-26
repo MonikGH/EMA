@@ -39,26 +39,90 @@ namespace EMA
 
         private void btnIniciarSesion_Click(object sender, RoutedEventArgs e)
         {
+            // Restablecer estilos predeterminados y ocultar mensajes de error
+            this.txtBoxCorreo.ClearValue(Control.BorderBrushProperty);
+            this.txtBoxCorreo.ClearValue(Control.BorderThicknessProperty);
+            this.txtBoxContrasenia.ClearValue(Control.BorderBrushProperty);
+            this.txtBoxContrasenia.ClearValue(Control.BorderThicknessProperty);
+
+            this.lblCorreoError.Visibility = Visibility.Collapsed;
+            this.lblCredencialesError.Visibility = Visibility.Collapsed;
+
             if (checkCredentials())
             {
+                // Credenciales válidas: abrir ventana principal
                 MainWindow mainWindow = new MainWindow(this.txtBoxCorreo.Text);
                 mainWindow.Show();
                 this.Close();
             }
+            else
+            {
+                if (!isEmailValid())
+                {
+                    // Correo no válido
+                    this.txtBoxCorreo.BorderBrush = Brushes.Red;
+                    this.txtBoxCorreo.BorderThickness = new Thickness(2);
+                    this.lblCorreoError.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    // Credenciales incorrectas (correo válido pero contraseña incorrecta)
+                    this.txtBoxCorreo.BorderBrush = Brushes.Red;
+                    this.txtBoxCorreo.BorderThickness = new Thickness(2);
+                    this.txtBoxContrasenia.BorderBrush = Brushes.Red;
+                    this.txtBoxContrasenia.BorderThickness = new Thickness(2);
+                    this.lblCredencialesError.Visibility = Visibility.Visible;
+                }
+            }
+        }
+
+        private bool isEmailValid()
+        {
+            string email = this.txtBoxCorreo.Text;
+            return String.Equals(email, "monica.novillo@alu.uclm.es") ||
+                   String.Equals(email, "elouan.rabaud@alu.uclm.es") ||
+                   String.Equals(email, "alberto.lillo@alu.uclm.es") ||
+                   String.Equals(email, "test");
         }
 
         private bool checkCredentials()
         {
-            bool correct_email = false;
-            bool correct_password = false;
-
-            if(String.Equals(this.txtBoxCorreo.Text, "monica.novillo@alu.uclm.es")
-               || String.Equals(this.txtBoxCorreo.Text, "elouan.rabaud@alu.uclm.es")
-               || String.Equals(this.txtBoxCorreo.Text, "alberto.lillo@alu.uclm.es")
-               || String.Equals(this.txtBoxCorreo.Text, "test")) { correct_email = true; }
-            if(String.Equals(this.txtBoxContrasenia.Text, "ipolab")) { correct_password = true; }
+            bool correct_email = isEmailValid();
+            bool correct_password = String.Equals(this.txtBoxContrasenia.Text, "ipolab");
 
             return correct_email && correct_password;
         }
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                // Invoca manualmente el evento Click del botón
+                btnIniciarSesion_Click(btnIniciarSesion, new RoutedEventArgs());
+            }
+        }
+
+        // Cuando presionas una tecla en el txtBoxCorreo
+        private void txtBoxCorreo_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            // Si se presiona la tecla de flecha hacia abajo (Down)
+            if (e.Key == Key.Down)
+            {
+                // Mover el foco al siguiente TextBox: txtBoxContrasenia
+                txtBoxContrasenia.Focus();
+            }
+        }
+
+        // Cuando presionas una tecla en el txtBoxContrasenia
+        private void txtBoxContrasenia_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            // Si se presiona la tecla de flecha hacia arriba (Up)
+            if (e.Key == Key.Up)
+            {
+                // Mover el foco al anterior TextBox: txtBoxCorreo
+                txtBoxCorreo.Focus();
+            }
+        }
+
     }
 }

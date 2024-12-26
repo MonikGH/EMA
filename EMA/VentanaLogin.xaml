@@ -5,7 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EMA"
         mc:Ignorable="d"
-        Title="Login" Height="650" Width="500" Icon="/ImagesIconosUsuario/img_logomarca.png">
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        KeyDown="Window_KeyDown"
+        Title="Login" Height="444" Width="486" Icon="/ImagesIconosUsuario/icono_EMA.png">
+
     <Grid>
         <!-- Definiciones proporcionales de filas -->
         <Grid.RowDefinitions>
@@ -29,7 +33,7 @@
         <StackPanel Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center">
             <!-- Botón Correo Electrónico -->
             <Button x:Name="btnCorreoElectronico" Width="40" Height="40" BorderBrush="{x:Null}"
-            Click="btnCorreoElectronico_Click" Margin="75, 80, 0, 9">
+            Click="btnCorreoElectronico_Click" Margin="75, 50, 0, 10">
                 <Button.Style>
                     <Style TargetType="Button">
                         <Setter Property="Template">
@@ -68,7 +72,7 @@
 
             <!-- Botón Contraseña -->
             <Button x:Name="btnContraseña" Width="40" Height="40" BorderBrush="{x:Null}"
-            Click="btnContraseña_Click" Margin="75, 15, 0, 9">
+            Click="btnContraseña_Click" Margin="75, 15, 0, -20">
                 <Button.Style>
                     <Style TargetType="Button">
                         <Setter Property="Template">
@@ -115,17 +119,33 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <Label Content="Correo Electrónico" FontFamily="Comic Sans MS" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="30,0,0,0" />
-            <TextBox x:Name="txtBoxCorreo" Grid.Row="1" VerticalAlignment="Center" TextWrapping="Wrap" Margin="30,0,-30,0" />
+            <Label Content="Correo Electrónico" FontFamily="Arial Black" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="30,0,0,0" />
+            <TextBox x:Name="txtBoxCorreo" Grid.Row="1" VerticalAlignment="Center" TextWrapping="Wrap" Margin="30,0,-30,20" PreviewKeyDown="txtBoxCorreo_PreviewKeyDown"/>
 
-            <Label Grid.Row="2" Content="Contraseña" FontFamily="Comic Sans MS" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="30,10,0,10"/>
-            <TextBox x:Name="txtBoxContrasenia" Grid.Row="3" VerticalAlignment="Center" TextWrapping="Wrap" Margin="30,0,-30,0" />
+
+            <Label Grid.Row="2" Content="Contraseña" FontFamily="Arial Black" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="30,10,0,10"/>
+            <TextBox x:Name="txtBoxContrasenia" Grid.Row="3" VerticalAlignment="Center" TextWrapping="Wrap" Margin="30,0,-30,0" PreviewKeyDown="txtBoxContrasenia_PreviewKeyDown"/>
+
+            <Label x:Name="lblCorreoError" Content="El correo electrónico no es correcto"  Margin="27,18,0,43" 
+            Grid.Row="1" FontFamily="Arial Black" 
+            Visibility="Collapsed"
+            Foreground="Red" 
+            FontSize="10" Grid.RowSpan="2"/>
+
+            <Label x:Name="lblCredencialesError" Grid.Column="1" Content="Credenciales Incorrectas" 
+            Margin="27,18,0,43" Grid.Row="1"
+            Visibility="Collapsed"
+            FontFamily="Arial Black"
+            Foreground="Red" 
+            FontSize="10" Grid.RowSpan="2" />
+
         </Grid>
 
         <!-- Botón de iniciar sesión -->
-        <Button x:Name="btnIniciarSesion" Content="Iniciar Sesión" FontFamily="Comic Sans MS" 
-        Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"
-        Width="200" Height="50" Margin="0, 0, 55, 0" Grid.ColumnSpan="2" Click="btnIniciarSesion_Click" />
+        <Button x:Name="btnIniciarSesion" Content="Iniciar Sesión" FontFamily="Arial Black" 
+        Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Top"
+        Width="200" Height="50" Margin="54,43,0,0" Click="btnIniciarSesion_Click" Grid.ColumnSpan="2" />
+
 
     </Grid>
 </Window>

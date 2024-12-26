@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Windows;
@@ -18,6 +19,15 @@ namespace EMA
         private List<string> rutasImagenes; // Lista de rutas de las imágenes
         private int indiceActual; // Índice de la imagen actual
         private List<Festival> festivales;
+
+        // Variables para manejar el arrastre del carrusel de escenarios
+        private bool _isDragging = false;
+        private Point _startPoint;
+        private double _scrollStartOffset;
+
+        // Colección de imágenes para el carrusel
+        public ObservableCollection<string> Images { get; set; }
+
         public MainWindow(String correo)
         {
             this.correo = correo;
@@ -27,7 +37,20 @@ namespace EMA
             festivales = CargarFestivales(rutaArchivo);
             FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
             // Inicializa la lista con las rutas de las imágenes
-           
+            Images = new ObservableCollection<string>
+        {
+            "ImagesPuntosInteres/P_Interes1.png",
+            "ImagesPuntosInteres/P_Interes2.png",
+            "ImagesPuntosInteres/P_Interes3.png",
+            "ImagesPuntosInteres/P_Interes4.png"
+        };
+            // Asignar la colección al ItemsControl
+            ImageCarousel.ItemsSource = Images;
+
+            // Vincular eventos de ratón
+            ImageScrollViewer.PreviewMouseDown += ImageScrollViewer_MouseDown;
+            ImageScrollViewer.PreviewMouseMove += ImageScrollViewer_MouseMove;
+            ImageScrollViewer.PreviewMouseUp += ImageScrollViewer_MouseUp;
         }
 
         // Método para mostrar la imagen actual
@@ -678,6 +701,35 @@ namespace EMA
             }
         }
 
+        // Evento: Se inicia el arrastre
+        private void ImageScrollViewer_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            _isDragging = true;
+            _startPoint = e.GetPosition(ImageScrollViewer);
+            _scrollStartOffset = ImageScrollViewer.HorizontalOffset;
+            ImageScrollViewer.CaptureMouse(); // Captura el ratón
+        }
+
+        // Evento: Se realiza el arrastre
+        private void ImageScrollViewer_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (_isDragging)
+            {
+                // Calcular el desplazamiento
+                Point currentPoint = e.GetPosition(ImageScrollViewer);
+                double delta = _startPoint.X - currentPoint.X;
+
+                // Actualizar el desplazamiento del ScrollViewer
+                ImageScrollViewer.ScrollToHorizontalOffset(_scrollStartOffset + delta);
+            }
+        }
+
+        // Evento: Se detiene el arrastre
+        private void ImageScrollViewer_MouseUp(object sender, MouseButtonEventArgs e)
+        {
+            _isDragging = false;
+            ImageScrollViewer.ReleaseMouseCapture(); // Liberar el ratón
+        }
     }
 
 }

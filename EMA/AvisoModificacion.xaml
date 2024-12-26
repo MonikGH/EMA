@@ -1,0 +1,98 @@
+﻿<Window x:Class="EMA.AvisoModificacion"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EMA"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        mc:Ignorable="d"
+        Title="AvisoModificacion" 
+        Height="200" 
+        Width="388" 
+        Icon="/ImagesIconosUsuario/img_logomarca.png">
+
+    <!-- Recursos compartidos -->
+    <Window.Resources>
+        <LinearGradientBrush x:Key="Degradado" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FFE1E4E6" Offset="-0.2"/>
+            <GradientStop Color="#FFEAE7EB" Offset="-0.7"/>
+        </LinearGradientBrush>
+
+        <!-- Plantilla para botones con esquinas redondeadas -->
+        <Style x:Key="RoundedButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                            BorderBrush="{TemplateBinding BorderBrush}" 
+                            BorderThickness="{TemplateBinding BorderThickness}" 
+                            CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                        VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="Black" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="Foreground" Value="Black" />
+            <Setter Property="FontFamily" Value="Comic Sans MS" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="52" BorderThickness="8" BorderBrush="Black">
+
+        <Border CornerRadius="35" BorderThickness="20" BorderBrush="{StaticResource Degradado}">
+
+            <Grid Background="{StaticResource Degradado}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <!-- Definir las filas -->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <!-- Espacio para contenido principal -->
+                    <RowDefinition Height="30" />
+                    <!-- Espacio para botones -->
+                </Grid.RowDefinitions>
+
+                <!-- Contenido principal -->
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Label x:Name="lblAvisoM" 
+                   Content="AVISO" 
+                   FontFamily="Arial Black" 
+                   FontSize="20" 
+                   HorizontalAlignment="Center" />
+                    <Label x:Name="lblAvisoModi" 
+                   Width="350" 
+                   FontFamily="Arial Black" 
+                   FontSize="13" 
+                   HorizontalContentAlignment="Center" 
+                   VerticalContentAlignment="Center" RenderTransformOrigin="0.464,0.444" Height="57">
+                        <TextBlock Text="La información previa va a ser modificada. ¿Desea modificar la información?" 
+                       TextWrapping="Wrap" 
+                       TextAlignment="Center" />
+                    </Label>
+                </StackPanel>
+
+                <!-- Botones en la parte inferior -->
+
+                <Button x:Name="btnCancelarAvisoModi" Content="Cancelar" Width="158" Height="32" HorizontalAlignment="Left" Margin="10,0,0,0"
+                    Grid.Row="1" VerticalAlignment="Center"
+                    Foreground="Purple" FontFamily="Arial Black" FontSize="16" BorderBrush="Purple"
+                    BorderThickness="3" Click="btnCancelarAvisoModi_Click" Style="{StaticResource RoundedButtonStyle}"
+                    MouseEnter="btnCancelarAvisoModi_MouseEnter" MouseLeave="btnCancelarAvisoModi_MouseLeave" />
+
+                <Button x:Name="btnAvisoModi" Content="Eliminar" Width="158" Height="32" HorizontalAlignment="Left" Margin="168,0,0,0"
+                    Grid.Row="1" VerticalAlignment="Center"
+                    Foreground="White" FontFamily="Arial Black" Background="Purple"
+                    FontSize="16" BorderBrush="Purple" BorderThickness="3" 
+                    Style="{StaticResource RoundedButtonStyle}" MouseEnter="btnAvisoModi_MouseEnter" MouseLeave="btnAvisoModi_MouseLeave" />
+            </Grid>
+        </Border>
+    </Border>
+</Window>

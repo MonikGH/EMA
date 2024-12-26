@@ -59,11 +59,20 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="AvisoEliminacion.xaml.cs">
+      <DependentUpon>AvisoEliminacion.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AvisoModificacion.xaml.cs">
+      <DependentUpon>AvisoModificacion.xaml</DependentUpon>
+    </Compile>
     <Compile Include="MecanismoDeAyudaContrasenia.xaml.cs">
       <DependentUpon>MecanismoDeAyudaContrasenia.xaml</DependentUpon>
     </Compile>
     <Compile Include="MecanismoDeAyudaCorreoElectronico.xaml.cs">
       <DependentUpon>MecanismoDeAyudaCorreoElectronico.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PruebaCarrusel.xaml.cs">
+      <DependentUpon>PruebaCarrusel.xaml</DependentUpon>
     </Compile>
     <Compile Include="VentanaLogin.xaml.cs">
       <DependentUpon>VentanaLogin.xaml</DependentUpon>
@@ -71,6 +80,14 @@
     <Compile Include="VentanaUsuario.xaml.cs">
       <DependentUpon>VentanaUsuario.xaml</DependentUpon>
     </Compile>
+    <Page Include="AvisoEliminacion.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AvisoModificacion.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -89,6 +106,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="MecanismoDeAyudaCorreoElectronico.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="PruebaCarrusel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -143,6 +164,10 @@
     <Resource Include="ImagesIconosUsuario\icono_EMA.png" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="ImagesPuntosInteres\P_Interes1.png" />
+    <Resource Include="ImagesPuntosInteres\P_Interes2.png" />
+    <Resource Include="ImagesPuntosInteres\P_Interes3.png" />
+    <Resource Include="ImagesPuntosInteres\P_Interes4.png" />
     <Resource Include="ImagesCarteles\cartel1.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
