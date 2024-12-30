@@ -225,7 +225,9 @@
                                         </ControlTemplate>
                                     </Button.Template>
                                 </Button>
+                                
                             </StackPanel>
+                            <Button x:Name="btnCargarImagenCartel" Grid.Row="1"  Content="Cargar Imagen" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="150" Height="25" Click="btnCargarImagenCartel_Click"/>
                         </Grid>
                     </GroupBox>
 
@@ -510,15 +512,15 @@
 
                     <Grid Grid.Row="1" Margin="5">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="2*"/>
-                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="4*"/>
+                            <ColumnDefinition Width="4*"/>
                         </Grid.ColumnDefinitions>
 
                         <GroupBox Header="Lista Artistas" Grid.Row="1" Grid.Column="0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" 
                          BorderBrush="Black" BorderThickness="2" Margin="5,5,10,5">
                             <Grid>
-                                <ListBox FontSize="12">
+                                <ListBox FontSize="12" BorderBrush="Transparent">
 
                                 </ListBox>
                             </Grid>
@@ -623,43 +625,32 @@
                                     <Grid Grid.Row="1">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"/>
-                                            <!-- Fila para el encabezado -->
                                             <RowDefinition Height="Auto"/>
-                                            <!-- Fila para el campo "Nombre/s real/es" -->
                                             <RowDefinition Height="Auto"/>
-                                            <!-- Fila para "Dirección/es" -->
                                             <RowDefinition Height="Auto"/>
-                                            <!-- Fila para "Número/s de teléfono" -->
                                             <RowDefinition Height="Auto"/>
-                                            <!-- Fila para "Correo electrónico/s" -->
                                         </Grid.RowDefinitions>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
-                                            <!-- Una sola columna -->
                                         </Grid.ColumnDefinitions>
 
-                                        <!-- Encabezado -->
                                         <Border Grid.Row="0" BorderBrush="Black" BorderThickness="1" Background="#FF2A1C78">
                                             <Label Content="Nombre/s real/es" VerticalAlignment="Center" HorizontalAlignment="Center" 
                    FontSize="14" Foreground="White" Padding="5"/>
                                         </Border>
 
-                                        <!-- Campo Nombre/s real/es -->
                                         <Border Grid.Row="1" BorderBrush="Black" BorderThickness="1">
                                             <TextBox VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Padding="5"/>
                                         </Border>
 
-                                        <!-- Campo Dirección/es -->
                                         <Border Grid.Row="2" BorderBrush="Black" BorderThickness="1">
                                             <Label Content="Dirección/es" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="12" Padding="5"/>
                                         </Border>
 
-                                        <!-- Campo Número/s de teléfono -->
                                         <Border Grid.Row="3" BorderBrush="Black" BorderThickness="1">
                                             <Label Content="Número/s de teléfono" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="12" Padding="5"/>
                                         </Border>
 
-                                        <!-- Campo Correo electrónico/s -->
                                         <Border Grid.Row="4" BorderBrush="Black" BorderThickness="1">
                                             <Label Content="Correo electrónico/s" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="12" Padding="5"/>
                                         </Border>

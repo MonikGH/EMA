@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -9,6 +10,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Xml.Linq;
+using System.IO;
 
 namespace EMA
 {
@@ -136,8 +138,9 @@ namespace EMA
                 return;
             }
 
-            if (element is RadioButton specificRadioButton && 
-                (specificRadioButton.Name == "rbNormal" || specificRadioButton.Name == "rbVIP" )) {
+            if (element is RadioButton specificRadioButton &&
+                (specificRadioButton.Name == "rbNormal" || specificRadioButton.Name == "rbVIP"))
+            {
                 specificRadioButton.IsEnabled = true;
                 return;
             }
@@ -396,7 +399,7 @@ namespace EMA
         {
             if (rbVIP.IsChecked == true)
             {
-                txtPrecioEntrada.Text = $"{edicionSeleccionada.PrecioVIP:C}"; 
+                txtPrecioEntrada.Text = $"{edicionSeleccionada.PrecioVIP:C}";
             }
             else if (rbNormal.IsChecked == true)
             {
@@ -730,6 +733,57 @@ namespace EMA
             _isDragging = false;
             ImageScrollViewer.ReleaseMouseCapture(); // Liberar el ratón
         }
-    }
 
+        private void btnCargarImagenCartel_Click(object sender, RoutedEventArgs e)
+        {
+            // Crear el cuadro de diálogo para seleccionar el archivo
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                Filter = "Archivos de imagen|*.jpg;*.jpeg;*.png;*.bmp;*.gif|Todos los archivos|*.*"
+            };
+
+            // Abrir el cuadro de diálogo y verificar si se seleccionó un archivo
+            if (openFileDialog.ShowDialog() == true)
+            {
+                try
+                {
+                    // Obtener el nombre del archivo seleccionado
+                    string fileName = Path.GetFileName(openFileDialog.FileName);
+
+                    // Obtener la ruta base del proyecto
+                    string projectDirectory = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.FullName; // Obtiene la raíz del proyecto
+
+                    // Construir la ruta hacia la carpeta 'ImagesCarteles' dentro del proyecto
+                    string destinationDirectory = Path.Combine(projectDirectory, "ImagesCarteles");
+
+                    // Verificar si la carpeta existe, si no, crearla
+                    if (!Directory.Exists(destinationDirectory))
+                    {
+                        Directory.CreateDirectory(destinationDirectory);
+                    }
+
+                    // Ruta completa de destino
+                    string destinationPath = Path.Combine(destinationDirectory, fileName);
+
+                    // Copiar la imagen seleccionada a la carpeta de destino
+                    File.Copy(openFileDialog.FileName, destinationPath, overwrite: true);
+
+                    // Mostrar la imagen recién subida en el control Image
+                    BitmapImage bitmap = new BitmapImage();
+                    bitmap.BeginInit();
+                    bitmap.UriSource = new Uri(destinationPath, UriKind.Absolute);  // Ruta absoluta
+                    bitmap.CacheOption = BitmapCacheOption.OnLoad; // Evita bloquear el archivo
+                    bitmap.EndInit();
+
+                    FotoActual.Source = bitmap;  // Asigna la imagen al control Image
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error al cargar la imagen: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+    }
 }
+
