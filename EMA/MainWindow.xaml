@@ -6,10 +6,12 @@
         xmlns:local="clr-namespace:EMA"
         mc:Ignorable="d"
         Title="EMA" Height="842" Width="949" Icon="ImagesIconosUsuario/icono_EMA.png" ResizeMode="CanResize" FontFamily="Arial Black" SizeToContent="Width" WindowStartupLocation="CenterScreen"
-        MinWidth="806" MinHeight="810">
+        MinWidth="806" MinHeight="810"
+        PreviewMouseDown="Window_PreviewMouseDown">
     <Window.Background>
         <ImageBrush/>
     </Window.Background>
+
     <Grid Opacity="0.995" Height="823">
         <Grid.Effect>
             <DropShadowEffect/>
@@ -147,6 +149,7 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -155,31 +158,149 @@
                                 <!-- Expande los controles dinámicamente -->
                             </Grid.ColumnDefinitions>
 
-                            <Label Content="Nombre:" FontSize="12" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            <TextBox x:Name="txtNombre" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center"/>
+                            <Label Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="1" Content="Contenido de Festivales" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,200,0"/>
 
-                            <Label Content="Fecha Inicio:" FontSize="12" Margin="0,10,0,0" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            <DatePicker x:Name="dpFechaInicio" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center"/>
+                            <!-- Botón de YouTube -->
+                            <Button x:Name="btnYoutubeD" MinWidth="32"  Margin="0,0,90,0"  Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" MinHeight="32" Click="btnYoutube_Click" Height="27" RenderTransformOrigin="0.5,0.5" Width="30">
+                                <Button.Style>
+                                    <Style TargetType="{x:Type Button}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type Button}">
+                                                    <Border Background="{TemplateBinding Background}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <ImageBrush ImageSource="/ImagesIconosUsuario/enlace_Youtube.png"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                                        <Setter Property="RenderTransform">
+                                            <Setter.Value>
+                                                <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Setter Property="Opacity" Value="0.8"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
 
-                            <Label Content="Fecha Fin:" FontSize="12" Margin="0,10,0,0" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            <DatePicker x:Name="dpFechaFin" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center"/>
+                            <!-- Botón de Instagram -->
+                            <Button x:Name="btnInstagramD" MinWidth="32" Margin="0,0,50,0" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" MinHeight="32" Click="btnInstagram_Click" Height="28" Width="25">
+                                <Button.Style>
+                                    <Style TargetType="{x:Type Button}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type Button}">
+                                                    <Border Background="{TemplateBinding Background}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <ImageBrush ImageSource="/ImagesIconosUsuario/enlace_Instagram.png"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                                        <Setter Property="RenderTransform">
+                                            <Setter.Value>
+                                                <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Setter Property="Opacity" Value="0.8"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
 
-                            <Label Content="Ubicación:" FontSize="12" Margin="0,10,0,0" Grid.Row="3" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            <TextBox x:Name="txtUbicacion" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center"/>
+                            <!-- Botón de X -->
+                            <Button x:Name="btnXD" MinWidth="32" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" MinHeight="32" Margin="0,0,10,0" Click="btnX_Click" Height="29" Width="29">
+                                <Button.Style>
+                                    <Style TargetType="{x:Type Button}">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type Button}">
+                                                    <Border Background="{TemplateBinding Background}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <ImageBrush ImageSource="/ImagesIconosUsuario/enlace_X.jpg"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                                        <Setter Property="RenderTransform">
+                                            <Setter.Value>
+                                                <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Setter Property="Opacity" Value="0.8"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
 
-                            <Label Content="Estado:" FontSize="12" Margin="0,10,0,0" Grid.Row="4" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            <StackPanel Orientation="Horizontal" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,0,15">
+                            <Label Content="Nombre:" FontSize="12" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtNombre" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center">
+                            </TextBox>
+
+
+                            <Label Content="Fecha Inicio:" FontSize="12" Margin="0,10,0,0" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            <DatePicker x:Name="dpFechaInicio" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center"/>
+
+                            <Label Content="Fecha Fin:" FontSize="12" Margin="0,10,0,0" Grid.Row="3" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            <DatePicker x:Name="dpFechaFin" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center"/>
+
+                            <Label Content="Ubicación:" FontSize="12" Margin="0,10,0,0" Grid.Row="4" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtUbicacion" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center"/>
+
+                            <Label Content="Estado:" FontSize="12" Margin="0,10,0,0" Grid.Row="5" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            <StackPanel Orientation="Horizontal" Grid.Row="5" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,0,15">
                                 <RadioButton x:Name="rbPlaneado" Content="Planeado" GroupName="Estado"/>
                                 <RadioButton x:Name="rbPasado" Content="Pasado" GroupName="Estado" Margin="5,0,0,0"/>
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" Margin="0,20,0,0">
+                            <StackPanel Orientation="Horizontal" Grid.Row="5" Grid.Column="1" VerticalAlignment="Center" Margin="0,20,0,0">
                                 <RadioButton x:Name="rbCancelado" Content="Cancelado" GroupName="Estado"/>
                                 <RadioButton x:Name="rbAtrasado" Content="Atrasado" GroupName="Estado" Margin="5,0,0,0"/>
                             </StackPanel>
 
-                            <Label Content="Video Promocional:" FontSize="12" Margin="0,10,0,0" Grid.Row="5" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            <Label Content="Video Promocional:" FontSize="12" Margin="0,10,0,0" Grid.Row="6" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             <Button x:Name="btnEnlaceVideoPromocional" Content="Ver Video" Foreground="#FF2A1C78" Click="btnEnlaceVideoPromocional_Click" 
-                Grid.Row="5" Grid.Column="1" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Center"/>
+                Grid.Row="6" Grid.Column="1" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Center"/>
                         </Grid>
                     </GroupBox>
 
@@ -227,7 +348,7 @@
                                 </Button>
                                 
                             </StackPanel>
-                            <Button x:Name="btnCargarImagenCartel" Grid.Row="1"  Content="Cargar Imagen" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="150" Height="25" Click="btnCargarImagenCartel_Click"/>
+                            <Button x:Name="btnCargarImagenCartel" Grid.Row="1"  Content="Cargar Imagen" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="125" Height="25" Click="btnCargarImagenCartel_Click"/>
                         </Grid>
                     </GroupBox>
 
@@ -267,119 +388,7 @@
                     </GroupBox>
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,30,26,315" Grid.Column="2">
-                        <!-- Botón de YouTube -->
-                        <Button x:Name="btnYoutubeD" MinWidth="32" MinHeight="32" Click="btnYoutube_Click" Height="27" RenderTransformOrigin="0.5,0.5" Width="30">
-                            <Button.Style>
-                                <Style TargetType="{x:Type Button}">
-                                    <Setter Property="Template">
-                                        <Setter.Value>
-                                            <ControlTemplate TargetType="{x:Type Button}">
-                                                <Border Background="{TemplateBinding Background}">
-                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                </Border>
-                                            </ControlTemplate>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Setter Property="Background">
-                                        <Setter.Value>
-                                            <ImageBrush ImageSource="/ImagesIconosUsuario/enlace_Youtube.png"/>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
-                                    <Setter Property="RenderTransform">
-                                        <Setter.Value>
-                                            <ScaleTransform ScaleX="1" ScaleY="1"/>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Style.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="RenderTransform">
-                                                <Setter.Value>
-                                                    <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
-                                                </Setter.Value>
-                                            </Setter>
-                                            <Setter Property="Opacity" Value="0.8"/>
-                                        </Trigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                        </Button>
-
-                        <!-- Botón de Instagram -->
-                        <Button x:Name="btnInstagramD" MinWidth="32" MinHeight="32" Margin="5,0,0,0" Click="btnInstagram_Click" Height="28" Width="25">
-                            <Button.Style>
-                                <Style TargetType="{x:Type Button}">
-                                    <Setter Property="Template">
-                                        <Setter.Value>
-                                            <ControlTemplate TargetType="{x:Type Button}">
-                                                <Border Background="{TemplateBinding Background}">
-                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                </Border>
-                                            </ControlTemplate>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Setter Property="Background">
-                                        <Setter.Value>
-                                            <ImageBrush ImageSource="/ImagesIconosUsuario/enlace_Instagram.png"/>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
-                                    <Setter Property="RenderTransform">
-                                        <Setter.Value>
-                                            <ScaleTransform ScaleX="1" ScaleY="1"/>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Style.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="RenderTransform">
-                                                <Setter.Value>
-                                                    <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
-                                                </Setter.Value>
-                                            </Setter>
-                                            <Setter Property="Opacity" Value="0.8"/>
-                                        </Trigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                        </Button>
-
-                        <!-- Botón de X -->
-                        <Button x:Name="btnXD" MinWidth="32" MinHeight="32" Margin="5,0,0,0" Click="btnX_Click" Height="29" Width="29">
-                            <Button.Style>
-                                <Style TargetType="{x:Type Button}">
-                                    <Setter Property="Template">
-                                        <Setter.Value>
-                                            <ControlTemplate TargetType="{x:Type Button}">
-                                                <Border Background="{TemplateBinding Background}">
-                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                </Border>
-                                            </ControlTemplate>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Setter Property="Background">
-                                        <Setter.Value>
-                                            <ImageBrush ImageSource="/ImagesIconosUsuario/enlace_X.jpg"/>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
-                                    <Setter Property="RenderTransform">
-                                        <Setter.Value>
-                                            <ScaleTransform ScaleX="1" ScaleY="1"/>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Style.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="RenderTransform">
-                                                <Setter.Value>
-                                                    <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
-                                                </Setter.Value>
-                                            </Setter>
-                                            <Setter Property="Opacity" Value="0.8"/>
-                                        </Trigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                        </Button>
+                        
                     </StackPanel>
                 </Grid>
             </TabItem>

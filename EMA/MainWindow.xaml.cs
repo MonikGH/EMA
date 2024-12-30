@@ -21,6 +21,7 @@ namespace EMA
         private List<string> rutasImagenes; // Lista de rutas de las imágenes
         private int indiceActual; // Índice de la imagen actual
         private List<Festival> festivales;
+        private ToolTip toolTipActivo = null;
 
         // Variables para manejar el arrastre del carrusel de escenarios
         private bool _isDragging = false;
@@ -53,6 +54,18 @@ namespace EMA
             ImageScrollViewer.PreviewMouseDown += ImageScrollViewer_MouseDown;
             ImageScrollViewer.PreviewMouseMove += ImageScrollViewer_MouseMove;
             ImageScrollViewer.PreviewMouseUp += ImageScrollViewer_MouseUp;
+
+            this.PreviewMouseDown += Window_PreviewMouseDown;
+        }
+
+        private void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            // Verifica si el ToolTip está abierto y lo cierra
+            if (toolTipActivo != null && toolTipActivo.IsOpen)
+            {
+                toolTipActivo.IsOpen = false; // Cierra el ToolTip
+                toolTipActivo = null; // Limpia la referencia
+            }
         }
 
         // Método para mostrar la imagen actual
@@ -433,6 +446,26 @@ namespace EMA
 
         private void EliminarBtn_Click(object sender, RoutedEventArgs e)
         {
+            int selectedTab = MainTabControl.SelectedIndex;
+
+            switch(selectedTab)
+            {
+                case 0:
+                    this.EliminarFestival();
+                    break;
+                case 1:
+                    this.EliminarArtista();
+                    break;
+                case 2:
+                    this.EliminarEscenario();
+                    break;
+            }
+        }
+
+        private void EliminarFestival()
+        {
+            this.ControlErroresFestival();
+            MessageBox.Show("CE Terminado");
             try
             {
                 // Verifica si hay un festival seleccionado
@@ -480,6 +513,107 @@ namespace EMA
             {
                 MessageBox.Show($"Error al eliminar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private bool ControlErroresFestival()
+        {
+            bool sinErrores = true;
+
+            // Validar el campo txtNombre
+            if (string.IsNullOrWhiteSpace(txtNombre.Text) || txtNombre.Text.Length < 2)
+            {
+                sinErrores = false;
+
+                // Crear el ToolTip solo si no se ha creado antes o si es necesario actualizarlo
+                if (toolTipActivo == null)
+                {
+                    toolTipActivo = new ToolTip
+                    {
+                        Content = this.CreateCustomToolTip("⚠ El nombre debe tener al menos 2 caracteres."),
+                        PlacementTarget = txtNombre, // Asociar el ToolTip al TextBox
+                        Placement = System.Windows.Controls.Primitives.PlacementMode.Top, // Mostrar arriba
+                        Background = Brushes.LightPink,
+                        Foreground = Brushes.DarkRed,
+                        BorderBrush = Brushes.Red,
+                        BorderThickness = new Thickness(1),
+                        IsOpen = true // Mostrar el ToolTip
+                    };
+
+                    // Asociar el ToolTip al TextBox
+                    txtNombre.ToolTip = toolTipActivo;
+
+                    // Cambiar el borde del TextBox a rojo para destacar el error
+                    txtNombre.BorderBrush = Brushes.Red;
+                }
+            }
+            else
+            {
+                // Restablecer estilos si no hay error
+                if (toolTipActivo != null)
+                {
+                    toolTipActivo.IsOpen = false; // Cerrar el ToolTip
+                    toolTipActivo = null; // Limpiar la referencia
+                }
+
+                txtNombre.ToolTip = null;
+                txtNombre.BorderBrush = Brushes.Gray;
+            }
+
+            return sinErrores;
+        }
+
+        private UIElement CreateCustomToolTip(string message)
+        {
+            // Crear un StackPanel para el contenido del ToolTip
+            StackPanel stackPanel = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Background = Brushes.LightPink
+            };
+
+            // Crear un TextBlock para mostrar el mensaje
+            TextBlock textBlock = new TextBlock
+            {
+                Text = message,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+
+            // Crear un Button para la "X"
+            Button closeButton = new Button
+            {
+                Content = "X",
+                Background = Brushes.Transparent,
+                BorderBrush = Brushes.Transparent,
+                Foreground = Brushes.DarkRed,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(5, 0, 0, 0)
+            };
+
+            // Evento de clic en la "X" para cerrar el ToolTip
+            closeButton.Click += (sender, e) =>
+            {
+                ToolTip toolTip = txtNombre.ToolTip as ToolTip;
+                if (toolTip != null)
+                {
+                    toolTip.IsOpen = false; // Cerrar el ToolTip
+                }
+            };
+
+            // Añadir el texto y el botón al StackPanel
+            stackPanel.Children.Add(textBlock);
+            stackPanel.Children.Add(closeButton);
+
+            return stackPanel;
+        }
+
+        private void EliminarArtista()
+        {
+            
+        }
+
+        private void EliminarEscenario()
+        {
+
         }
 
         private void InsertarBtn_Click(object sender, RoutedEventArgs e)
@@ -754,7 +888,7 @@ namespace EMA
                     string projectDirectory = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.FullName; // Obtiene la raíz del proyecto
 
                     // Construir la ruta hacia la carpeta 'ImagesCarteles' dentro del proyecto
-                    string destinationDirectory = Path.Combine(projectDirectory, "ImagesCarteles");
+                    string destinationDirectory = Path.Combine(projectDirectory, "EMA\\ImagesCarteles");
 
                     // Verificar si la carpeta existe, si no, crearla
                     if (!Directory.Exists(destinationDirectory))
