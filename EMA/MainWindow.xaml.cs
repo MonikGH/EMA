@@ -21,7 +21,7 @@ namespace EMA
         private List<string> rutasImagenes; // Lista de rutas de las imágenes
         private int indiceActual; // Índice de la imagen actual
         private List<Festival> festivales;
-        private ToolTip toolTipActivo = null;
+        private List<ToolTip> toolTipActivos = new List<ToolTip>();
 
         // Variables para manejar el arrastre del carrusel de escenarios
         private bool _isDragging = false;
@@ -39,6 +39,7 @@ namespace EMA
             string rutaArchivo = "Festivales.xml";
             festivales = CargarFestivales(rutaArchivo);
             FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
+            lstBArtistas.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(e => e.Artistas).Select(a => a.Nombre).ToList();
             // Inicializa la lista con las rutas de las imágenes
             Images = new ObservableCollection<string>
         {
@@ -60,11 +61,14 @@ namespace EMA
 
         private void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
-            // Verifica si el ToolTip está abierto y lo cierra
-            if (toolTipActivo != null && toolTipActivo.IsOpen)
+            for (int i = this.toolTipActivos.Count - 1; i >= 0; i--)
             {
-                toolTipActivo.IsOpen = false; // Cierra el ToolTip
-                toolTipActivo = null; // Limpia la referencia
+                ToolTip tt = this.toolTipActivos[i];
+                if (tt.IsOpen)
+                {
+                    tt.IsOpen = false; // Cierra el ToolTip
+                    this.toolTipActivos.Remove(tt); // Elimina el ToolTip de la colección
+                }
             }
         }
 
@@ -144,7 +148,9 @@ namespace EMA
         {
             if (element is Button specificButton &&
                 (specificButton.Name == "btnYoutubeD" || specificButton.Name == "btnInstagramD" || specificButton.Name == "btnXD" ||
-                specificButton.Name == "BtnAnterior" || specificButton.Name == "BtnSiguiente" || specificButton.Name == "btnEnlaceVideoPromocional"))
+                specificButton.Name == "BtnAnterior" || specificButton.Name == "BtnSiguiente" || specificButton.Name == "btnEnlaceVideoPromocional" ||
+                specificButton.Name == "btnYoutubeA" || specificButton.Name == "btnInstagramA" || specificButton.Name == "btnXA" ||
+                specificButton.Name == "btnYoutubeE" || specificButton.Name == "btnInstagramE" || specificButton.Name == "btnXE"))
             {
                 // Dejar habilitados estos botones específicos
                 specificButton.IsEnabled = true;
@@ -285,14 +291,33 @@ namespace EMA
                     Ediciones = festival.Descendants("Edicion").Select(edicion => new Edicion
                     {
                         Anio = edicion.Element("Anio")?.Value,
-                        FechaInicio = DateTime.Parse(edicion.Element("FechaInicio")?.Value),
-                        FechaFin = DateTime.Parse(edicion.Element("FechaFin")?.Value),
+                        FechaInicio = DateTime.TryParse(edicion.Element("FechaInicio")?.Value, out var fechaInicio) ? fechaInicio : DateTime.MinValue,
+                        FechaFin = DateTime.TryParse(edicion.Element("FechaFin")?.Value, out var fechaFin) ? fechaFin : DateTime.MinValue,
                         Estado = edicion.Element("Estado")?.Value,
-                        PrecioVIP = decimal.Parse(edicion.Element("PrecioVIP")?.Value),
-                        PrecioNormal = decimal.Parse(edicion.Element("PrecioNormal")?.Value),
+                        PrecioVIP = decimal.TryParse(edicion.Element("PrecioVIP")?.Value, out var precioVIP) ? precioVIP : 0,
+                        PrecioNormal = decimal.TryParse(edicion.Element("PrecioNormal")?.Value, out var precioNormal) ? precioNormal : 0,
                         VideoPromocional = edicion.Element("VideoPromocional")?.Value,
                         Galeria = edicion.Element("Galeria")?.Elements("Imagen").Select(img => img.Value).ToList(),
-                        Patrocinadores = edicion.Element("Patrocinadores")?.Elements("Imagen").Select(img => img.Value).ToList()
+                        Patrocinadores = edicion.Element("Patrocinadores")?.Elements("Imagen").Select(img => img.Value).ToList(),
+                        Artistas = edicion.Descendants("Artista").Select(artista => new Artista
+                        {
+                            Nombre = artista.Element("Nombre")?.Value,
+                            Genero = artista.Element("Genero")?.Value,
+                            Biografia = artista.Element("Biografia")?.Value,
+                            Contacto = artista.Element("Contacto")?.Value,
+                            Cache = decimal.TryParse(artista.Element("Cache")?.Value, out var cache) ? cache : 0,
+                            Escenario = artista.Element("Escenario")?.Value,
+                            Dia = DateTime.TryParse(artista.Element("Dia")?.Value, out var dia) ? dia : DateTime.MinValue,
+                            Hora = artista.Element("Hora")?.Value,
+                            Estado = artista.Element("Estado")?.Value,
+                            ImagenRuta = artista.Element("ImagenRuta")?.Value,
+                            NombreReal = artista.Element("NombreReal")?.Value,
+                            Direccion = artista.Element("Direccion")?.Value,
+                            NumeroTelf = decimal.TryParse(artista.Element("NumeroTelefono")?.Value, out var numeroTelf) ? numeroTelf : 0,
+                            Correo = artista.Element("Correo")?.Value,
+                            Alojamiento = artista.Element("Alojamiento")?.Value,
+                            Peticiones = artista.Element("Peticiones")?.Elements("Imagen").Select(img => img.Value).ToList(),
+                        }).ToList(),
                     }).ToList()
                 }).ToList();
             }
@@ -301,6 +326,51 @@ namespace EMA
                 MessageBox.Show($"Error al cargar el XML: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
+            /*
+            try
+            {
+                var xml = XDocument.Load(rutaArchivo);
+                festivales = xml.Descendants("Festival").Select(festival => new Festival
+                {
+                    Nombre = festival.Element("Nombre")?.Value,
+                    Ubicacion = festival.Element("Ubicacion")?.Value,
+                    Ediciones = festival.Descendants("Edicion").Select(edicion => new Edicion
+                    {
+                        Anio = edicion.Element("Anio")?.Value,
+                        FechaInicio = DateTime.Parse(edicion.Element("FechaInicio")?.Value),
+                        FechaFin = DateTime.Parse(edicion.Element("FechaFin")?.Value),
+                        Estado = edicion.Element("Estado")?.Value,
+                        PrecioVIP = decimal.Parse(edicion.Element("PrecioVIP")?.Value),
+                        PrecioNormal = decimal.Parse(edicion.Element("PrecioNormal")?.Value),
+                        VideoPromocional = edicion.Element("VideoPromocional")?.Value,
+                        Galeria = edicion.Element("Galeria")?.Elements("Imagen").Select(img => img.Value).ToList(),
+                        Patrocinadores = edicion.Element("Patrocinadores")?.Elements("Imagen").Select(img => img.Value).ToList(),
+                        Artistas = edicion.Descendants("Artista").Select(artista => new Artista
+                        {
+                            Nombre = artista.Element("Nombre")?.Value,
+                            Genero = artista.Element("Genero")?.Value,
+                            Biografia = artista.Element("Biografia")?.Value,
+                            Contacto = artista.Element("Contacto")?.Value,
+                            Cache = decimal.Parse(artista.Element("Cache")?.Value),
+                            Escenario = artista.Element("Escenario")?.Value,
+                            Dia = DateTime.Parse(artista.Element("Dia")?.Value),
+                            Hora = artista.Element("Hora")?.Value,
+                            Estado = artista.Element("Estado")?.Value,
+                            NombreReal = artista.Element("NombreReal")?.Value,
+                            Direccion = artista.Element("Direccion")?.Value,
+                            NumeroTelf = decimal.Parse(artista.Element("NumeroTelf")?.Value),
+                            Correo = artista.Element("Correo")?.Value,
+                            Alojamiento = artista.Element("Alojamiento")?.Value,
+                            Peticiones = artista.Element("Peticiones")?.Elements("Imagen").Select(img => img.Value).ToList(),
+                        }).ToList(),
+                    }).ToList()
+                }).ToList();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al cargar el XML: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            */
             return festivales;
         }
 
@@ -359,6 +429,17 @@ namespace EMA
 
                     // Mostrar patrocinadores
                     MostrarPatrocinadores(edicionSeleccionada.Patrocinadores);
+
+                    if (edicionSeleccionada.Artistas != null && edicionSeleccionada.Artistas.Count > 0)
+                    {
+                        // Asignar los nombres de los artistas al ListBox
+                        lstBArtistas.ItemsSource = edicionSeleccionada.Artistas.Select(a => a.Nombre).ToList();
+                    }
+                    else
+                    {
+                        // Limpiar el ListBox si no hay artistas
+                        lstBArtistas.ItemsSource = null;
+                    }
                 }
             }
         }
@@ -464,8 +545,6 @@ namespace EMA
 
         private void EliminarFestival()
         {
-            this.ControlErroresFestival();
-            MessageBox.Show("CE Terminado");
             try
             {
                 // Verifica si hay un festival seleccionado
@@ -513,6 +592,7 @@ namespace EMA
             {
                 MessageBox.Show($"Error al eliminar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+            
         }
 
         private bool ControlErroresFestival()
@@ -525,41 +605,64 @@ namespace EMA
                 sinErrores = false;
 
                 // Crear el ToolTip solo si no se ha creado antes o si es necesario actualizarlo
-                if (toolTipActivo == null)
-                {
-                    toolTipActivo = new ToolTip
-                    {
-                        Content = this.CreateCustomToolTip("⚠ El nombre debe tener al menos 2 caracteres."),
-                        PlacementTarget = txtNombre, // Asociar el ToolTip al TextBox
-                        Placement = System.Windows.Controls.Primitives.PlacementMode.Top, // Mostrar arriba
-                        Background = Brushes.LightPink,
-                        Foreground = Brushes.DarkRed,
-                        BorderBrush = Brushes.Red,
-                        BorderThickness = new Thickness(1),
-                        IsOpen = true // Mostrar el ToolTip
-                    };
+               
 
-                    // Asociar el ToolTip al TextBox
-                    txtNombre.ToolTip = toolTipActivo;
+                int index = this.createToolTip("⚠ El nombre debe tener al menos 2 caracteres.", txtNombre);
+                // Asociar el ToolTip al TextBox
+                txtNombre.ToolTip = this.toolTipActivos[index];
 
-                    // Cambiar el borde del TextBox a rojo para destacar el error
-                    txtNombre.BorderBrush = Brushes.Red;
-                }
+                // Cambiar el borde del TextBox a rojo para destacar el error
+                txtNombre.BorderBrush = Brushes.Red;
+                
             }
-            else
-            {
-                // Restablecer estilos si no hay error
-                if (toolTipActivo != null)
-                {
-                    toolTipActivo.IsOpen = false; // Cerrar el ToolTip
-                    toolTipActivo = null; // Limpiar la referencia
-                }
+                return sinErrores;
+        }
 
-                txtNombre.ToolTip = null;
-                txtNombre.BorderBrush = Brushes.Gray;
+        private bool ControlErroresArtista()
+        {
+            bool sinErrores = true;
+            if (string.IsNullOrWhiteSpace(txtBoxGenero.Text))
+            {
+                sinErrores |= false;
+
+                int index = this.createToolTip("⚠ El género no puede estar vacío.", txtBoxGenero);
+                // Asociar el ToolTip al TextBox
+                txtBoxGenero.ToolTip = this.toolTipActivos[index];
+
+                // Cambiar el borde del TextBox a rojo para destacar el error
+                txtBoxGenero.BorderBrush = Brushes.Red;
+
             }
 
             return sinErrores;
+        }
+
+        private bool ControlErroresEscenario()
+        {
+            bool sinErrores = true;
+
+            return sinErrores;
+        }
+
+        private int createToolTip(string message, TextBox tb)
+        {
+            ToolTip toolTip = new ToolTip
+            {
+                Content = this.CreateCustomToolTip(message),
+                PlacementTarget = tb, // Asociar el ToolTip al TextBox
+                Placement = System.Windows.Controls.Primitives.PlacementMode.Top, // Mostrar arriba
+                Background = Brushes.LightPink,
+                Foreground = Brushes.DarkRed,
+                BorderBrush = Brushes.Red,
+                BorderThickness = new Thickness(1),
+                IsOpen = true // Mostrar el ToolTip
+            };
+            
+            this.toolTipActivos.Add(toolTip);
+
+            return this.toolTipActivos.IndexOf(toolTip);
+
+
         }
 
         private UIElement CreateCustomToolTip(string message)
@@ -613,7 +716,7 @@ namespace EMA
 
         private void EliminarEscenario()
         {
-
+            
         }
 
         private void InsertarBtn_Click(object sender, RoutedEventArgs e)
@@ -918,6 +1021,53 @@ namespace EMA
             }
         }
 
+        private bool tieneNumeros(string cadena)
+        {
+            return !cadena.Any(char.IsDigit);
+        }
+
+        private void lstBArtistas_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (lstBArtistas.SelectedItem != null)
+            {
+                // Obtener el nombre del artista seleccionado
+                string nombreArtista = lstBArtistas.SelectedItem.ToString();
+
+                // Buscar al artista en la lista de artistas de la edición seleccionada
+                var edicionSeleccionada = ObtenerEdicionSeleccionada();
+                var artistaSeleccionado = edicionSeleccionada?.Artistas.FirstOrDefault(a => a.Nombre == nombreArtista);
+
+                if (artistaSeleccionado != null)
+                {
+                    // Mostrar los datos del artista en los controles correspondientes
+                    txtBoxNombre.Text = artistaSeleccionado.Nombre;
+                    txtBoxGenero.Text = artistaSeleccionado.Genero;
+                    txtBoxBiografia.Text = artistaSeleccionado.Biografia;
+                }
+                else
+                {
+                    LimpiarArtista();
+                }
+            }
+        }
+
+        private Edicion ObtenerEdicionSeleccionada()
+        {
+            if (FestivalLstB.SelectedItem != null && EdicionLstB.SelectedItem != null)
+            {
+                string nombreFestival = FestivalLstB.SelectedItem.ToString();
+                string anioEdicion = EdicionLstB.SelectedItem.ToString();
+
+                var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == nombreFestival);
+                return festivalSeleccionado?.Ediciones.FirstOrDefault(ed => ed.Anio == anioEdicion);
+            }
+            return null;
+        }
+
+        private void LimpiarArtista()
+        {
+
+        }
     }
 }
 

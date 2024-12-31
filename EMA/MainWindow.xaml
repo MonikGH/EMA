@@ -529,7 +529,7 @@
                         <GroupBox Header="Lista Artistas" Grid.Row="1" Grid.Column="0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" 
                          BorderBrush="Black" BorderThickness="2" Margin="5,5,10,5">
                             <Grid>
-                                <ListBox FontSize="12" BorderBrush="Transparent">
+                                <ListBox x:Name="lstBArtistas" FontSize="12" BorderBrush="Transparent" SelectionChanged="lstBArtistas_SelectionChanged">
 
                                 </ListBox>
                             </Grid>
@@ -565,7 +565,7 @@
                                     <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtBoxGenero" FontSize="12" Margin="5" HorizontalAlignment="Stretch"/>
 
                                     <Label Grid.Row="2" Grid.Column="0" FontSize="12" Content="Biografía" Foreground="#FF2A1C78" VerticalAlignment="Center" HorizontalAlignment="Right"/>
-                                    <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtBoxBiografía" FontSize="12" Margin="5" HorizontalAlignment="Stretch" Height="60"/>
+                                    <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtBoxBiografia" FontSize="12" Margin="5" HorizontalAlignment="Stretch" Height="60"/>
 
                                     <Label Grid.Row="3" Grid.Column="0" FontSize="12" Content="Contacto" Foreground="#FF2A1C78" VerticalAlignment="Center" HorizontalAlignment="Right"/>
                                     <TextBox Grid.Row="3" Grid.Column="1" x:Name="txtBoxContacto" FontSize="12" Margin="5" HorizontalAlignment="Stretch"/>
@@ -629,7 +629,7 @@
                                         <RowDefinition Height="3*"/>
                                     </Grid.RowDefinitions>
 
-                                    <Image Source="ImagesArtistas/NatosYWaor.jpg" Margin="5" Grid.Row="0"/>
+                                    <Image x:Name="imgArtista" Source="ImagesArtistas/NatosYWaor.jpg" Margin="5" Grid.Row="0"/>
 
                                     <Grid Grid.Row="1">
                                         <Grid.RowDefinitions>
@@ -689,8 +689,9 @@
 
                                     <Label Grid.Row="1" Grid.Column="0" FontSize="12" Content="Peticiones" VerticalAlignment="Top" 
                Foreground="#FF2A1C78" Margin="0,10,10,0" HorizontalAlignment="Right"/>
-                                    <ListBox Grid.Row="1" Grid.Column="1" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                    <ListBox x:Name="lstBoxPeticiones" Grid.Row="1" Grid.Column="1" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
                  FontSize="12" Margin="5" BorderThickness="2" BorderBrush="Black"/>
+
                                 </Grid>
                             </GroupBox>
 

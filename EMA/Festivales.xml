@@ -19,6 +19,24 @@
 			<Imagen>ImagesPatrocinadores/patrocinador1.png</Imagen>
 			<Imagen>ImagesPatrocinadores/patrocinador2.png</Imagen>
 		</Patrocinadores>
+		<Artista>
+			<Nombre>Natos y Waor</Nombre>
+			<Genero>Hip Hop</Genero>
+			<Biografía>Cantan</Biografía>
+			<Contacto>12345</Contacto>
+			<Cache>20</Cache>
+			<Escenario>2</Escenario>
+			<Dia>2022-07-12</Dia>
+			<Hora>18:30</Hora>
+			<Estado>Confirmado</Estado>
+			<ImagenRuta>/ImagesArtistas/NatosYWaor.jpg</ImagenRuta>
+			<NombreReal>Pepe y Paco</NombreReal>
+			<Direccion>Calle SinCalle</Direccion>
+			<NumeroTelefono>987654321</NumeroTelefono>
+			<Correo>natosywaor@web.es</Correo>
+			<Alojamiento>Hotel PepeyPaco</Alojamiento>
+			<Peticiones>Más dinero, Menos trabajo</Peticiones>
+		</Artista>
       </Edicion>
       <Edicion>
         <Anio>2021</Anio>
@@ -34,6 +52,24 @@
 		<Patrocinadores>
 			<Imagen>ImagesPatrocinadores/patrocinador1.png</Imagen>
 		</Patrocinadores>
+		<Artista>
+			<Nombre>Zetazen</Nombre>
+			<Genero>Hip Hop</Genero>
+			<Biografía>Cantan</Biografía>
+			<Contacto>12345</Contacto>
+			<Cache>20</Cache>
+			<Escenario>2</Escenario>
+			<Dia>2022-07-12</Dia>
+			<Hora>18:30</Hora>
+			<Estado>Confirmado</Estado>
+			<ImagenRuta>/ImagesArtistas/Zetazen.jpg</ImagenRuta>
+			<NombreReal>Pepe y Paco</NombreReal>
+			<Direccion>Calle SinCalle</Direccion>
+			<NumeroTelefono>987654321</NumeroTelefono>
+			<Correo>natosywaor@web.es</Correo>
+			<Alojamiento>Hotel PepeyPaco</Alojamiento>
+			<Peticiones>Más dinero, Menos trabajo</Peticiones>
+		</Artista>
       </Edicion>
     </Ediciones>
   </Festival>
