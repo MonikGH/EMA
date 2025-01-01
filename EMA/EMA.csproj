@@ -180,6 +180,7 @@
     <Resource Include="ImagesIconosUsuario\calendar-icon.jpg" />
     <Resource Include="ImagesIconosUsuario\FotoPerfilMonica.jpeg" />
     <Resource Include="ImagesArtistas\NatosYWaor.jpg" />
+    <Resource Include="ImagesIconosUsuario\icono_MYMAPS.png" />
     <Content Include="ImagesPatrocinadores\patrocinador2.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
