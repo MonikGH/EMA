@@ -11,6 +11,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Xml.Linq;
 using System.IO;
+using System.Reflection;
 
 namespace EMA
 {
@@ -621,17 +622,20 @@ namespace EMA
         private bool ControlErroresArtista()
         {
             bool sinErrores = true;
-            if (string.IsNullOrWhiteSpace(txtBoxGenero.Text))
+            if (string.IsNullOrWhiteSpace(txtBoxNombre.Text))
             {
                 sinErrores |= false;
-
-                int index = this.createToolTip("⚠ El género no puede estar vacío.", txtBoxGenero);
-                // Asociar el ToolTip al TextBox
+                int index = this.createToolTip("⚠ El nombre no puede estar vacío.", txtBoxNombre);
                 txtBoxGenero.ToolTip = this.toolTipActivos[index];
-
-                // Cambiar el borde del TextBox a rojo para destacar el error
                 txtBoxGenero.BorderBrush = Brushes.Red;
+            }
 
+            if (this.tieneNumeros(txtBoxNombre.Text))
+            {
+                sinErrores |= false;
+                int index = this.createToolTip("⚠ El nombre no puede estar vacío.", txtBoxNombre);
+                txtBoxGenero.ToolTip = this.toolTipActivos[index];
+                txtBoxGenero.BorderBrush = Brushes.Red;
             }
 
             return sinErrores;
@@ -659,6 +663,7 @@ namespace EMA
             };
             
             this.toolTipActivos.Add(toolTip);
+            tb.BorderBrush = Brushes.Red;
 
             return this.toolTipActivos.IndexOf(toolTip);
 
@@ -721,6 +726,25 @@ namespace EMA
 
         private void InsertarBtn_Click(object sender, RoutedEventArgs e)
         {
+            int selectedTab = MainTabControl.SelectedIndex;
+
+            switch (selectedTab)
+            {
+                case 0:
+                    this.InsertarFestival();
+                    break;
+                case 1:
+                    this.InsertarArtista();
+                    break;
+                case 2:
+                    this.InsertarEscenario();
+                    break;
+            }
+            
+        }
+
+        private void InsertarFestival()
+        {
             try
             {
                 // Validar entrada del usuario
@@ -748,6 +772,14 @@ namespace EMA
             {
                 MessageBox.Show($"Error al insertar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+        private void InsertarArtista()
+        {
+
+        }
+        private void InsertarEscenario()
+        {
+
         }
 
         private bool ValidarEntrada()
@@ -828,6 +860,26 @@ namespace EMA
 
         private void ModificarBtn_Click(object sender, RoutedEventArgs r)
         {
+            int selectedTab = MainTabControl.SelectedIndex;
+
+            // Comprobar en qué pestaña se encuentra el usuario
+            switch (selectedTab)
+            {
+                case 0:
+                    this.ModificarFestival();
+                    break;
+                case 1:
+                    this.ModificarArtista();
+                    break;
+                case 2:
+                    this.ModificarEscenario();
+                    break;
+            }
+            
+        }
+
+        private void ModificarFestival()
+        {
             try
             {
                 // Verificar que se haya seleccionado un festival
@@ -871,6 +923,17 @@ namespace EMA
             {
                 MessageBox.Show($"Error al modificar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+
+        }
+
+        private void ModificarArtista()
+        {
+
+        }
+
+        private void ModificarEscenario()
+        {
+
         }
 
         private void ModificarFestival(Festival festival)
