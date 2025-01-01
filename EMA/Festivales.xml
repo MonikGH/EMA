@@ -1,100 +1,134 @@
 <Festivales>
-  <Festival>
-    <Nombre>Zodiak Festival</Nombre>
-    <Ubicacion>Tomelloso</Ubicacion>
-    <Ediciones>
-      <Edicion>
-        <Anio>2022</Anio>
-        <FechaInicio>2022-07-12</FechaInicio>
-        <FechaFin>2022-07-13</FechaFin>
-        <Estado>Planeado</Estado>
-        <PrecioVIP>120</PrecioVIP>
-        <PrecioNormal>80</PrecioNormal>
-		  <VideoPromocional>https://https://youtu.be/z4CneAnGE-w></VideoPromocional>
-        <Galeria>
-          <Imagen>ImagesCarteles/cartel1.png</Imagen>
-          <Imagen>ImagesCarteles/cartel2.png</Imagen>
-        </Galeria>
-		<Patrocinadores>
-			<Imagen>ImagesPatrocinadores/patrocinador1.png</Imagen>
-			<Imagen>ImagesPatrocinadores/patrocinador2.png</Imagen>
-		</Patrocinadores>
-		<Artista>
-			<Nombre>Natos y Waor</Nombre>
-			<Genero>Hip Hop</Genero>
-			<Biografía>Cantan</Biografía>
-			<Contacto>12345</Contacto>
-			<Cache>20</Cache>
-			<Escenario>2</Escenario>
-			<Dia>2022-07-12</Dia>
-			<Hora>18:30</Hora>
-			<Estado>Confirmado</Estado>
-			<ImagenRuta>/ImagesArtistas/NatosYWaor.jpg</ImagenRuta>
-			<NombreReal>Pepe y Paco</NombreReal>
-			<Direccion>Calle SinCalle</Direccion>
-			<NumeroTelefono>987654321</NumeroTelefono>
-			<Correo>natosywaor@web.es</Correo>
-			<Alojamiento>Hotel PepeyPaco</Alojamiento>
-			<Peticiones>Más dinero, Menos trabajo</Peticiones>
-		</Artista>
-      </Edicion>
-      <Edicion>
-        <Anio>2021</Anio>
-        <FechaInicio>2021-06-01</FechaInicio>
-        <FechaFin>2021-06-05</FechaFin>
-        <Estado>Pasado</Estado>
-        <PrecioVIP>100</PrecioVIP>
-        <PrecioNormal>70</PrecioNormal>
-        <VideoPromocional>https://youtube.com/exampleB</VideoPromocional>
-        <Galeria>
-          <Imagen>ImagesCarteles/cartel3.png</Imagen>
-        </Galeria>
-		<Patrocinadores>
-			<Imagen>ImagesPatrocinadores/patrocinador1.png</Imagen>
-		</Patrocinadores>
-		<Artista>
-			<Nombre>Zetazen</Nombre>
-			<Genero>Hip Hop</Genero>
-			<Biografía>Cantan</Biografía>
-			<Contacto>12345</Contacto>
-			<Cache>20</Cache>
-			<Escenario>2</Escenario>
-			<Dia>2022-07-12</Dia>
-			<Hora>18:30</Hora>
-			<Estado>Confirmado</Estado>
-			<ImagenRuta>/ImagesArtistas/Zetazen.jpg</ImagenRuta>
-			<NombreReal>Pepe y Paco</NombreReal>
-			<Direccion>Calle SinCalle</Direccion>
-			<NumeroTelefono>987654321</NumeroTelefono>
-			<Correo>natosywaor@web.es</Correo>
-			<Alojamiento>Hotel PepeyPaco</Alojamiento>
-			<Peticiones>Más dinero, Menos trabajo</Peticiones>
-		</Artista>
-      </Edicion>
-    </Ediciones>
-  </Festival>
-  <Festival>
-    <Nombre>Festival B</Nombre>
-    <Ubicacion>Barcelona</Ubicacion>
-    <Ediciones>
-      <Edicion>
-        <Anio>2023</Anio>
-        <FechaInicio>2023-07-01</FechaInicio>
-        <FechaFin>2023-07-07</FechaFin>
-        <Estado>Planeado</Estado>
-        <PrecioVIP>150</PrecioVIP>
-        <PrecioNormal>100</PrecioNormal>
-        <VideoPromocional>https://youtube.com/exampleC</VideoPromocional>
-        <Galeria>
-          <Imagen>ImagesCarteles/cartel1.png</Imagen>
-          <Imagen>ImagesCarteles/cartel2.png</Imagen>
-          <Imagen>ImagesCarteles/cartel3.png</Imagen>
-        </Galeria>
-		<Patrocinadores>
-			<Imagen>ImagesPatrocinadores/patrocinador1.png</Imagen>
-			<Imagen>ImagesPatrocinadores/patrocinador2.png</Imagen>
-		</Patrocinadores>
-      </Edicion>
-    </Ediciones>
-  </Festival>
+	<Festival>
+		<Nombre>Zodiak Festival</Nombre>
+		<Ubicacion>Tomelloso</Ubicacion>
+		<Ediciones>
+			<Edicion>
+				<Anio>2022</Anio>
+				<FechaInicio>2022-07-12</FechaInicio>
+				<FechaFin>2022-07-13</FechaFin>
+				<Estado>Planeado</Estado>
+				<PrecioVIP>120</PrecioVIP>
+				<PrecioNormal>80</PrecioNormal>
+				<VideoPromocional>https://https://youtu.be/z4CneAnGE-w></VideoPromocional>
+				<Galeria>
+					<Imagen>ImagesCarteles/cartel1.png</Imagen>
+					<Imagen>ImagesCarteles/cartel2.png</Imagen>
+				</Galeria>
+				<Patrocinadores>
+					<Imagen>ImagesPatrocinadores/patrocinador1.png</Imagen>
+					<Imagen>ImagesPatrocinadores/patrocinador2.png</Imagen>
+				</Patrocinadores>
+				<Artista>
+					<Nombre>Natos y Waor</Nombre>
+					<Genero>Hip Hop</Genero>
+					<Biografía>Cantan</Biografía>
+					<Contacto>12345</Contacto>
+					<Cache>20</Cache>
+					<Escenario>2</Escenario>
+					<Dia>2022-07-12</Dia>
+					<Hora>18:30</Hora>
+					<Estado>Confirmado</Estado>
+					<ImagenRuta>/ImagesArtistas/NatosYWaor.jpg</ImagenRuta>
+					<NombreReal>Pepe y Paco</NombreReal>
+					<Direccion>Calle SinCalle</Direccion>
+					<NumeroTelefono>987654321</NumeroTelefono>
+					<Correo>natosywaor@web.es</Correo>
+					<Alojamiento>Hotel PepeyPaco</Alojamiento>
+					<Peticiones>Más dinero, Menos trabajo</Peticiones>
+				</Artista>
+				<Escenarios>
+					<Escenario>
+						<Nombre>Zlive Stage</Nombre>
+						<Aforo>5000</Aforo>
+						<Ubicacion>Pista de Atletismo</Ubicacion>
+					</Escenario>
+					<Escenario>
+						<Nombre>Remember Stage</Nombre>
+						<Aforo>4000</Aforo>
+						<Ubicacion>Junto a la Grada Vip</Ubicacion>
+					</Escenario>
+					<Escenario>
+						<Nombre>Drum Stage</Nombre>
+						<Aforo>12000</Aforo>
+						<Ubicacion>Junto a la entrada al recinto</Ubicacion>
+					</Escenario>
+				</Escenarios>
+			</Edicion>
+			<Edicion>
+				<Anio>2021</Anio>
+				<FechaInicio>2021-06-01</FechaInicio>
+				<FechaFin>2021-06-05</FechaFin>
+				<Estado>Pasado</Estado>
+				<PrecioVIP>100</PrecioVIP>
+				<PrecioNormal>70</PrecioNormal>
+				<VideoPromocional>https://youtube.com/exampleB</VideoPromocional>
+				<Galeria>
+					<Imagen>ImagesCarteles/cartel3.png</Imagen>
+				</Galeria>
+				<Patrocinadores>
+					<Imagen>ImagesPatrocinadores/patrocinador1.png</Imagen>
+				</Patrocinadores>
+				<Artista>
+					<Nombre>Zetazen</Nombre>
+					<Genero>Hip Hop</Genero>
+					<Biografía>Cantan</Biografía>
+					<Contacto>12345</Contacto>
+					<Cache>20</Cache>
+					<Escenario>2</Escenario>
+					<Dia>2022-07-12</Dia>
+					<Hora>18:30</Hora>
+					<Estado>Confirmado</Estado>
+					<ImagenRuta>/ImagesArtistas/Zetazen.jpg</ImagenRuta>
+					<NombreReal>Pepe y Paco</NombreReal>
+					<Direccion>Calle SinCalle</Direccion>
+					<NumeroTelefono>987654321</NumeroTelefono>
+					<Correo>natosywaor@web.es</Correo>
+					<Alojamiento>Hotel PepeyPaco</Alojamiento>
+					<Peticiones>Más dinero, Menos trabajo</Peticiones>
+				</Artista>
+				<Escenarios>
+					<Escenario>
+						<Nombre>Zlive Stage</Nombre>
+						<Aforo>5000</Aforo>
+						<Ubicacion>Pista de Atletismo</Ubicacion>
+					</Escenario>
+					<Escenario>
+						<Nombre>Remember Stage</Nombre>
+						<Aforo>4000</Aforo>
+						<Ubicacion>Junto a la Grada Vip</Ubicacion>
+					</Escenario>
+					<Escenario>
+						<Nombre>Drum Stage</Nombre>
+						<Aforo>12000</Aforo>
+						<Ubicacion>Junto a la entrada al recinto</Ubicacion>
+					</Escenario>
+				</Escenarios>
+			</Edicion>
+		</Ediciones>
+	</Festival>
+	<Festival>
+		<Nombre>Festival B</Nombre>
+		<Ubicacion>Barcelona</Ubicacion>
+		<Ediciones>
+			<Edicion>
+				<Anio>2023</Anio>
+				<FechaInicio>2023-07-01</FechaInicio>
+				<FechaFin>2023-07-07</FechaFin>
+				<Estado>Planeado</Estado>
+				<PrecioVIP>150</PrecioVIP>
+				<PrecioNormal>100</PrecioNormal>
+				<VideoPromocional>https://youtube.com/exampleC</VideoPromocional>
+				<Galeria>
+					<Imagen>ImagesCarteles/cartel1.png</Imagen>
+					<Imagen>ImagesCarteles/cartel2.png</Imagen>
+					<Imagen>ImagesCarteles/cartel3.png</Imagen>
+				</Galeria>
+				<Patrocinadores>
+					<Imagen>ImagesPatrocinadores/patrocinador1.png</Imagen>
+					<Imagen>ImagesPatrocinadores/patrocinador2.png</Imagen>
+				</Patrocinadores>
+			</Edicion>
+		</Ediciones>
+	</Festival>
 </Festivales>

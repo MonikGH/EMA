@@ -1132,6 +1132,35 @@ namespace EMA
 
         }
 
+        private void lstBEscenarios_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (lstBEscenarios.SelectedItem != null)
+            {
+                // Obtener el nombre del escenario seleccionado
+                string nombreEscenario = lstBEscenarios.SelectedItem.ToString();
+
+                // Buscar al escenari en la lista de escenarios de la edición seleccionada
+                var edicionSeleccionada = ObtenerEdicionSeleccionada();
+                var escenarioSeleccionado = edicionSeleccionada?.Escenarios.FirstOrDefault(a => a.Nombre == nombreEscenario);
+
+                if (escenarioSeleccionado != null)
+                {
+                    // Mostrar los datos del artista en los controles correspondientes
+                    txtBoxNombreEsc.Text = escenarioSeleccionado.Nombre;
+                    txtBoxAforoEsc.Text = escenarioSeleccionado.Aforo;
+                    txtBoxUbicaciónEsc.Text = escenarioSeleccionado.Ubicacion;
+                }
+                else
+                {
+                    LimpiarEscenario();
+                }
+            }
+        }
+        private void LimpiarEscenario()
+        {
+
+        }
+
         private void btnMyMaps_Click(object sender, RoutedEventArgs e)
         {
 
