@@ -158,8 +158,6 @@
                                 <!-- Expande los controles dinámicamente -->
                             </Grid.ColumnDefinitions>
 
-                            <Label Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="1" Content="Contenido de Festivales" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,200,0"/>
-
                             <!-- Botón de YouTube -->
                             <Button x:Name="btnYoutubeD" MinWidth="32"  Margin="0,0,90,0"  Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" MinHeight="32" Click="btnYoutube_Click" Height="27" RenderTransformOrigin="0.5,0.5" Width="30">
                                 <Button.Style>
@@ -382,7 +380,10 @@
                             <!-- Tercera columna: Precio de Entrada -->
                             <StackPanel Grid.Column="1" Grid.ColumnSpan="2" Margin="65,0,0,0">
                                 <TextBlock Text="Precio de Entrada:" FontSize="12"/>
-                                <TextBox x:Name="txtPrecioEntrada" Width="106" Height="23"/>
+                                <Grid>
+                                    <TextBox x:Name="txtPrecioEntradaNormal" Width="106" Height="23" />
+                                    <TextBox x:Name="txtPrecioEntradaVIP" Width="106" Height="23" />
+                                </Grid>
                             </StackPanel>
                         </Grid>
                     </GroupBox>
@@ -517,7 +518,6 @@
                             </Button.Style>
                         </Button>
                     </StackPanel>
-                    <TextBlock Text ="Contenido de Artistas" VerticalAlignment="Center" HorizontalAlignment="Center"/>
 
                     <Grid Grid.Row="1" Margin="5">
                         <Grid.ColumnDefinitions>
@@ -864,7 +864,6 @@
                         </Button>
                         
                     </StackPanel>
-                    <TextBlock Text ="Contenido de Escenarios" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="1" Margin="343,0,0,0" Height="18" Width="218"/>
 
                     <Grid Grid.Row="1" Margin="5,5,5,5" Grid.ColumnSpan="3" Grid.RowSpan="3">
                         <Grid.ColumnDefinitions>

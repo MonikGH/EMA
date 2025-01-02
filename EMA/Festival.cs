@@ -23,7 +23,6 @@ namespace EMA
         public List<string> Patrocinadores { get; set; }
         public List<Artista> Artistas { get; set; }
         public List<Escenario> Escenarios { get; set; }
-
     }
 
     public class Festival
@@ -51,8 +50,6 @@ namespace EMA
         public string Correo { get; set; }
         public string Alojamiento { get; set; }
         public List<string> Peticiones { get; set; }
-
-
     }
 
     public class Escenario
@@ -60,7 +57,6 @@ namespace EMA
         public string Nombre { get; set; }
         public string Aforo { get; set; }
         public string Ubicacion { get; set; }
-
     }
 }
 

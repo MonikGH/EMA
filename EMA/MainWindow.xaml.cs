@@ -12,6 +12,7 @@ using System.Windows.Media.Imaging;
 using System.Xml.Linq;
 using System.IO;
 using System.Reflection;
+using System.Windows.Navigation;
 
 namespace EMA
 {
@@ -520,11 +521,16 @@ namespace EMA
         {
             if (rbVIP.IsChecked == true)
             {
-                txtPrecioEntrada.Text = $"{edicionSeleccionada.PrecioVIP:C}";
+                txtPrecioEntradaVIP.Text = $"{edicionSeleccionada.PrecioVIP:C}";
+                txtPrecioEntradaVIP.Visibility = Visibility.Visible;
+                txtPrecioEntradaNormal.Visibility = Visibility.Collapsed;
+
             }
             else if (rbNormal.IsChecked == true)
             {
-                txtPrecioEntrada.Text = $"{edicionSeleccionada.PrecioNormal:C}";
+                txtPrecioEntradaNormal.Text = $"{edicionSeleccionada.PrecioNormal:C}";
+                txtPrecioEntradaNormal.Visibility = Visibility.Visible;
+                txtPrecioEntradaVIP.Visibility = Visibility.Collapsed;
             }
         }
 
@@ -559,13 +565,13 @@ namespace EMA
             switch(selectedTab)
             {
                 case 0:
-                    this.EliminarFestival();
+                    EliminarFestival();
                     break;
                 case 1:
-                    this.EliminarArtista();
+                    EliminarArtista();
                     break;
                 case 2:
-                    this.EliminarEscenario();
+                    EliminarEscenario();
                     break;
             }
         }
@@ -783,7 +789,6 @@ namespace EMA
                 }
                 else
                 {
-                    // Crear un nuevo festival si no existe
                     CrearNuevoFestival();
                 }
             }
@@ -794,7 +799,40 @@ namespace EMA
         }
         private void InsertarArtista()
         {
+            try
+            {
 
+                // Comprobar si hay un festival y edición seleccionados
+                if(FestivalLstB.SelectedItem == null || EdicionLstB.SelectedItem == null)
+                {
+                    MessageBox.Show("Por favor, selecciona un festival y una edición para el artista.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                // Validar entrada del usuario
+                if (!ValidarEntradaArtista())
+                {
+                    MessageBox.Show("Por favor, completa todos los campos antes de insertar.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                string artistaNombre = txtBoxNombre.Text;
+                string anioEdicion = dpFechaInicio.SelectedDate?.Year.ToString();
+
+                if (ArtistaYaExiste(artistaNombre))
+                {
+                    MessageBox.Show("Este artista ya existe. Por favor, cambie el nombre o pulse modificar si quiere cambiarlo", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                else
+                {
+                    // Crear un nuevo festival si no existe
+                    CrearNuevoArtista(FestivalLstB.SelectedItem.ToString(), EdicionLstB.SelectedItem.ToString());
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al insertar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
         private void InsertarEscenario()
         {
@@ -829,6 +867,20 @@ namespace EMA
         private bool FestivalYaExiste(string nombreFestival)
         {
             return festivales.Any(f => f.Nombre == nombreFestival);
+        }
+
+        private bool ArtistaYaExiste(string nombreArtista)
+        {
+            return festivales.Any(f =>
+                    f.Ediciones.Any(e =>
+                    e.Artistas.Any(artista => artista.Nombre == nombreArtista)));
+        }
+
+        private bool EscenarioYaExiste(string nombreEscenario)
+        {
+            return festivales.Any(f =>
+                    f.Ediciones.Any(e =>
+                    e.Escenarios.Any(escenario => escenario.Nombre == nombreEscenario)));
         }
 
         private void AgregarEdicionAFestival(string nombreFestival, string anioEdicion)
@@ -875,6 +927,16 @@ namespace EMA
             MessageBox.Show($"Festival '{nuevoFestival.Nombre}' añadido correctamente con su primera edición.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
+        private void CrearNuevoArtista(string festival, string edición)
+        {
+            var nuevoArtista = new Artista
+            {
+
+            };
+
+            festivales.SelectMany(e => e.Ediciones);
+        }
+
         private Edicion CrearEdicionDesdeFormulario()
         {
             string estado = rbPlaneado.IsChecked == true ? "Planeado" :
@@ -887,8 +949,8 @@ namespace EMA
                 FechaInicio = dpFechaInicio.SelectedDate.Value,
                 FechaFin = dpFechaFin.SelectedDate.Value,
                 Estado = estado,
-                PrecioVIP = decimal.TryParse(txtPrecioEntrada.Text, out decimal vip) ? vip : 0,
-                PrecioNormal = decimal.TryParse(txtPrecioEntrada.Text, out decimal normal) ? normal : 0,
+                PrecioVIP = decimal.TryParse(txtPrecioEntradaVIP.Text, out decimal vip) ? vip : 0,
+                PrecioNormal = decimal.TryParse(txtPrecioEntradaNormal.Text, out decimal normal) ? normal : 0,
                 VideoPromocional = null, // Inicializar sin video
                 Galeria = new List<string>() // Inicializar sin imágenes
             };
@@ -1006,8 +1068,8 @@ namespace EMA
             edicion.FechaInicio = nuevaFechaInicio.Value;
             edicion.FechaFin = nuevaFechaFin.Value;
             edicion.Estado = nuevoEstado;
-            edicion.PrecioVIP = decimal.TryParse(txtPrecioEntrada.Text, out decimal vip) ? vip : edicion.PrecioVIP;
-            edicion.PrecioNormal = decimal.TryParse(txtPrecioEntrada.Text, out decimal normal) ? normal : edicion.PrecioNormal;
+            edicion.PrecioVIP = decimal.TryParse(txtPrecioEntradaVIP.Text, out decimal vip) ? vip : edicion.PrecioVIP;
+            edicion.PrecioNormal = decimal.TryParse(txtPrecioEntradaNormal.Text, out decimal normal) ? normal : edicion.PrecioNormal;
 
             // Actualizar la lista de ediciones en el ListBox
             EdicionLstB.ItemsSource = null;
@@ -1115,6 +1177,30 @@ namespace EMA
                     bitmap.EndInit();
 
                     FotoActual.Source = bitmap;  // Asigna la imagen al control Image
+
+                    // Asignar imagen a la edición correspondiente
+
+                    var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == FestivalLstB.SelectedItem as string);
+                    if (festivalSeleccionado != null)
+                    {
+                        var listaEdiciones = festivalSeleccionado.Ediciones;
+                        var edicionSeleccionada = festivalSeleccionado.Ediciones.FirstOrDefault(ed => ed.Anio == EdicionLstB.SelectedItem as string);
+
+                        if (edicionSeleccionada != null)
+                        {
+                            edicionSeleccionada.Galeria.Add(destinationPath);
+                            MessageBox.Show("Artista añadido correctamente.");
+                        }
+                        else
+                        {
+                            MessageBox.Show("No se encontró la edición.");
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("No se encontró el festival.");
+                    }
+                    
                 }
                 catch (Exception ex)
                 {
