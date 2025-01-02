@@ -41,9 +41,7 @@ namespace EMA
             festivales = CargarFestivales(rutaArchivo);
             FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
             lstBArtistas.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(e => e.Artistas).Select(a => a.Nombre).ToList();
-            // lstBEscenarios.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(esc => esc.Escenarios);
-            // lstBEscenarios.ItemsSource = festivales.SelectMany(f => f.Ediciones);
-            // MessageBox.Show("Bienvenido " + festivales.SelectMany(f => f.Ediciones).SelectMany(esc => esc.Escenarios).Select(a => a.Nombre).ToList());
+            lstBoxEscenarios.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(esc => esc.Escenarios).Select(a => a.Nombre).ToList();
 
             // Inicializa la lista con las rutas de las imágenes
             Images = new ObservableCollection<string>
@@ -323,6 +321,12 @@ namespace EMA
                             Alojamiento = artista.Element("Alojamiento")?.Value,
                             Peticiones = artista.Element("Peticiones")?.Elements("Imagen").Select(img => img.Value).ToList(),
                         }).ToList(),
+                        Escenarios = edicion.Descendants("Escenario").Select(escenario => new Escenario
+                        {
+                            Nombre = escenario.Element("Nombre")?.Value,
+                            Aforo = escenario.Element("Aforo")?.Value,
+                            Ubicacion = escenario.Element("Ubicacion")?.Value,
+                        }).ToList(),
                     }).ToList()
                 }).ToList();
             }
@@ -450,12 +454,13 @@ namespace EMA
                     if (edicionSeleccionada.Escenarios != null && edicionSeleccionada.Escenarios.Count > 0)
                     {
                         // Asignar los nombres de los escenarios al ListBox
-                        lstBEscenarios.ItemsSource = edicionSeleccionada.Escenarios.Select(a => a.Nombre).ToList();
+                        lstBoxEscenarios.ItemsSource = edicionSeleccionada.Escenarios.Select(a => a.Nombre).ToList();
+                        
                     }
                     else
                     {
                         // Limpiar el ListBox si no hay escenarios
-                        lstBEscenarios.ItemsSource = null;
+                        lstBoxEscenarios.ItemsSource = null;
                     }
                 }
             }
@@ -814,7 +819,6 @@ namespace EMA
                 dpDia.SelectedDate.HasValue &&
                 !string.IsNullOrEmpty(txtBoxHora.Text) &&
                 rbConfirmado.IsChecked == true;
-
         }
 
         private bool ValidarEntradaEscenario()
@@ -1169,10 +1173,10 @@ namespace EMA
 
         private void lstBEscenarios_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (lstBEscenarios.SelectedItem != null)
+            if (lstBoxEscenarios.SelectedItem != null)
             {
                 // Obtener el nombre del escenario seleccionado
-                string nombreEscenario = lstBEscenarios.SelectedItem.ToString();
+                string nombreEscenario = lstBoxEscenarios.SelectedItem.ToString();
 
                 // Buscar al escenari en la lista de escenarios de la edición seleccionada
                 var edicionSeleccionada = ObtenerEdicionSeleccionada();

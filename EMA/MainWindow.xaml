@@ -876,7 +876,7 @@
                         <GroupBox Header="Lista de Escenarios" Grid.Row="1" Grid.Column="0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" 
              BorderBrush="Black" BorderThickness="2" Margin="5,5,10,5">
                             <Grid>
-                                <ListBox x:Name="lstBEscenarios" FontSize="12" BorderBrush="Transparent" SelectionChanged="lstBEscenarios_SelectionChanged">
+                                <ListBox x:Name="lstBoxEscenarios" FontSize="12" BorderBrush="Transparent" SelectionChanged="lstBEscenarios_SelectionChanged">
                                 </ListBox>
                             </Grid>
                         </GroupBox>
