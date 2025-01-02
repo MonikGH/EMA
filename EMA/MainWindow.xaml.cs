@@ -439,6 +439,7 @@ namespace EMA
                     {
                         // Asignar los nombres de los artistas al ListBox
                         lstBArtistas.ItemsSource = edicionSeleccionada.Artistas.Select(a => a.Nombre).ToList();
+                        MostrarInfoArtistas(edicionSeleccionada.Artistas);
                     }
                     else
                     {
@@ -458,6 +459,11 @@ namespace EMA
                     }
                 }
             }
+        }
+
+        private void MostrarInfoArtistas(List<Artista> artistas)
+        {
+            
         }
 
 
@@ -618,15 +624,13 @@ namespace EMA
             // Validar el campo txtNombre
             if (string.IsNullOrWhiteSpace(txtNombre.Text) || txtNombre.Text.Length < 2)
             {
+
                 sinErrores = false;
 
                 // Crear el ToolTip solo si no se ha creado antes o si es necesario actualizarlo
                
 
-                int index = this.createToolTip("⚠ El nombre debe tener al menos 2 caracteres.", txtNombre);
-                // Asociar el ToolTip al TextBox
-                txtNombre.ToolTip = this.toolTipActivos[index];
-
+                txtNombre.ToolTip = this.createToolTip("⚠ El nombre debe tener al menos 2 caracteres.", txtNombre);
                 // Cambiar el borde del TextBox a rojo para destacar el error
                 txtNombre.BorderBrush = Brushes.Red;
                 
@@ -640,17 +644,14 @@ namespace EMA
             if (string.IsNullOrWhiteSpace(txtBoxNombre.Text))
             {
                 sinErrores |= false;
-                int index = this.createToolTip("⚠ El nombre no puede estar vacío.", txtBoxNombre);
-                txtBoxGenero.ToolTip = this.toolTipActivos[index];
+                txtBoxNombre.ToolTip = this.createToolTip("⚠ El nombre no puede estar vacío.", txtBoxNombre);
                 txtBoxGenero.BorderBrush = Brushes.Red;
             }
 
             if (this.tieneNumeros(txtBoxNombre.Text))
             {
                 sinErrores |= false;
-                int index = this.createToolTip("⚠ El nombre no puede estar vacío.", txtBoxNombre);
-                txtBoxGenero.ToolTip = this.toolTipActivos[index];
-                txtBoxGenero.BorderBrush = Brushes.Red;
+                txtBoxNombre.ToolTip = this.createToolTip("⚠ El nombre no puede contener números.", txtBoxNombre);  
             }
 
             return sinErrores;
@@ -663,7 +664,7 @@ namespace EMA
             return sinErrores;
         }
 
-        private int createToolTip(string message, TextBox tb)
+        private ToolTip createToolTip(string message, TextBox tb)
         {
             ToolTip toolTip = new ToolTip
             {
@@ -680,9 +681,7 @@ namespace EMA
             this.toolTipActivos.Add(toolTip);
             tb.BorderBrush = Brushes.Red;
 
-            return this.toolTipActivos.IndexOf(toolTip);
-
-
+            return toolTip;
         }
 
         private UIElement CreateCustomToolTip(string message)
@@ -763,7 +762,7 @@ namespace EMA
             try
             {
                 // Validar entrada del usuario
-                if (!ValidarEntrada())
+                if (!ValidarEntradaFestival())
                 {
                     MessageBox.Show("Por favor, completa todos los campos antes de insertar.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
@@ -797,12 +796,30 @@ namespace EMA
 
         }
 
-        private bool ValidarEntrada()
+        private bool ValidarEntradaFestival()
         {
             return !string.IsNullOrEmpty(txtNombre.Text) &&
                    dpFechaInicio.SelectedDate.HasValue &&
                    dpFechaFin.SelectedDate.HasValue &&
                    (rbPlaneado.IsChecked == true || rbPasado.IsChecked == true || rbCancelado.IsChecked == true);
+        }
+
+        private bool ValidarEntradaArtista()
+        {
+            return !string.IsNullOrEmpty(txtBoxNombre.Text) &&
+                !string.IsNullOrEmpty(txtBoxGenero.Text) &&
+                !string.IsNullOrEmpty(txtBoxBiografia.Text) &&
+                !string.IsNullOrEmpty(txtBoxContacto.Text) &&
+                !string.IsNullOrEmpty(txtBoxEscenario.Text) &&
+                dpDia.SelectedDate.HasValue &&
+                !string.IsNullOrEmpty(txtBoxHora.Text) &&
+                rbConfirmado.IsChecked == true;
+
+        }
+
+        private bool ValidarEntradaEscenario()
+        {
+            return true;
         }
 
         private bool FestivalYaExiste(string nombreFestival)
@@ -930,8 +947,11 @@ namespace EMA
                 }
                 else
                 {
-                    // Modificar solo la información del festival
-                    ModificarFestival(festivalSeleccionado);
+                    if (ControlErroresFestival())
+                    {
+                        // Modificar solo la información del festival
+                        ModificarFestival(festivalSeleccionado);
+                    }
                 }
             }
             catch (Exception ex)
