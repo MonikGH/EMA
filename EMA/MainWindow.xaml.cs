@@ -41,6 +41,10 @@ namespace EMA
             festivales = CargarFestivales(rutaArchivo);
             FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
             lstBArtistas.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(e => e.Artistas).Select(a => a.Nombre).ToList();
+            // lstBEscenarios.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(esc => esc.Escenarios);
+            // lstBEscenarios.ItemsSource = festivales.SelectMany(f => f.Ediciones);
+            // MessageBox.Show("Bienvenido " + festivales.SelectMany(f => f.Ediciones).SelectMany(esc => esc.Escenarios).Select(a => a.Nombre).ToList());
+
             // Inicializa la lista con las rutas de las imágenes
             Images = new ObservableCollection<string>
         {
@@ -440,6 +444,17 @@ namespace EMA
                     {
                         // Limpiar el ListBox si no hay artistas
                         lstBArtistas.ItemsSource = null;
+                    }
+
+                    if (edicionSeleccionada.Escenarios != null && edicionSeleccionada.Escenarios.Count > 0)
+                    {
+                        // Asignar los nombres de los escenarios al ListBox
+                        lstBEscenarios.ItemsSource = edicionSeleccionada.Escenarios.Select(a => a.Nombre).ToList();
+                    }
+                    else
+                    {
+                        // Limpiar el ListBox si no hay escenarios
+                        lstBEscenarios.ItemsSource = null;
                     }
                 }
             }

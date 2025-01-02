@@ -702,7 +702,7 @@
             </TabItem>
             <!-- Pestaña Escenarios -->
             <TabItem x:Name="EscenariosTI" Header="Escenarios" FontSize="16" Foreground="#FF2A1C78">
-                <Grid Background="#FFE5E5E5">
+                <Grid Background="White">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <!-- Botones sociales -->

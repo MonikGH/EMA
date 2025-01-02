@@ -37,23 +37,11 @@
 					<Alojamiento>Hotel PepeyPaco</Alojamiento>
 					<Peticiones>Más dinero, Menos trabajo</Peticiones>
 				</Artista>
-				<Escenarios>
-					<Escenario>
+				<Escenario>
 						<Nombre>Zlive Stage</Nombre>
 						<Aforo>5000</Aforo>
 						<Ubicacion>Pista de Atletismo</Ubicacion>
-					</Escenario>
-					<Escenario>
-						<Nombre>Remember Stage</Nombre>
-						<Aforo>4000</Aforo>
-						<Ubicacion>Junto a la Grada Vip</Ubicacion>
-					</Escenario>
-					<Escenario>
-						<Nombre>Drum Stage</Nombre>
-						<Aforo>12000</Aforo>
-						<Ubicacion>Junto a la entrada al recinto</Ubicacion>
-					</Escenario>
-				</Escenarios>
+				</Escenario>
 			</Edicion>
 			<Edicion>
 				<Anio>2021</Anio>
@@ -87,23 +75,6 @@
 					<Alojamiento>Hotel PepeyPaco</Alojamiento>
 					<Peticiones>Más dinero, Menos trabajo</Peticiones>
 				</Artista>
-				<Escenarios>
-					<Escenario>
-						<Nombre>Zlive Stage</Nombre>
-						<Aforo>5000</Aforo>
-						<Ubicacion>Pista de Atletismo</Ubicacion>
-					</Escenario>
-					<Escenario>
-						<Nombre>Remember Stage</Nombre>
-						<Aforo>4000</Aforo>
-						<Ubicacion>Junto a la Grada Vip</Ubicacion>
-					</Escenario>
-					<Escenario>
-						<Nombre>Drum Stage</Nombre>
-						<Aforo>12000</Aforo>
-						<Ubicacion>Junto a la entrada al recinto</Ubicacion>
-					</Escenario>
-				</Escenarios>
 			</Edicion>
 		</Ediciones>
 	</Festival>
