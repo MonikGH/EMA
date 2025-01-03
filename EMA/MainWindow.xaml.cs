@@ -1277,15 +1277,15 @@ namespace EMA
             ventanaUsuario.Show();
         }
 
-        private void OnShowDateTime(object sender, RoutedEventArgs e) // DateTimePicker creado a mano para mayor personalización...
-        {
+          private void OnShowDateTime(object sender, RoutedEventArgs e) // DateTimePicker creado a mano para mayor personalización...
+          {
             if (datePicker.SelectedDate.HasValue && timePicker.SelectedItem is ComboBoxItem selectedTime)
             {
                 string timeString = selectedTime.Content.ToString();
                 DateTime selectedDateTime = DateTime.Parse($"{datePicker.SelectedDate.Value.ToShortDateString()} {timeString}");
                 MessageBox.Show($"Fecha y Hora seleccionada: {selectedDateTime}");
             }
-        }
+          }
 
         // Evento: Se inicia el arrastre
         private void ImageScrollViewer_MouseDown(object sender, MouseButtonEventArgs e)

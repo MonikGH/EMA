@@ -38,9 +38,19 @@
 					<Peticiones>Más dinero,Menos trabajo</Peticiones>
 				</Artista>
 				<Escenario>
-						<Nombre>Zlive Stage</Nombre>
+						<Nombre>Zlive Stage 2022</Nombre>
 						<Aforo>5000</Aforo>
 						<Ubicacion>Pista de Atletismo</Ubicacion>
+				</Escenario>
+				<Escenario>
+					<Nombre>Remember Stage 2022</Nombre>
+					<Aforo>4000</Aforo>
+					<Ubicacion>Junto a la Grada Vip</Ubicacion>
+				</Escenario>
+				<Escenario>
+					<Nombre>Drum Stage 2022</Nombre>
+					<Aforo>12000</Aforo>
+					<Ubicacion>Junto a la entrada del recinto</Ubicacion>
 				</Escenario>
 			</Edicion>
 			<Edicion>
@@ -75,6 +85,21 @@
 					<Alojamiento>Hotel Zetazen</Alojamiento>
 					<Peticiones>Cosas,Hotel</Peticiones>
 				</Artista>
+				<Escenario>
+					<Nombre>Zlive Stage 2021</Nombre>
+					<Aforo>5000</Aforo>
+					<Ubicacion>Pista de Atletismo</Ubicacion>
+				</Escenario>
+				<Escenario>
+					<Nombre>Remember Stage 2021</Nombre>
+					<Aforo>4000</Aforo>
+					<Ubicacion>Junto a la Grada Vip</Ubicacion>
+				</Escenario>
+				<Escenario>
+					<Nombre>Drum Stage 2021</Nombre>
+					<Aforo>12000</Aforo>
+					<Ubicacion>Junto a la entrada del recinto</Ubicacion>
+				</Escenario>
 			</Edicion>
 		</Ediciones>
 	</Festival>
