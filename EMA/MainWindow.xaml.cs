@@ -13,6 +13,11 @@ using System.Xml.Linq;
 using System.IO;
 using System.Reflection;
 using System.Windows.Navigation;
+using System.Text.RegularExpressions;
+using System.Collections;
+using System.ComponentModel;
+using System.Diagnostics.Contracts;
+using System.Security.Cryptography;
 
 namespace EMA
 {
@@ -320,7 +325,7 @@ namespace EMA
                             NumeroTelf = decimal.TryParse(artista.Element("NumeroTelefono")?.Value, out var numeroTelf) ? numeroTelf : 0,
                             Correo = artista.Element("Correo")?.Value,
                             Alojamiento = artista.Element("Alojamiento")?.Value,
-                            Peticiones = artista.Element("Peticiones")?.Elements("Imagen").Select(img => img.Value).ToList(),
+                            Peticiones = artista.Element("Peticiones")?.Value?.Split(',').ToList(),
                         }).ToList(),
                         Escenarios = edicion.Descendants("Escenario").Select(escenario => new Escenario
                         {
@@ -444,7 +449,6 @@ namespace EMA
                     {
                         // Asignar los nombres de los artistas al ListBox
                         lstBArtistas.ItemsSource = edicionSeleccionada.Artistas.Select(a => a.Nombre).ToList();
-                        MostrarInfoArtistas(edicionSeleccionada.Artistas);
                     }
                     else
                     {
@@ -456,7 +460,6 @@ namespace EMA
                     {
                         // Asignar los nombres de los escenarios al ListBox
                         lstBoxEscenarios.ItemsSource = edicionSeleccionada.Escenarios.Select(a => a.Nombre).ToList();
-                        
                     }
                     else
                     {
@@ -466,12 +469,6 @@ namespace EMA
                 }
             }
         }
-
-        private void MostrarInfoArtistas(List<Artista> artistas)
-        {
-            
-        }
-
 
         private void MarcarEstado(string estado)
         {
@@ -652,17 +649,52 @@ namespace EMA
         private bool ControlErroresArtista()
         {
             bool sinErrores = true;
-            if (string.IsNullOrWhiteSpace(txtBoxNombre.Text))
+            if (tieneNumeros(txtBoxNombre.Text)) // Nombre no puede tener números
             {
-                sinErrores |= false;
-                txtBoxNombre.ToolTip = this.createToolTip("⚠ El nombre no puede estar vacío.", txtBoxNombre);
-                txtBoxGenero.BorderBrush = Brushes.Red;
+                sinErrores = false;
+                txtBoxNombre.ToolTip = createToolTip("⚠ El nombre no puede contener números.", txtBoxNombre);  
+            }
+            if (tieneLetras(txtBoxCache.Text)) // Cache solo puede ser decimal
+            {
+                sinErrores = false;
+                txtBoxCache.ToolTip = createToolTip("⚠ Este campo solo acepta numeros decimales", txtBoxCache);
             }
 
-            if (this.tieneNumeros(txtBoxNombre.Text))
+            // Expresión regular para el formato hh:mm
+            if (!Regex.IsMatch(txtBoxHora.Text, @"^([01]?[0-9]|2[0-3]):([0-5]?[0-9])$")) // Comprobar formato de la hora
             {
-                sinErrores |= false;
-                txtBoxNombre.ToolTip = this.createToolTip("⚠ El nombre no puede contener números.", txtBoxNombre);  
+                sinErrores = false;
+                txtBoxHora.ToolTip = createToolTip("⚠ La hora debe tener el formato hh:mm", txtBoxHora);
+            }
+
+            DateTime dia;   
+            DateTime.TryParse(dpDia.Text, out dia);
+            var edicion = ObtenerEdicionSeleccionada();
+            DateTime inicio = edicion.FechaInicio;
+            DateTime fin = edicion.FechaFin;
+
+            if (dia < inicio || dia > fin)
+            {
+                sinErrores = false;
+                dpDia.ToolTip = createToolTip("⚠ El día debe de estar entre el inicio y el fin de la edición", dpDia);
+            }
+
+            if (tieneNumeros(txtBoxNombreReal.Text))
+            {
+                sinErrores = false;
+                txtBoxNombre.ToolTip = createToolTip("⚠ El nombre real no puede contener números.", txtBoxNombre);
+            }
+
+            if (ContieneSoloNumeros(txtBoxNumeroTelf.Text))
+            {
+                sinErrores = false;
+                txtBoxNumeroTelf.ToolTip = createToolTip("⚠ El numero de telefono solo puede contener numeros", txtBoxNumeroTelf);
+            }
+
+            if (!txtBoxCorreo.Text.Contains('@') || !txtBoxCorreo.Text.Contains('.'))
+            {
+                sinErrores = false;
+                txtBoxCorreo.ToolTip = createToolTip("⚠ El formato del correo es incorrecto", txtBoxCorreo);
             }
 
             return sinErrores;
@@ -675,12 +707,12 @@ namespace EMA
             return sinErrores;
         }
 
-        private ToolTip createToolTip(string message, TextBox tb)
+        private ToolTip createToolTip(string message, UIElement control)
         {
             ToolTip toolTip = new ToolTip
             {
                 Content = this.CreateCustomToolTip(message),
-                PlacementTarget = tb, // Asociar el ToolTip al TextBox
+                PlacementTarget = control, // Asociar el ToolTip al TextBox
                 Placement = System.Windows.Controls.Primitives.PlacementMode.Top, // Mostrar arriba
                 Background = Brushes.LightPink,
                 Foreground = Brushes.DarkRed,
@@ -690,7 +722,7 @@ namespace EMA
             };
             
             this.toolTipActivos.Add(toolTip);
-            tb.BorderBrush = Brushes.Red;
+            // control.BorderBrush = Brushes.Red;
 
             return toolTip;
         }
@@ -711,37 +743,76 @@ namespace EMA
                 VerticalAlignment = VerticalAlignment.Center
             };
 
-            // Crear un Button para la "X"
-            Button closeButton = new Button
-            {
-                Content = "X",
-                Background = Brushes.Transparent,
-                BorderBrush = Brushes.Transparent,
-                Foreground = Brushes.DarkRed,
-                VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(5, 0, 0, 0)
-            };
-
-            // Evento de clic en la "X" para cerrar el ToolTip
-            closeButton.Click += (sender, e) =>
-            {
-                ToolTip toolTip = txtNombre.ToolTip as ToolTip;
-                if (toolTip != null)
-                {
-                    toolTip.IsOpen = false; // Cerrar el ToolTip
-                }
-            };
-
             // Añadir el texto y el botón al StackPanel
             stackPanel.Children.Add(textBlock);
-            stackPanel.Children.Add(closeButton);
 
             return stackPanel;
         }
 
         private void EliminarArtista()
         {
-            
+            try
+            {
+                // Verificar que se haya seleccionado un festival
+                if (FestivalLstB.SelectedItem == null || EdicionLstB.SelectedItem == null)
+                {
+                    MessageBox.Show("Selecciona un festival y una edicion para eliminar un artista.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Obtener el festival seleccionado
+                string nombreFestival = FestivalLstB.SelectedItem.ToString();
+                var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == nombreFestival);
+
+                if (festivalSeleccionado == null)
+                {
+                    MessageBox.Show("El festival seleccionado no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                // Verificar si también se seleccionó una edición
+                if (EdicionLstB.SelectedItem != null)
+                {
+                    string anioEdicion = EdicionLstB.SelectedItem.ToString();
+                    var edicion = festivalSeleccionado.Ediciones.FirstOrDefault(e => e.Anio == anioEdicion);
+
+                    if (edicion == null)
+                    {
+                        MessageBox.Show("La edición seleccionada no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+                    var artista = lstBArtistas.SelectedItem != null
+                        ? edicion.Artistas.FirstOrDefault(a => a.Nombre == lstBArtistas.SelectedItem.ToString())
+                        : null;
+
+                    if (artista == null)
+                    {
+                        MessageBox.Show("El artista seleccionado no existe o no se ha seleccionado ninguno.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+                    // Eliminar el artista
+                        
+                    edicion.Artistas.Remove(artista);
+                    lstBArtistas.ItemsSource = null;
+                    lstBArtistas.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(e => e.Artistas).Select(a => a.Nombre).ToList();
+                    LimpiarArtista();
+
+                    MessageBox.Show("Artista eliminado correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+                    
+                }
+                else
+                {
+                    if (ControlErroresFestival())
+                    {
+                        // Modificar solo la información del festival
+                        ModificarFestival(festivalSeleccionado);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al modificar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void EliminarEscenario()
@@ -825,8 +896,11 @@ namespace EMA
                 }
                 else
                 {
-                    // Crear un nuevo festival si no existe
-                    CrearNuevoArtista(FestivalLstB.SelectedItem.ToString(), EdicionLstB.SelectedItem.ToString());
+                    if (ControlErroresArtista())
+                    {
+                        CrearNuevoArtista(FestivalLstB.SelectedItem.ToString(), EdicionLstB.SelectedItem.ToString());
+                    }
+
                 }
             }
             catch (Exception ex)
@@ -927,14 +1001,37 @@ namespace EMA
             MessageBox.Show($"Festival '{nuevoFestival.Nombre}' añadido correctamente con su primera edición.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        private void CrearNuevoArtista(string festival, string edición)
+        private void CrearNuevoArtista(string festival, string edicion)
         {
             var nuevoArtista = new Artista
             {
-
+                Nombre = txtBoxNombre.Text,
+                Genero = txtBoxGenero.Text,
+                Biografia = txtBoxBiografia.Text,
+                Contacto = txtBoxContacto.Text,
+                Cache = decimal.Parse(txtBoxCache.Text),
+                Escenario = txtBoxEscenario.Text,
+                Dia = DateTime.Parse(dpDia.Text),
+                Hora = txtBoxHora.Text,
+                Estado = "",
+                NombreReal = txtBoxNombreReal.Text,
+                Direccion = txtBoxDireccion.Text,
+                NumeroTelf = decimal.Parse(txtBoxNumeroTelf.Text),
+                Correo = txtBoxCorreo.Text,
+                Alojamiento = txtBoxAlojamiento.Text,
             };
 
-            festivales.SelectMany(e => e.Ediciones);
+            if (rbConfirmado.IsChecked == true)
+            {
+                nuevoArtista.Estado = "Confirmado";
+            }
+            else if (rbCancelado.IsChecked == true)
+            {
+                nuevoArtista.Estado = "Cancelado";
+            }
+            // Añadir artista
+            festivales.FirstOrDefault(f => f.Nombre == festival)?.Ediciones.FirstOrDefault(e => e.Anio == edicion).Artistas.Add(nuevoArtista);
+
         }
 
         private Edicion CrearEdicionDesdeFormulario()
@@ -1029,7 +1126,92 @@ namespace EMA
 
         private void ModificarArtista()
         {
+            try
+            {
+                // Verificar que se haya seleccionado un festival
+                if (FestivalLstB.SelectedItem == null || EdicionLstB.SelectedItem == null)
+                {
+                    MessageBox.Show("Selecciona un festival y una edicion para modificar un artista.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
 
+                // Obtener el festival seleccionado
+                string nombreFestival = FestivalLstB.SelectedItem.ToString();
+                var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == nombreFestival);
+
+                if (festivalSeleccionado == null)
+                {
+                    MessageBox.Show("El festival seleccionado no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                // Verificar si también se seleccionó una edición
+                if (EdicionLstB.SelectedItem != null)
+                {
+                    string anioEdicion = EdicionLstB.SelectedItem.ToString();
+                    var edicion = festivalSeleccionado.Ediciones.FirstOrDefault(e => e.Anio == anioEdicion);
+
+                    if (edicion == null)
+                    {
+                        MessageBox.Show("La edición seleccionada no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+                    var artista = lstBArtistas.SelectedItem != null
+                        ? edicion.Artistas.FirstOrDefault(a => a.Nombre == lstBArtistas.SelectedItem.ToString())
+                        : null;
+
+                    if (artista == null)
+                    {
+                        MessageBox.Show("El artista seleccionado no existe o no se ha seleccionado ninguno.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+
+                    if (ControlErroresArtista())
+                    {
+                        // Modificar el artista
+                        artista.Nombre = txtBoxNombre.Text;
+                        artista.Genero = txtBoxGenero.Text;
+                        artista.Biografia = txtBoxBiografia.Text;
+                        artista.Contacto = txtBoxContacto.Text;
+                        artista.Cache = decimal.Parse(txtBoxCache.Text);
+                        artista.Escenario = txtBoxEscenario.Text;
+                        artista.Dia = DateTime.Parse(dpDia.Text);
+                        artista.Hora = txtBoxHora.Text;
+                        artista.Estado = "";
+                        artista.NombreReal = txtBoxNombreReal.Text;
+                        artista.Direccion = txtBoxDireccion.Text;
+                        artista.NumeroTelf = decimal.Parse(txtBoxNumeroTelf.Text);
+                        artista.Correo = txtBoxCorreo.Text;
+                        artista.Alojamiento = txtBoxAlojamiento.Text;
+
+                        if (rbConfirmado.IsChecked == true)
+                        {
+                            artista.Estado = "Confirmado";
+                        }
+                        else if (rbCancelado.IsChecked == true)
+                        {
+                            artista.Estado = "Cancelado";
+                        }
+
+                        lstBArtistas.ItemsSource = null;
+                        lstBArtistas.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(e => e.Artistas).Select(a => a.Nombre).ToList();
+
+                        MessageBox.Show("Información del artista modificada correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
+                }
+                else
+                {
+                    if (ControlErroresFestival())
+                    {
+                        // Modificar solo la información del festival
+                        ModificarFestival(festivalSeleccionado);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al modificar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void ModificarEscenario()
@@ -1211,13 +1393,28 @@ namespace EMA
 
         private bool tieneNumeros(string cadena)
         {
-            return !cadena.Any(char.IsDigit);
+            return cadena.Any(char.IsDigit);
+        }
+
+        private static bool tieneLetras(string input)
+        {
+            // Expresión regular: permite solo números, puntos y comas
+            string patron = @"^[0-9.,]+$";
+
+            return !Regex.IsMatch(input, patron);
+        }
+
+        public bool ContieneSoloNumeros(string input)
+        {
+            // Verifica si el string contiene solo números (0-9)
+            return input.All(c => char.IsDigit(c));
         }
 
         private void lstBArtistas_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (lstBArtistas.SelectedItem != null)
             {
+                LimpiarArtista();
                 // Obtener el nombre del artista seleccionado
                 string nombreArtista = lstBArtistas.SelectedItem.ToString();
 
@@ -1228,9 +1425,33 @@ namespace EMA
                 if (artistaSeleccionado != null)
                 {
                     // Mostrar los datos del artista en los controles correspondientes
-                    txtBoxNombre.Text = artistaSeleccionado.Nombre;
-                    txtBoxGenero.Text = artistaSeleccionado.Genero;
-                    txtBoxBiografia.Text = artistaSeleccionado.Biografia;
+                    txtBoxNombre.Text = artistaSeleccionado?.Nombre;
+                    txtBoxGenero.Text = artistaSeleccionado?.Genero;
+                    txtBoxBiografia.Text = artistaSeleccionado?.Biografia;
+                    txtBoxContacto.Text = artistaSeleccionado?.Contacto;
+                    txtBoxCache.Text = artistaSeleccionado?.Cache.ToString();
+                    txtBoxEscenario.Text = artistaSeleccionado?.Escenario;
+                    dpDia.Text = artistaSeleccionado.Dia.ToString();
+                    txtBoxHora.Text = artistaSeleccionado?.Hora;
+                    if (artistaSeleccionado.Estado == "Confirmado")
+                    {
+                        rbConfirmado.IsChecked = true;
+                    }
+                    else if (artistaSeleccionado.Estado == "Cancelado")
+                    {
+                        rbCancelado.IsChecked = true;
+                    }
+                    else
+                    {
+                        rbConfirmado.IsChecked = false;
+                        rbCancelado.IsChecked = false;
+                    }
+                    txtBoxNombreReal.Text = artistaSeleccionado?.NombreReal;
+                    txtBoxDireccion.Text = artistaSeleccionado?.Direccion;
+                    txtBoxNumeroTelf.Text = artistaSeleccionado?.NumeroTelf.ToString();
+                    txtBoxCorreo.Text = artistaSeleccionado?.Correo;
+                    txtBoxAlojamiento.Text = artistaSeleccionado?.Alojamiento;
+                    lstBoxPeticiones.ItemsSource = artistaSeleccionado.Peticiones;
                 }
                 else
                 {
@@ -1254,7 +1475,21 @@ namespace EMA
 
         private void LimpiarArtista()
         {
-
+            txtBoxNombre.Text = string.Empty;
+            txtBoxGenero.Text = string.Empty;
+            txtBoxBiografia.Text = string.Empty;
+            txtBoxContacto.Text = string.Empty;
+            txtBoxCache.Text = string.Empty;
+            txtBoxEscenario.Text = string.Empty;
+            dpDia.Text = string.Empty;
+            txtBoxHora.Text = string.Empty;
+            rbConfirmado.IsChecked = false;
+            rbCancelado.IsChecked = false;
+            txtBoxNombreReal.Text = string.Empty;
+            txtBoxDireccion.Text = string.Empty;
+            txtBoxNumeroTelf.Text = string.Empty;
+            txtBoxCorreo.Text = string.Empty;
+            txtBoxAlojamiento.Text = string.Empty;
         }
 
         private void lstBEscenarios_SelectionChanged(object sender, SelectionChangedEventArgs e)

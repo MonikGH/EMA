@@ -22,7 +22,7 @@
 				<Artista>
 					<Nombre>Natos y Waor</Nombre>
 					<Genero>Hip Hop</Genero>
-					<Biografía>Cantan</Biografía>
+					<Biografia>Cantan</Biografia>
 					<Contacto>12345</Contacto>
 					<Cache>20</Cache>
 					<Escenario>2</Escenario>
@@ -35,7 +35,7 @@
 					<NumeroTelefono>987654321</NumeroTelefono>
 					<Correo>natosywaor@web.es</Correo>
 					<Alojamiento>Hotel PepeyPaco</Alojamiento>
-					<Peticiones>Más dinero, Menos trabajo</Peticiones>
+					<Peticiones>Más dinero,Menos trabajo</Peticiones>
 				</Artista>
 				<Escenario>
 						<Nombre>Zlive Stage</Nombre>
@@ -60,20 +60,20 @@
 				<Artista>
 					<Nombre>Zetazen</Nombre>
 					<Genero>Hip Hop</Genero>
-					<Biografía>Cantan</Biografía>
+					<Biografia>Nació en Madrid</Biografia>
 					<Contacto>12345</Contacto>
 					<Cache>20</Cache>
 					<Escenario>2</Escenario>
-					<Dia>2022-07-12</Dia>
-					<Hora>18:30</Hora>
-					<Estado>Confirmado</Estado>
+					<Dia>2021-06-02</Dia>
+					<Hora>19:00</Hora>
+					<Estado>Cancelado</Estado>
 					<ImagenRuta>/ImagesArtistas/Zetazen.jpg</ImagenRuta>
-					<NombreReal>Pepe y Paco</NombreReal>
-					<Direccion>Calle SinCalle</Direccion>
-					<NumeroTelefono>987654321</NumeroTelefono>
-					<Correo>natosywaor@web.es</Correo>
-					<Alojamiento>Hotel PepeyPaco</Alojamiento>
-					<Peticiones>Más dinero, Menos trabajo</Peticiones>
+					<NombreReal>Rubén</NombreReal>
+					<Direccion>Calle Hola</Direccion>
+					<NumeroTelefono>98765432101</NumeroTelefono>
+					<Correo>zetazen@web.es</Correo>
+					<Alojamiento>Hotel Zetazen</Alojamiento>
+					<Peticiones>Cosas,Hotel</Peticiones>
 				</Artista>
 			</Edicion>
 		</Ediciones>

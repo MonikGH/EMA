@@ -565,7 +565,7 @@
                                     <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtBoxGenero" FontSize="12" Margin="5" HorizontalAlignment="Stretch"/>
 
                                     <Label Grid.Row="2" Grid.Column="0" FontSize="12" Content="Biografía" Foreground="#FF2A1C78" VerticalAlignment="Center" HorizontalAlignment="Right"/>
-                                    <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtBoxBiografia" FontSize="12" Margin="5" HorizontalAlignment="Stretch" Height="60"/>
+                                    <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtBoxBiografia" FontSize="12" Margin="5" HorizontalAlignment="Stretch"/>
 
                                     <Label Grid.Row="3" Grid.Column="0" FontSize="12" Content="Contacto" Foreground="#FF2A1C78" VerticalAlignment="Center" HorizontalAlignment="Right"/>
                                     <TextBox Grid.Row="3" Grid.Column="1" x:Name="txtBoxContacto" FontSize="12" Margin="5" HorizontalAlignment="Stretch"/>
@@ -649,22 +649,42 @@
                                         </Border>
 
                                         <Border Grid.Row="1" BorderBrush="Black" BorderThickness="1">
-                                            <TextBox VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Padding="5"/>
+                                            <TextBox x:Name="txtBoxNombreReal" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Padding="5"/>
                                         </Border>
 
                                         <Border Grid.Row="2" BorderBrush="Black" BorderThickness="1">
-                                            <Label Content="Dirección/es" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="12" Padding="5"/>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Label Content="Dirección/es" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="12" Padding="5"/>
+                                                <TextBox x:Name="txtBoxDireccion" Grid.Column="1" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"/>
+                                            </Grid>
                                         </Border>
 
                                         <Border Grid.Row="3" BorderBrush="Black" BorderThickness="1">
-                                            <Label Content="Número/s de teléfono" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="12" Padding="5"/>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Label Content="Número/s de teléfono" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="12" Padding="5"/>
+                                                <TextBox x:Name="txtBoxNumeroTelf" Grid.Column="1" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"/>
+                                            </Grid>
                                         </Border>
 
                                         <Border Grid.Row="4" BorderBrush="Black" BorderThickness="1">
-                                            <Label Content="Correo electrónico/s" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="12" Padding="5"/>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Label Content="Correo electrónico/s" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="12" Padding="5"/>
+                                                <TextBox x:Name="txtBoxCorreo" Grid.Column="1" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"/>
+                                            </Grid>
                                         </Border>
                                     </Grid>
-
 
                                 </Grid>
 
@@ -684,7 +704,7 @@
 
                                     <Label Grid.Row="0" Grid.Column="0" FontSize="12" Content="Alojamiento" VerticalAlignment="Center" 
                Foreground="#FF2A1C78" Margin="0,0,10,0" HorizontalAlignment="Right"/>
-                                    <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtAlojamiento" FontSize="12" VerticalAlignment="Stretch"
+                                    <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtBoxAlojamiento" FontSize="12" VerticalAlignment="Stretch"
                  Margin="5" HorizontalAlignment="Stretch"/>
 
                                     <Label Grid.Row="1" Grid.Column="0" FontSize="12" Content="Peticiones" VerticalAlignment="Top" 
