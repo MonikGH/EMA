@@ -1151,6 +1151,7 @@ namespace EMA
                     string anioEdicion = EdicionLstB.SelectedItem.ToString();
                     var edicion = festivalSeleccionado.Ediciones.FirstOrDefault(e => e.Anio == anioEdicion);
 
+                    // COmprobar si la edición es null
                     if (edicion == null)
                     {
                         MessageBox.Show("La edición seleccionada no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
