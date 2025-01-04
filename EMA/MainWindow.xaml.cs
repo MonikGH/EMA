@@ -159,7 +159,8 @@ namespace EMA
                 (specificButton.Name == "btnYoutubeD" || specificButton.Name == "btnInstagramD" || specificButton.Name == "btnXD" ||
                 specificButton.Name == "BtnAnterior" || specificButton.Name == "BtnSiguiente" || specificButton.Name == "btnEnlaceVideoPromocional" ||
                 specificButton.Name == "btnYoutubeA" || specificButton.Name == "btnInstagramA" || specificButton.Name == "btnXA" ||
-                specificButton.Name == "btnYoutubeE" || specificButton.Name == "btnInstagramE" || specificButton.Name == "btnXE"))
+                specificButton.Name == "btnYoutubeE" || specificButton.Name == "btnInstagramE" || specificButton.Name == "btnXE" ||
+                specificButton.Name == "btnMyMaps" || specificButton.Name == "btnMapaPlanoPInteres"))
             {
                 // Dejar habilitados estos botones específicos
                 specificButton.IsEnabled = true;
@@ -1526,6 +1527,13 @@ namespace EMA
         {
 
         }
+
+        private void btnMapaPlanoPInteres_Click(object sender, RoutedEventArgs e)
+        {
+            PlanoFestival ventanaPlanoFestival = new PlanoFestival();
+            ventanaPlanoFestival.Show();
+        }
+
     }
 }
 
