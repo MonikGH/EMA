@@ -310,11 +310,10 @@
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="2*"/>
                             </Grid.ColumnDefinitions>
 
                             <!-- ScrollViewer para el carrusel -->
-                            <ScrollViewer  Grid.Column="2"  x:Name="ImageScrollViewerGal" Width="280" Height="90" Margin="-550,-10,0,0"
+                            <ScrollViewer x:Name="ImageScrollViewerGal" Width="280" Height="90" VerticalAlignment="Center" HorizontalAlignment="Center"
                                 HorizontalScrollBarVisibility="Hidden"
                                 VerticalScrollBarVisibility="Disabled"
                                 PanningMode="HorizontalOnly"
