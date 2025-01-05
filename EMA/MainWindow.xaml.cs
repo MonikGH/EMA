@@ -35,8 +35,11 @@ namespace EMA
         private Point _startPoint;
         private double _scrollStartOffset;
 
-        // Colección de imágenes para el carrusel
-        public ObservableCollection<string> Images { get; set; }
+        // Colecciones de imágenes para carruseles
+        public ObservableCollection<string> ImagesEsc { get; set; }
+        public ObservableCollection<string> ImagesGaleriaCarteles { get; set; }
+        public ObservableCollection<Escenario> Escenarios { get; set; }
+
 
         public MainWindow(String correo)
         {
@@ -48,9 +51,23 @@ namespace EMA
             FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
             lstBArtistas.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(e => e.Artistas).Select(a => a.Nombre).ToList();
             lstBoxEscenarios.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(esc => esc.Escenarios).Select(a => a.Nombre).ToList();
+            Escenarios = new ObservableCollection<Escenario>();
+            dgEscenarios.ItemsSource = Escenarios; // Asignar la colección al DataGrid
 
-            // Inicializa la lista con las rutas de las imágenes
-            Images = new ObservableCollection<string>
+            ImagesGaleriaCarteles = new ObservableCollection<string>
+            {
+
+            };
+
+            // Asignar la colección al ItemsControl
+            ImageCarouselGal.ItemsSource = ImagesGaleriaCarteles;
+
+            // Vincular eventos de ratón
+            ImageScrollViewerGal.PreviewMouseDown += ImageScrollViewerGal_MouseDown;
+            ImageScrollViewerGal.PreviewMouseMove += ImageScrollViewerGal_MouseMove;
+            ImageScrollViewerGal.PreviewMouseUp += ImageScrollViewerGal_MouseUp;
+
+            ImagesEsc = new ObservableCollection<string>
         {
             "ImagesPuntosInteres/P_Interes1.png",
             "ImagesPuntosInteres/P_Interes2.png",
@@ -58,12 +75,12 @@ namespace EMA
             "ImagesPuntosInteres/P_Interes4.png"
         };
             // Asignar la colección al ItemsControl
-            ImageCarousel.ItemsSource = Images;
+            ImageCarouselEsc.ItemsSource = ImagesEsc;
 
             // Vincular eventos de ratón
-            ImageScrollViewer.PreviewMouseDown += ImageScrollViewer_MouseDown;
-            ImageScrollViewer.PreviewMouseMove += ImageScrollViewer_MouseMove;
-            ImageScrollViewer.PreviewMouseUp += ImageScrollViewer_MouseUp;
+            ImageScrollViewerEsc.PreviewMouseDown += ImageScrollViewer_MouseDown;
+            ImageScrollViewerEsc.PreviewMouseMove += ImageScrollViewer_MouseMove;
+            ImageScrollViewerEsc.PreviewMouseUp += ImageScrollViewer_MouseUp;
 
             this.PreviewMouseDown += Window_PreviewMouseDown;
         }
@@ -81,53 +98,31 @@ namespace EMA
             }
         }
 
-        // Método para mostrar la imagen actual
-        private void MostrarImagen(string rutaImagen)
+
+        private void CargarGaleria(List<string> rutasImagenes)
         {
             try
             {
-                // Verifica que la ruta no sea nula ni vacía
-                if (string.IsNullOrEmpty(rutaImagen))
+                // Limpia la colección antes de agregar nuevas imágenes
+                ImagesGaleriaCarteles.Clear();
+
+                if (rutasImagenes == null || rutasImagenes.Count == 0)
                 {
-                    throw new Exception("La ruta de la imagen está vacía.");
+                    throw new Exception("No hay imágenes para mostrar.");
                 }
 
-                // Carga la imagen desde la ruta
-                var uri = new Uri(rutaImagen, UriKind.RelativeOrAbsolute);
-
-                // Muestra la imagen en el control
-                FotoActual.Source = new BitmapImage(uri);
+                // Agregar rutas de imágenes a la colección
+                foreach (var ruta in rutasImagenes)
+                {
+                    if (!string.IsNullOrEmpty(ruta))
+                    {
+                        ImagesGaleriaCarteles.Add(ruta);
+                    }
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al cargar la imagen: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
-
-        private void BtnAnterior_Click(object sender, RoutedEventArgs e)
-        {
-            if (rutasImagenes != null && rutasImagenes.Count > 0)
-            {
-                indiceActual--;
-                if (indiceActual < 0)
-                {
-                    indiceActual = rutasImagenes.Count - 1; // Regresa al final de la lista
-                }
-                MostrarImagen(rutasImagenes[indiceActual]);
-            }
-        }
-
-        private void BtnSiguiente_Click(object sender, RoutedEventArgs e)
-        {
-            if (rutasImagenes != null && rutasImagenes.Count > 0)
-            {
-                indiceActual++;
-                if (indiceActual >= rutasImagenes.Count)
-                {
-                    indiceActual = 0; // Regresa al inicio de la lista
-                }
-                MostrarImagen(rutasImagenes[indiceActual]);
+                MessageBox.Show($"Error al cargar la galería: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -193,6 +188,19 @@ namespace EMA
             {
                 button.IsEnabled = isEnabled;
             }
+
+            else if (element is DataGrid dataGrid)
+            {
+                // Aquí configuramos el DataGrid para que esté en modo solo lectura si isEnabled es false
+                dataGrid.IsReadOnly = !isEnabled;
+
+                // Hacer que las columnas sean también no editables cuando el DataGrid está en solo lectura, lo puedes hacer de esta forma:
+                foreach (var column in dataGrid.Columns)
+                {
+                    column.IsReadOnly = !isEnabled;
+                }
+            }
+
             else if (element is Panel panel)
             {
                 foreach (UIElement child in panel.Children)
@@ -432,12 +440,11 @@ namespace EMA
                     rutasImagenes = edicionSeleccionada.Galeria;
                     if (rutasImagenes != null && rutasImagenes.Count > 0)
                     {
-                        indiceActual = 0;
-                        MostrarImagen(rutasImagenes[indiceActual]);
+                        CargarGaleria(rutasImagenes);
                     }
                     else
                     {
-                        FotoActual.Source = null; // Limpia la imagen si no hay rutas
+                        ImagesGaleriaCarteles.Clear(); // Limpia el carrusel si no hay imágenes
                     }
 
                     // Cargar el enlace del video promocional
@@ -1279,23 +1286,41 @@ namespace EMA
             ventanaUsuario.Show();
         }
 
-          private void OnShowDateTime(object sender, RoutedEventArgs e) // DateTimePicker creado a mano para mayor personalización...
-          {
+        private void OnShowDateTime(object sender, RoutedEventArgs e)
+        {
             if (datePicker.SelectedDate.HasValue && timePicker.SelectedItem is ComboBoxItem selectedTime)
             {
                 string timeString = selectedTime.Content.ToString();
                 DateTime selectedDateTime = DateTime.Parse($"{datePicker.SelectedDate.Value.ToShortDateString()} {timeString}");
+
+                // Obtener el nombre del artista seleccionado
+                string nombreArtista = lstBArtistas.SelectedItem.ToString();
+                // Buscar al artista en la lista de artistas de la edición seleccionada
+                var edicionSeleccionada = ObtenerEdicionSeleccionada();
+                var artistaSeleccionado = edicionSeleccionada?.Artistas.FirstOrDefault(a => a.Nombre == nombreArtista);
+                // Crear una nueva fila con la información seleccionada
+                var nuevaFila = new Escenario
+                {
+                    ArtistaGrupo = nombreArtista, // Ajustar esto
+                    Día = selectedDateTime.ToShortDateString(),
+                    Hora = selectedDateTime.ToShortTimeString()
+                };
+
+                // Añadir la nueva fila al ObservableCollection
+                Escenarios.Add(nuevaFila);
+
+                // Mostrar la fecha y hora en un MessageBox (opcional)
                 MessageBox.Show($"Fecha y Hora seleccionada: {selectedDateTime}");
             }
-          }
+        }
 
         // Evento: Se inicia el arrastre
         private void ImageScrollViewer_MouseDown(object sender, MouseButtonEventArgs e)
         {
             _isDragging = true;
-            _startPoint = e.GetPosition(ImageScrollViewer);
-            _scrollStartOffset = ImageScrollViewer.HorizontalOffset;
-            ImageScrollViewer.CaptureMouse(); // Captura el ratón
+            _startPoint = e.GetPosition(ImageScrollViewerEsc);
+            _scrollStartOffset = ImageScrollViewerEsc.HorizontalOffset;
+            ImageScrollViewerEsc.CaptureMouse(); // Captura el ratón
         }
 
         // Evento: Se realiza el arrastre
@@ -1304,11 +1329,11 @@ namespace EMA
             if (_isDragging)
             {
                 // Calcular el desplazamiento
-                Point currentPoint = e.GetPosition(ImageScrollViewer);
+                Point currentPoint = e.GetPosition(ImageScrollViewerEsc);
                 double delta = _startPoint.X - currentPoint.X;
 
                 // Actualizar el desplazamiento del ScrollViewer
-                ImageScrollViewer.ScrollToHorizontalOffset(_scrollStartOffset + delta);
+                ImageScrollViewerEsc.ScrollToHorizontalOffset(_scrollStartOffset + delta);
             }
         }
 
@@ -1316,7 +1341,37 @@ namespace EMA
         private void ImageScrollViewer_MouseUp(object sender, MouseButtonEventArgs e)
         {
             _isDragging = false;
-            ImageScrollViewer.ReleaseMouseCapture(); // Liberar el ratón
+            ImageScrollViewerEsc.ReleaseMouseCapture(); // Liberar el ratón
+        }
+
+        // Evento: Se inicia el arrastre
+        private void ImageScrollViewerGal_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            _isDragging = true;
+            _startPoint = e.GetPosition(ImageScrollViewerGal);
+            _scrollStartOffset = ImageScrollViewerGal.HorizontalOffset;
+            ImageScrollViewerGal.CaptureMouse(); // Captura el ratón
+        }
+
+        // Evento: Se realiza el arrastre
+        private void ImageScrollViewerGal_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (_isDragging)
+            {
+                // Calcular el desplazamiento
+                Point currentPoint = e.GetPosition(ImageScrollViewerGal);
+                double delta = _startPoint.X - currentPoint.X;
+
+                // Actualizar el desplazamiento del ScrollViewer
+                ImageScrollViewerGal.ScrollToHorizontalOffset(_scrollStartOffset + delta);
+            }
+        }
+
+        // Evento: Se detiene el arrastre
+        private void ImageScrollViewerGal_MouseUp(object sender, MouseButtonEventArgs e)
+        {
+            _isDragging = false;
+            ImageScrollViewerGal.ReleaseMouseCapture(); // Liberar el ratón
         }
 
         private void btnCargarImagenCartel_Click(object sender, RoutedEventArgs e)
@@ -1353,14 +1408,8 @@ namespace EMA
                     // Copiar la imagen seleccionada a la carpeta de destino
                     File.Copy(openFileDialog.FileName, destinationPath, overwrite: true);
 
-                    // Mostrar la imagen recién subida en el control Image
-                    BitmapImage bitmap = new BitmapImage();
-                    bitmap.BeginInit();
-                    bitmap.UriSource = new Uri(destinationPath, UriKind.Absolute);  // Ruta absoluta
-                    bitmap.CacheOption = BitmapCacheOption.OnLoad; // Evita bloquear el archivo
-                    bitmap.EndInit();
-
-                    FotoActual.Source = bitmap;  // Asigna la imagen al control Image
+                    // Agregar la nueva imagen a la colección del carrusel
+                    ImagesGaleriaCarteles.Add(destinationPath);
 
                     // Asignar imagen a la edición correspondiente
 
@@ -1373,7 +1422,7 @@ namespace EMA
                         if (edicionSeleccionada != null)
                         {
                             edicionSeleccionada.Galeria.Add(destinationPath);
-                            MessageBox.Show("Artista añadido correctamente.");
+                            MessageBox.Show("Imagen del artista/grupo añadida correctamente.");
                         }
                         else
                         {
@@ -1534,6 +1583,74 @@ namespace EMA
             ventanaPlanoFestival.Show();
         }
 
+        private void btnCargarImagenPInteres_Click(object sender, RoutedEventArgs e)
+        {
+            {
+                // Crear el cuadro de diálogo para seleccionar el archivo
+                OpenFileDialog openFileDialog = new OpenFileDialog
+                {
+                    Filter = "Archivos de imagen|*.jpg;*.jpeg;*.png;*.bmp;*.gif|Todos los archivos|*.*"
+                };
+
+                // Abrir el cuadro de diálogo y verificar si se seleccionó un archivo
+                if (openFileDialog.ShowDialog() == true)
+                {
+                    try
+                    {
+                        // Obtener el nombre del archivo seleccionado
+                        string fileName = Path.GetFileName(openFileDialog.FileName);
+
+                        // Obtener la ruta base del proyecto
+                        string projectDirectory = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.FullName; // Obtiene la raíz del proyecto
+
+                        // Construir la ruta hacia la carpeta 'ImagesCarteles' dentro del proyecto
+                        string destinationDirectory = Path.Combine(projectDirectory, "EMA\\ImagesPuntosInteres");
+
+                        // Verificar si la carpeta existe, si no, crearla
+                        if (!Directory.Exists(destinationDirectory))
+                        {
+                            Directory.CreateDirectory(destinationDirectory);
+                        }
+
+                        // Ruta completa de destino
+                        string destinationPath = Path.Combine(destinationDirectory, fileName);
+
+                        // Copiar la imagen seleccionada a la carpeta de destino
+                        File.Copy(openFileDialog.FileName, destinationPath, overwrite: true);
+
+                        // Agregar la nueva imagen a la colección del carrusel
+                        ImagesEsc.Add(destinationPath);
+
+                        // Asignar imagen a la edición correspondiente
+
+                        var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == FestivalLstB.SelectedItem as string);
+                        if (festivalSeleccionado != null)
+                        {
+                            var listaEdiciones = festivalSeleccionado.Ediciones;
+                            var edicionSeleccionada = festivalSeleccionado.Ediciones.FirstOrDefault(ed => ed.Anio == EdicionLstB.SelectedItem as string);
+
+                            if (edicionSeleccionada != null)
+                            {
+                                MessageBox.Show("Imagen añadida correctamente.");
+                            }
+                            else
+                            {
+                                MessageBox.Show("No se encontró la edición.");
+                            }
+                        }
+                        else
+                        {
+                            MessageBox.Show("No se encontró el festival.");
+                        }
+
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Error al cargar la imagen: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+            }
+        }
     }
 }
 
