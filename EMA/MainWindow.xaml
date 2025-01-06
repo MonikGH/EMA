@@ -629,7 +629,7 @@
                                         <RowDefinition Height="3*"/>
                                     </Grid.RowDefinitions>
 
-                                    <Image x:Name="imgArtista" Source="ImagesArtistas/NatosYWaor.jpg" Margin="5" Grid.Row="0"/>
+                                    <Image x:Name="imgArtista" Margin="5" Grid.Row="0"/>
 
                                     <Grid Grid.Row="1">
                                         <Grid.RowDefinitions>

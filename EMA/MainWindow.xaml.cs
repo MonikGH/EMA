@@ -1453,6 +1453,9 @@ namespace EMA
                     txtBoxCorreo.Text = artistaSeleccionado?.Correo;
                     txtBoxAlojamiento.Text = artistaSeleccionado?.Alojamiento;
                     lstBoxPeticiones.ItemsSource = artistaSeleccionado.Peticiones;
+                    BitmapImage bitmap = new BitmapImage(new Uri(artistaSeleccionado.ImagenRuta, UriKind.Relative));
+
+                    imgArtista.Source = bitmap;
                 }
                 else
                 {
