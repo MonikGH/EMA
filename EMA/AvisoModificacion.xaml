@@ -87,11 +87,11 @@
                     BorderThickness="3" Click="btnCancelarAvisoModi_Click" Style="{StaticResource RoundedButtonStyle}"
                     MouseEnter="btnCancelarAvisoModi_MouseEnter" MouseLeave="btnCancelarAvisoModi_MouseLeave" />
 
-                <Button x:Name="btnAvisoModi" Content="Eliminar" Width="158" Height="32" HorizontalAlignment="Left" Margin="168,0,0,0"
+                <Button x:Name="btnAvisoModi" Content="Modificar" Width="158" Height="32" HorizontalAlignment="Left" Margin="168,0,0,0"
                     Grid.Row="1" VerticalAlignment="Center"
                     Foreground="White" FontFamily="Arial Black" Background="Purple"
                     FontSize="16" BorderBrush="Purple" BorderThickness="3" 
-                    Style="{StaticResource RoundedButtonStyle}" MouseEnter="btnAvisoModi_MouseEnter" MouseLeave="btnAvisoModi_MouseLeave" />
+                    Style="{StaticResource RoundedButtonStyle}" MouseEnter="btnAvisoModi_MouseEnter" MouseLeave="btnAvisoModi_MouseLeave" Click="btnAvisoModi_Click" />
             </Grid>
         </Border>
     </Border>

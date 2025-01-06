@@ -19,6 +19,8 @@ namespace EMA
     /// </summary>
     public partial class AvisoModificacion : Window
     {
+        public bool Confirmar { get; private set; }
+
         public AvisoModificacion()
         {
             InitializeComponent();
@@ -26,7 +28,8 @@ namespace EMA
 
         private void btnCancelarAvisoModi_Click(object sender, RoutedEventArgs e)
         {
-            this.Hide();
+            this.Confirmar = false;
+            this.Close();
         }
 
         private void btnCancelarAvisoModi_MouseEnter(object sender, MouseEventArgs e)
@@ -61,6 +64,12 @@ namespace EMA
                 // Establecer el background al color definido
                 boton.Background = new SolidColorBrush(Colors.Purple);
             }
+        }
+
+        private void btnAvisoModi_Click(object sender, RoutedEventArgs e)
+        {
+            this.Confirmar = true;
+            this.Close();
         }
     }
 }
