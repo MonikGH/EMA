@@ -201,6 +201,7 @@
     <Resource Include="ImagesIconosUsuario\icono_MYMAPS.png" />
     <Resource Include="ImagesIconosUsuario\icono_folder.png" />
     <Resource Include="ImagesIconosUsuario\icono_visualizacion.png" />
+    <Resource Include="ImagesArtistas\Zetazen.jpg" />
     <Content Include="ImagesPatrocinadores\patrocinador2.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
