@@ -119,13 +119,51 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <Label Content="Correo Electrónico" FontFamily="Arial Black" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="30,0,0,0" />
+            <Label Content="Correo Electrónico" FontFamily="Arial Black" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="25,0,0,0" />
             <TextBox x:Name="txtBoxCorreo" Grid.Row="1" VerticalAlignment="Center" TextWrapping="Wrap" Margin="30,0,-30,20" PreviewKeyDown="txtBoxCorreo_PreviewKeyDown"/>
 
 
-            <Label Grid.Row="2" Content="Contraseña" FontFamily="Arial Black" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="30,10,0,10"/>
+            <Label Grid.Row="2" Content="Contraseña" FontFamily="Arial Black" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="24,10,0,10"/>
             <TextBox x:Name="txtBoxContrasenia" Grid.Row="3" VerticalAlignment="Center" TextWrapping="Wrap" Margin="30,0,-30,0" PreviewKeyDown="txtBoxContrasenia_PreviewKeyDown"/>
-
+             
+            <Button x:Name="btnVisualizacionContraseña" HorizontalAlignment="Right"
+                    Width="20" Height="20" VerticalAlignment="Bottom" BorderBrush="{x:Null}"
+                    Margin="0,0,-69,-2" Grid.Row="3" Click="btnVisualizacionContraseña_Click" >
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="Background">
+                            <Setter.Value>
+                                <ImageBrush ImageSource="/ImagesIconosUsuario/icono_visualizacion.png" />
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                        <Setter Property="RenderTransform">
+                            <Setter.Value>
+                                <ScaleTransform ScaleX="1" ScaleY="1"/>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
             <Label x:Name="lblCorreoError" Content="El correo electrónico no es correcto"  Margin="27,18,0,43" 
             Grid.Row="1" FontFamily="Arial Black" 
             Visibility="Collapsed"
