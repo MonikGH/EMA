@@ -20,9 +20,13 @@ namespace EMA
     /// </summary>
     public partial class VentanaLogin : Window
     {
+        private bool mostrarContrasenia = false; // Bandera para alternar entre mostrar/ocultar
+        private string contraseniaReal = string.Empty; // Almacena la contraseña real
+
         public VentanaLogin()
         {
             InitializeComponent();
+            txtBoxContrasenia.Text = string.Empty; // Vacía el contenido inicial
         }
 
         private void btnCorreoElectronico_Click(object sender, RoutedEventArgs e)
@@ -88,7 +92,7 @@ namespace EMA
         private bool checkCredentials()
         {
             bool correct_email = isEmailValid();
-            bool correct_password = String.Equals(this.txtBoxContrasenia.Text, "ipolab");
+            bool correct_password = String.Equals(contraseniaReal, "ipolab");
 
             return correct_email && correct_password;
         }
@@ -121,7 +125,62 @@ namespace EMA
             {
                 // Mover el foco al anterior TextBox: txtBoxCorreo
                 txtBoxCorreo.Focus();
+                return; // No procesar más si se presiona la flecha hacia arriba
             }
+
+            else if (e.Key == Key.Enter)
+            {
+                // Invoca manualmente el evento Click del botón iniciar sesión
+                btnIniciarSesion_Click(btnIniciarSesion, new RoutedEventArgs());
+                return;
+            }
+
+            else if (e.Key == Key.Back && contraseniaReal.Length > 0)
+            {
+                // Eliminar el último carácter si se presiona Backspace
+                contraseniaReal = contraseniaReal.Substring(0, contraseniaReal.Length - 1);
+            }
+
+            else if (e.Key >= Key.A && e.Key <= Key.Z)
+            {
+                char newChar = (char)(e.Key - Key.A + (Keyboard.IsKeyToggled(Key.CapsLock) ? 'A' : 'a'));
+                if (Keyboard.Modifiers.HasFlag(ModifierKeys.Shift))
+                {
+                    newChar = char.IsUpper(newChar) ? char.ToLower(newChar) : char.ToUpper(newChar);
+                }
+                contraseniaReal += newChar;
+            }
+            else if (e.Key >= Key.D0 && e.Key <= Key.D9)
+            {
+                contraseniaReal += (char)(e.Key - Key.D0 + '0');
+            }
+            else if (e.Key >= Key.NumPad0 && e.Key <= Key.NumPad9)
+            {
+                contraseniaReal += (char)(e.Key - Key.NumPad0 + '0');
+            }
+
+            e.Handled = true; // Prevenir la visualización del carácter real
+            ActualizarContenidoVisible();
+        }
+
+        private void btnVisualizacionContraseña_Click(object sender, RoutedEventArgs e)
+        {
+            mostrarContrasenia = !mostrarContrasenia; // Alternar entre mostrar y ocultar
+            ActualizarContenidoVisible();
+        }
+
+        private void ActualizarContenidoVisible()
+        {
+            if (mostrarContrasenia)
+            {
+                txtBoxContrasenia.Text = contraseniaReal; // Mostrar la contraseña real
+            }
+            else
+            {
+                txtBoxContrasenia.Text = new string('*', contraseniaReal.Length); // Mostrar asteriscos
+            }
+
+            txtBoxContrasenia.CaretIndex = txtBoxContrasenia.Text.Length; // Mantener el cursor al final
         }
 
     }

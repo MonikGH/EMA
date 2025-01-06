@@ -1422,7 +1422,7 @@ namespace EMA
                         if (edicionSeleccionada != null)
                         {
                             edicionSeleccionada.Galeria.Add(destinationPath);
-                            MessageBox.Show("Imagen del artista/grupo añadida correctamente.");
+                            MessageBox.Show("Imagen del cartel añadida correctamente.");
                         }
                         else
                         {
