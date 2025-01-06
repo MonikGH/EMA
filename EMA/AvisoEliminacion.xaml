@@ -88,7 +88,7 @@
                         Grid.Row="1" VerticalAlignment="Center"
                         Foreground="White" FontFamily="Arial Black"  Background="Purple"
                         FontSize="16" BorderBrush="Purple" BorderThickness="3" 
-                        Style="{StaticResource RoundedButtonStyle}" MouseEnter="btnAvisoEli_MouseEnter" MouseLeave="btnAvisoEli_MouseLeave" />
+                        Style="{StaticResource RoundedButtonStyle}" MouseEnter="btnAvisoEli_MouseEnter" MouseLeave="btnAvisoEli_MouseLeave" Click="btnAvisoEli_Click" />
             </Grid>
         </Border>
     </Border>

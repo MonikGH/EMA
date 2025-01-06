@@ -235,6 +235,11 @@ namespace EMA
             }
         }
 
+        private void btnRRSSFestivales_Click(object sender, RoutedEventArgs e)
+        {
+            
+        }
+
         private void btnYoutube_Click(object sender, RoutedEventArgs e) => OpenUrl("https://www.youtube.com/");
         private void btnInstagram_Click(object sender, RoutedEventArgs e) => OpenUrl("https://www.instagram.com/monicaanovillo/");
         private void btnX_Click(object sender, RoutedEventArgs e) => OpenUrl("https://x.com/moniiiktw");
@@ -519,6 +524,17 @@ namespace EMA
                     // Actualizar el precio de la entrada dependiendo del tipo seleccionado
                     ActualizarPrecioEntrada(edicionSeleccionada);
                 }
+
+                if (rbVIP.IsChecked == true)
+                {
+                    txtPrecioEntradaVIP.Visibility = Visibility.Visible;
+                    txtPrecioEntradaNormal.Visibility = Visibility.Collapsed;
+                }
+                else if (rbNormal.IsChecked == true)
+                {
+                    txtPrecioEntradaVIP.Visibility = Visibility.Collapsed;
+                    txtPrecioEntradaNormal.Visibility = Visibility.Visible;
+                }
             }
         }
 
@@ -566,19 +582,25 @@ namespace EMA
         private void EliminarBtn_Click(object sender, RoutedEventArgs e)
         {
             int selectedTab = MainTabControl.SelectedIndex;
+            AvisoEliminacion aviso = new AvisoEliminacion();
+            aviso.ShowDialog();
 
-            switch(selectedTab)
+            if (aviso.Confirmar)
             {
-                case 0:
-                    EliminarFestival();
-                    break;
-                case 1:
-                    EliminarArtista();
-                    break;
-                case 2:
-                    EliminarEscenario();
-                    break;
+                switch (selectedTab)
+                {
+                    case 0:
+                        EliminarFestival();
+                        break;
+                    case 1:
+                        EliminarArtista();
+                        break;
+                    case 2:
+                        EliminarEscenario();
+                        break;
+                }
             }
+            
         }
 
         private void EliminarFestival()
@@ -1065,20 +1087,26 @@ namespace EMA
         {
             int selectedTab = MainTabControl.SelectedIndex;
 
-            // Comprobar en qué pestaña se encuentra el usuario
-            switch (selectedTab)
+            AvisoModificacion aviso = new AvisoModificacion();
+            aviso.ShowDialog();
+
+            if (aviso.Confirmar)
             {
-                case 0:
-                    this.ModificarFestival();
-                    break;
-                case 1:
-                    this.ModificarArtista();
-                    break;
-                case 2:
-                    this.ModificarEscenario();
-                    break;
+                // Comprobar en qué pestaña se encuentra el usuario
+                switch (selectedTab)
+                {
+                    case 0:
+                        this.ModificarFestival();
+                        break;
+                    case 1:
+                        this.ModificarArtista();
+                        break;
+                    case 2:
+                        this.ModificarEscenario();
+                        break;
+                }
             }
-            
+          
         }
 
         private void ModificarFestival()
@@ -1259,9 +1287,16 @@ namespace EMA
             edicion.FechaInicio = nuevaFechaInicio.Value;
             edicion.FechaFin = nuevaFechaFin.Value;
             edicion.Estado = nuevoEstado;
-            edicion.PrecioVIP = decimal.TryParse(txtPrecioEntradaVIP.Text, out decimal vip) ? vip : edicion.PrecioVIP;
-            edicion.PrecioNormal = decimal.TryParse(txtPrecioEntradaNormal.Text, out decimal normal) ? normal : edicion.PrecioNormal;
 
+            if (rbVIP.IsChecked == true)
+            {
+                edicion.PrecioVIP = decimal.TryParse(txtPrecioEntradaVIP.Text, out decimal vip) ? vip : edicion.PrecioVIP;
+            }
+            else if (rbNormal.IsChecked == true)
+            {
+                edicion.PrecioNormal = decimal.TryParse(txtPrecioEntradaNormal.Text, out decimal normal) ? normal : edicion.PrecioNormal;
+            }
+            
             // Actualizar la lista de ediciones en el ListBox
             EdicionLstB.ItemsSource = null;
             EdicionLstB.ItemsSource = festival.Ediciones.Select(e => e.Anio).ToList();
@@ -1458,7 +1493,7 @@ namespace EMA
         public bool ContieneSoloNumeros(string input)
         {
             // Verifica si el string contiene solo números (0-9)
-            return input.All(c => char.IsDigit(c));
+            return !input.All(char.IsDigit);
         }
 
         private void lstBArtistas_SelectionChanged(object sender, SelectionChangedEventArgs e)
