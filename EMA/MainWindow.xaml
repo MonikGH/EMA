@@ -450,6 +450,26 @@
                                     <TextBox x:Name="txtPrecioEntradaVIP" Width="106" Height="23" />
                                 </Grid>
                             </StackPanel>
+                            <StackPanel Grid.Column="2" Grid.ColumnSpan="2" Width="60" Orientation="Horizontal" Margin="90,8,0,0">
+                                
+                                <Button x:Name="btnEur" FontFamily="Arial Black" Width="20" Height="23" Content="€" Click="btnEur_Click">
+                                    <Button.Effect>
+                                        <DropShadowEffect/>
+                                    </Button.Effect>
+                                </Button>
+
+                                <Button x:Name="btnDolar" FontFamily="Arial Black" Width="20" Height="23" Content="$" Click="btnDolar_Click">
+                                    <Button.Effect>
+                                        <DropShadowEffect/>
+                                    </Button.Effect>
+                                </Button>
+
+                                <Button x:Name="btnLibra" FontFamily="Arial Black"  Width="20" Height="23" Content="£" Click="btnLibra_Click">
+                                    <Button.Effect>
+                                        <DropShadowEffect/>
+                                    </Button.Effect>
+                                </Button>
+                            </StackPanel>
                         </Grid>
                     </GroupBox>
 
@@ -889,7 +909,7 @@
                         <!-- Lista de Escenarios -->
                         <GroupBox Header="Lista de Escenarios" Grid.Row="0" Grid.RowSpan="3" Grid.Column="0"
                       BorderBrush="Black" BorderThickness="2" Margin="5" VerticalAlignment="Stretch">
-                            <ListBox x:Name="lstBoxEscenarios" FontSize="12" SelectionChanged="lstBEscenarios_SelectionChanged"/>
+                            <ListBox x:Name="lstBoxEscenarios" FontSize="12" BorderBrush="Transparent" SelectionChanged="lstBEscenarios_SelectionChanged"/>
                         </GroupBox>
 
                         <!-- Detalles Escenario -->

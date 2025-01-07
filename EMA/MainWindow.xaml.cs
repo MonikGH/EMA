@@ -29,6 +29,10 @@ namespace EMA
         private int indiceActual; // Índice de la imagen actual
         private List<Festival> festivales;
         private List<ToolTip> toolTipActivos = new List<ToolTip>();
+        private double tasaConversion = 1.0; // Por defecto, 1.0 para euros.
+        private string simboloMoneda = "€"; 
+        private Edicion edicionSeleccionada;
+
 
         // Variables para manejar el arrastre del carrusel de escenarios
         private bool _isDragging = false;
@@ -161,6 +165,23 @@ namespace EMA
                 specificButton.IsEnabled = true;
                 return;
             }
+
+            if (element is Button visibilityButton &&
+                (visibilityButton.Name == "btnCargarImagenCartel" || visibilityButton.Name == "btnCargarImagenPInteres"))
+            {
+                // Ocultar en modo lectura, mostrar en modo escritura
+                visibilityButton.Visibility = isEnabled ? Visibility.Visible : Visibility.Collapsed;
+                return;
+            }
+
+            if (element is Button moneyButton &&
+                (moneyButton.Name == "btnEur" || moneyButton.Name == "btnDolar" || moneyButton.Name == "btnLibra"))
+            {
+                // Dejar habilitados estos botones específicos
+                moneyButton.IsEnabled = true;
+                return;
+            }
+
 
             if (element is RadioButton specificRadioButton &&
                 (specificRadioButton.Name == "rbNormal" || specificRadioButton.Name == "rbVIP"))
@@ -428,7 +449,7 @@ namespace EMA
                 string anioEdicion = EdicionLstB.SelectedItem.ToString();
 
                 var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == nombreFestival);
-                var edicionSeleccionada = festivalSeleccionado?.Ediciones.FirstOrDefault(ed => ed.Anio == anioEdicion);
+                edicionSeleccionada = festivalSeleccionado?.Ediciones.FirstOrDefault(ed => ed.Anio == anioEdicion);
 
                 if (edicionSeleccionada != null)
                 {
@@ -541,16 +562,19 @@ namespace EMA
 
         private void ActualizarPrecioEntrada(Edicion edicionSeleccionada)
         {
+
             if (rbVIP.IsChecked == true)
             {
-                txtPrecioEntradaVIP.Text = $"{edicionSeleccionada.PrecioVIP:C}";
+                decimal precioConvertido = edicionSeleccionada.PrecioVIP * (decimal)tasaConversion;
+                txtPrecioEntradaVIP.Text = $"{precioConvertido} {simboloMoneda}";
                 txtPrecioEntradaVIP.Visibility = Visibility.Visible;
                 txtPrecioEntradaNormal.Visibility = Visibility.Collapsed;
 
             }
             else if (rbNormal.IsChecked == true)
             {
-                txtPrecioEntradaNormal.Text = $"{edicionSeleccionada.PrecioNormal:C}";
+                decimal precioConvertido = edicionSeleccionada.PrecioNormal * (decimal)tasaConversion;
+                txtPrecioEntradaNormal.Text = $"{precioConvertido} {simboloMoneda}";
                 txtPrecioEntradaNormal.Visibility = Visibility.Visible;
                 txtPrecioEntradaVIP.Visibility = Visibility.Collapsed;
             }
@@ -1741,6 +1765,49 @@ namespace EMA
                 MessageBox.Show($"Selecciona un festival y una edición", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        private void btnEur_Click(object sender, RoutedEventArgs e)
+        {
+            if (edicionSeleccionada != null)
+            {
+                tasaConversion = 1.0; // Los precios están ya en euros.
+                simboloMoneda = "€";
+                ActualizarPrecioEntrada(edicionSeleccionada);
+            }
+            else
+            {
+                MessageBox.Show("No se ha seleccionado ninguna edición.", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void btnDolar_Click(object sender, RoutedEventArgs e)
+        {
+            if (edicionSeleccionada != null)
+            {
+                tasaConversion = 1.04; // (ajusta según el tipo real).
+                simboloMoneda = "$";
+                ActualizarPrecioEntrada(edicionSeleccionada);
+            }
+            else
+            {
+                MessageBox.Show("No se ha seleccionado ninguna edición.", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void btnLibra_Click(object sender, RoutedEventArgs e)
+        {
+            if (edicionSeleccionada != null)
+            {
+                tasaConversion = 0.83; // (ajusta según el tipo real).
+                simboloMoneda = "£";
+                ActualizarPrecioEntrada(edicionSeleccionada);
+            }
+            else
+            {
+                MessageBox.Show("No se ha seleccionado ninguna edición.", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
     }
 }
 
