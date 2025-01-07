@@ -52,6 +52,32 @@ namespace EMA
         public List<string> Peticiones { get; set; }
     }
 
+    /*
+         public class Artista
+    {
+        public string ImagenRuta { get; set; }
+        public string NombreReal { get; set; }
+        public string Direccion { get; set; }
+        public decimal NumeroTelf { get; set; }
+        public string Correo { get; set; }
+    }
+
+    public class Grupo
+    {
+        public string Nombre { get; set; }
+        public string Genero { get; set; }
+        public string Biografia { get; set; }
+        public string Contacto { get; set; }
+        public decimal Cache { get; set; }
+        public string Escenario { get; set; }
+        public DateTime Dia { get; set; }
+        public string Hora { get; set; }
+        public string Estado { get; set; }
+        public string Alojamiento { get; set; }
+        public List<string> Peticiones { get; set; }
+    }
+    */
+
     public class Escenario
     {
         public string Nombre { get; set; }

@@ -71,7 +71,7 @@
         </StackPanel>
 
         <!-- Botones de ayuda a la izquierda -->
-        <StackPanel Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Right" Height="135" Width="115" Margin="0,0,0,0">
+        <StackPanel Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Right" Height="135" Width="115" Margin="0,0,0,15">
             <!-- Botón Correo Electrónico -->
             <Button x:Name="btnCorreoElectronico" Width="40" Height="40" BorderBrush="{x:Null}"
             Click="btnCorreoElectronico_Click" HorizontalAlignment="Right" Margin="0, 25, 0, 0">
@@ -171,11 +171,11 @@
 
 
             <Label Grid.Row="2" Content="Contraseña" FontFamily="Arial Black" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="25,0,0,0"/>
-            <TextBox x:Name="txtBoxContrasenia" Grid.Row="3" VerticalAlignment="Center" TextWrapping="Wrap" Margin="30,0,0,0" PreviewKeyDown="txtBoxContrasenia_PreviewKeyDown" FontSize="16"/>
+            <TextBox x:Name="txtBoxContrasenia" Grid.Row="3" VerticalAlignment="Center" TextWrapping="Wrap" Margin="30,5,0,20" PreviewKeyDown="txtBoxContrasenia_PreviewKeyDown" FontSize="16"/>
 
             <Button x:Name="btnVisualizacionContraseña" HorizontalAlignment="Right"
                     Width="20" Height="20" VerticalAlignment="Top" BorderBrush="{x:Null}"
-                    Margin="0,30,-25,0" Grid.Row="2" Click="btnVisualizacionContraseña_Click" RenderTransformOrigin="0.245,0.602" Grid.RowSpan="2" >
+                    Margin="0,33,-25,0" Grid.Row="2" Click="btnVisualizacionContraseña_Click" RenderTransformOrigin="0.245,0.602" Grid.RowSpan="2" >
                 <Button.Effect>
                     <DropShadowEffect/>
                 </Button.Effect>
@@ -215,14 +215,14 @@
                 </Button.Style>
             </Button>
             
-            <Label x:Name="lblCorreoError" Content="⚠ El correo electrónico no es correcto"  Margin="0,30,0,0" 
+            <Label x:Name="lblCorreoError" Content="⚠ El correo electrónico no es correcto" Margin="0,30,0,0" 
             Grid.Row="1" FontFamily="Arial Black" 
             Visibility="Collapsed"
             Foreground="Red" 
             FontSize="10" Grid.RowSpan="2"/>
 
-            <Label x:Name="lblCredencialesError" Grid.Column="1" Content="⚠ Credenciales Incorrectas" 
-            Margin="27,18,0,43" Grid.Row="1"
+            <Label x:Name="lblCredencialesError" Content="⚠ Credenciales Incorrectas" 
+            Margin="0,30,0,0" Grid.Row="3"
             Visibility="Collapsed"
             FontFamily="Arial Black"
             Foreground="Red" 
