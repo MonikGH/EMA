@@ -603,7 +603,7 @@
                         <GroupBox Header="Lista Artistas" Grid.Row="1" Grid.Column="0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" 
                          BorderBrush="Black" BorderThickness="2" Margin="5,5,10,5">
                             <Grid>
-                                <ListBox x:Name="lstBArtistas" FontSize="12" BorderBrush="Transparent" SelectionChanged="lstBArtistas_SelectionChanged">
+                                <ListBox x:Name="lstBoxArtistas" FontSize="12" BorderBrush="Transparent" SelectionChanged="lstBArtistas_SelectionChanged">
 
                                 </ListBox>
                             </Grid>
@@ -691,8 +691,8 @@
 
                         <Grid Grid.Column="2" Grid.Row="1" Margin="5">
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="6*"/>
-                                <RowDefinition Height="4*"/>
+                                <RowDefinition Height="7*"/>
+                                <RowDefinition Height="3*"/>
                             </Grid.RowDefinitions>
 
                             <GroupBox Grid.Column="0" Grid.Row="0" Header="Datos Personales" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" 
@@ -702,11 +702,21 @@
                                         <RowDefinition Height="2*"/>
                                         <RowDefinition Height="3*"/>
                                     </Grid.RowDefinitions>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image x:Name="imgArtista" Margin="5" Grid.Column="0"/>
+                                        <Button x:Name="btnAñadirArtista" IsEnabled="True" Grid.Column="1" Margin="5,0,5,40" Content="Añadir Artista" Click="btnAñadirArtista_Click" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="30"></Button>
+                                        <Button x:Name="btnEliminarArtista" IsEnabled="True" Grid.Column="1" Margin="5,40,5,0" Content="Eliminar Artista" Click="btnEliminarArtista_Click" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="30"></Button>
 
-                                    <Image x:Name="imgArtista" Margin="5" Grid.Row="0"/>
+                                    </Grid>
+                                    
 
                                     <Grid Grid.Row="1">
                                         <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
                                             <RowDefinition Height="Auto"/>
                                             <RowDefinition Height="Auto"/>
                                             <RowDefinition Height="Auto"/>
@@ -722,11 +732,15 @@
                    FontSize="14" Foreground="White" Padding="5"/>
                                         </Border>
 
-                                        <Border Grid.Row="1" BorderBrush="Black" BorderThickness="1">
-                                            <TextBox x:Name="txtBoxNombreReal" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Padding="5"/>
+                                        <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1" Grid.Row="1">
+                                            <ComboBox x:Name="cmBoxArtistas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" SelectionChanged="cmBArtistas_SelectionChanged"/>
                                         </Border>
 
-                                        <Border Grid.Row="2" BorderBrush="Black" BorderThickness="1">
+                                        <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1" Grid.Row="2">
+                                            <TextBox x:Name="txtBoxNombreReal" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                        </Border>
+                                        
+                                        <Border Grid.Row="3" BorderBrush="Black" BorderThickness="1">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*"/>
@@ -737,7 +751,7 @@
                                             </Grid>
                                         </Border>
 
-                                        <Border Grid.Row="3" BorderBrush="Black" BorderThickness="1">
+                                        <Border Grid.Row="4" BorderBrush="Black" BorderThickness="1">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*"/>
@@ -748,7 +762,7 @@
                                             </Grid>
                                         </Border>
 
-                                        <Border Grid.Row="4" BorderBrush="Black" BorderThickness="1">
+                                        <Border Grid.Row="5" BorderBrush="Black" BorderThickness="1">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*"/>

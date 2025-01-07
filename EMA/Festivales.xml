@@ -19,7 +19,7 @@
 					<Imagen>ImagesPatrocinadores/patrocinador1.png</Imagen>
 					<Imagen>ImagesPatrocinadores/patrocinador2.png</Imagen>
 				</Patrocinadores>
-				<Artista>
+				<Grupo>
 					<Nombre>Natos y Waor</Nombre>
 					<Genero>Hip Hop</Genero>
 					<Biografia>Cantan</Biografia>
@@ -29,18 +29,28 @@
 					<Dia>2022-07-12</Dia>
 					<Hora>18:30</Hora>
 					<Estado>Confirmado</Estado>
-					<ImagenRuta>/ImagesArtistas/NatosYWaor.jpg</ImagenRuta>
-					<NombreReal>Pepe y Paco</NombreReal>
-					<Direccion>Calle SinCalle</Direccion>
-					<NumeroTelefono>987654321</NumeroTelefono>
-					<Correo>natosywaor@web.es</Correo>
 					<Alojamiento>Hotel PepeyPaco</Alojamiento>
 					<Peticiones>Más dinero,Menos trabajo</Peticiones>
-				</Artista>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/Natos.jpg</ImagenRuta>
+						<NombreReal>Pepe</NombreReal>
+						<Direccion>Calle SinCalle</Direccion>
+						<NumeroTelefono>987654321</NumeroTelefono>
+						<Correo>natos@web.es</Correo>
+					</Artista>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/Waor.jpg</ImagenRuta>
+						<NombreReal>Paco</NombreReal>
+						<Direccion>Calle SinCalle</Direccion>
+						<NumeroTelefono>9876</NumeroTelefono>
+						<Correo>waor@web.es</Correo>
+					</Artista>
+				</Grupo>
+				
 				<Escenario>
-						<Nombre>Zlive Stage 2022</Nombre>
-						<Aforo>5000</Aforo>
-						<Ubicacion>Pista de Atletismo</Ubicacion>
+					<Nombre>Zlive Stage 2022</Nombre>
+					<Aforo>5000</Aforo>
+					<Ubicacion>Pista de Atletismo</Ubicacion>
 				</Escenario>
 				<Escenario>
 					<Nombre>Remember Stage 2022</Nombre>
@@ -67,7 +77,7 @@
 				<Patrocinadores>
 					<Imagen>ImagesPatrocinadores/patrocinador1.png</Imagen>
 				</Patrocinadores>
-				<Artista>
+				<Grupo>
 					<Nombre>Zetazen</Nombre>
 					<Genero>Hip Hop</Genero>
 					<Biografia>Nació en Madrid</Biografia>
@@ -77,14 +87,17 @@
 					<Dia>2021-06-02</Dia>
 					<Hora>19:00</Hora>
 					<Estado>Cancelado</Estado>
-					<ImagenRuta>/ImagesArtistas/Zetazen.jpg</ImagenRuta>
-					<NombreReal>Rubén</NombreReal>
-					<Direccion>Calle Hola</Direccion>
-					<NumeroTelefono>98765432101</NumeroTelefono>
-					<Correo>zetazen@web.es</Correo>
 					<Alojamiento>Hotel Zetazen</Alojamiento>
 					<Peticiones>Cosas,Hotel</Peticiones>
-				</Artista>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/Zetazen.jpg</ImagenRuta>
+						<NombreReal>Rubén</NombreReal>
+						<Direccion>Calle Hola</Direccion>
+						<NumeroTelefono>98765432101</NumeroTelefono>
+						<Correo>zetazen@web.es</Correo>
+					</Artista>
+				</Grupo>
+				
 				<Escenario>
 					<Nombre>Zlive Stage 2021</Nombre>
 					<Aforo>5000</Aforo>
