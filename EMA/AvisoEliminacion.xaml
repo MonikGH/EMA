@@ -78,17 +78,23 @@
 
                 <!-- Botones en la parte inferior -->
 
-                <Button x:Name="btnCancelarAvisoEli" Content="Cancelar" Width="158" Height="32" HorizontalAlignment="Left" Margin="10,0,0,0"
-                        Grid.Row="1" VerticalAlignment="Center"
+                <Button x:Name="btnCancelarAvisoEli" Content="Cancelar" Width="158" Height="32" HorizontalAlignment="Left" Margin="5,107,0,0" VerticalAlignment="Top"
                         Foreground="#FF2A1C78" FontFamily="Arial Black" FontSize="16" BorderBrush="#FF2A1C78"
                         BorderThickness="3" Click="btnCancelarAvisoEli_Click" Style="{StaticResource RoundedButtonStyle}"
-                        MouseEnter="btnCancelarAvisoEli_MouseEnter" MouseLeave="btnCancelarAvisoEli_MouseLeave" />
+                        MouseEnter="btnCancelarAvisoEli_MouseEnter" MouseLeave="btnCancelarAvisoEli_MouseLeave" Grid.RowSpan="2" >
+                    <Button.Effect>
+                        <DropShadowEffect/>
+                    </Button.Effect>
+                </Button>
 
-                <Button x:Name="btnAvisoEli" Content="Eliminar" Width="158" Height="32" HorizontalAlignment="Left" Margin="168,0,0,0"
-                        Grid.Row="1" VerticalAlignment="Center"
+                <Button x:Name="btnAvisoEli" Content="Eliminar" Width="158" Height="32" HorizontalAlignment="Left" Margin="168,107,0,0" VerticalAlignment="Top"
                         Foreground="White" FontFamily="Arial Black"  Background="#FF2A1C78"
                         FontSize="16" BorderBrush= "#FF2A1C78" BorderThickness="3" 
-                        Style="{StaticResource RoundedButtonStyle}" MouseEnter="btnAvisoEli_MouseEnter" MouseLeave="btnAvisoEli_MouseLeave" Click="btnAvisoEli_Click" />
+                        Style="{StaticResource RoundedButtonStyle}" MouseEnter="btnAvisoEli_MouseEnter" MouseLeave="btnAvisoEli_MouseLeave" Click="btnAvisoEli_Click" Grid.RowSpan="2" >
+                    <Button.Effect>
+                        <DropShadowEffect/>
+                    </Button.Effect>
+                </Button>
             </Grid>
         </Border>
     </Border>

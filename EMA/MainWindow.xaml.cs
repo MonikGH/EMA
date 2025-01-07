@@ -152,7 +152,7 @@ namespace EMA
         {
             if (element is Button specificButton &&
                 (specificButton.Name == "btnYoutubeD" || specificButton.Name == "btnInstagramD" || specificButton.Name == "btnXD" ||
-                specificButton.Name == "BtnAnterior" || specificButton.Name == "BtnSiguiente" || specificButton.Name == "btnEnlaceVideoPromocional" ||
+                specificButton.Name == "BtnAnterior" || specificButton.Name == "BtnSiguiente" || 
                 specificButton.Name == "btnYoutubeA" || specificButton.Name == "btnInstagramA" || specificButton.Name == "btnXA" ||
                 specificButton.Name == "btnYoutubeE" || specificButton.Name == "btnInstagramE" || specificButton.Name == "btnXE" ||
                 specificButton.Name == "btnMyMaps" || specificButton.Name == "btnMapaPlanoPInteres"))
@@ -452,8 +452,6 @@ namespace EMA
                         ImagesGaleriaCarteles.Clear(); // Limpia el carrusel si no hay imágenes
                     }
 
-                    // Cargar el enlace del video promocional
-                    btnEnlaceVideoPromocional.Tag = edicionSeleccionada.VideoPromocional;
 
                     // Mostrar patrocinadores
                     MostrarPatrocinadores(edicionSeleccionada.Patrocinadores);
@@ -555,29 +553,7 @@ namespace EMA
             }
         }
 
-        private void btnEnlaceVideoPromocional_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                if (btnEnlaceVideoPromocional.Tag is string url && !string.IsNullOrEmpty(url))
-                {
-                    // Abre la URL en el navegador predeterminado
-                    Process.Start(new ProcessStartInfo
-                    {
-                        FileName = url,
-                        UseShellExecute = true
-                    });
-                }
-                else
-                {
-                    MessageBox.Show("No hay un enlace promocional válido.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error al abrir el enlace: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
+        
 
         private void EliminarBtn_Click(object sender, RoutedEventArgs e)
         {
@@ -1687,6 +1663,11 @@ namespace EMA
                     }
                 }
             }
+        }
+
+        private void txtNombre_TextChanged(object sender, TextChangedEventArgs e)
+        {
+
         }
     }
 }

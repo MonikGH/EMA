@@ -32,6 +32,12 @@
     </Window.Resources>
 
     <Grid>
+        <Grid.Background>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="White" Offset="0.897"/>
+                <GradientStop Color="#FF9580BE" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
         <!-- Etiqueta de encabezado -->
         <Label x:Name="lblCorreo" 
                Content="CORREO ELECTRÓNICO" 
@@ -70,7 +76,11 @@
                 Foreground="White" 
                 Background="#FF2A1C78" 
                 BorderBrush="#FF2A1C78" 
-                BorderThickness="3" />
+                BorderThickness="3" >
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+        </Button>
 
         <!-- Imagen con sombra -->
         <Border Margin="10" CornerRadius="5" HorizontalAlignment="Right" VerticalAlignment="Top">
