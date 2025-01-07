@@ -8,7 +8,7 @@
         WindowStartupLocation="CenterScreen"
         ResizeMode="CanMinimize"
         KeyDown="Window_KeyDown"
-        Title="Login" Height="444" Width="486" Icon="/ImagesIconosUsuario/icono_EMA.png">
+        Title="Login" Height="490" Width="486" Icon="/ImagesIconosUsuario/icono_EMA.png">
 
     <Grid>
         <Grid.Background>
@@ -19,10 +19,10 @@
         </Grid.Background>
         <!-- Definiciones proporcionales de filas -->
         <Grid.RowDefinitions>
-            <RowDefinition Height="37*" />
-            <RowDefinition Height="35*"/>
-            <RowDefinition Height="214*" />
-            <RowDefinition Height="143*" />
+            <RowDefinition Height="39*" />
+            <RowDefinition Height="37*"/>
+            <RowDefinition Height="289*" />
+            <RowDefinition Height="109*" />
         </Grid.RowDefinitions>
 
         <!-- Definiciones proporcionales de columnas -->
@@ -71,10 +71,10 @@
         </StackPanel>
 
         <!-- Botones de ayuda a la izquierda -->
-        <StackPanel Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Right" Height="135" Width="115" Margin="0,0,0,0">
             <!-- Botón Correo Electrónico -->
             <Button x:Name="btnCorreoElectronico" Width="40" Height="40" BorderBrush="{x:Null}"
-            Click="btnCorreoElectronico_Click" Margin="75, 50, 0, 10">
+            Click="btnCorreoElectronico_Click" HorizontalAlignment="Right" Margin="0, 25, 0, 0">
                 <Button.Effect>
                     <DropShadowEffect/>
                 </Button.Effect>
@@ -116,7 +116,7 @@
 
             <!-- Botón Contraseña -->
             <Button x:Name="btnContraseña" Width="40" Height="40" BorderBrush="{x:Null}"
-            Click="btnContraseña_Click" Margin="75, 15, 0, -20">
+            Click="btnContraseña_Click" Margin="75, 30, 0, -20">
                 <Button.Effect>
                     <DropShadowEffect/>
                 </Button.Effect>
@@ -158,24 +158,24 @@
         </StackPanel>
 
         <!-- Formulario en el centro -->
-        <Grid Grid.Row="2" Grid.Column="1" VerticalAlignment="Top" Margin="0,73,0,0">
+        <Grid Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
             <Label Content="Correo Electrónico" FontFamily="Arial Black" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="25,0,0,0" />
-            <TextBox x:Name="txtBoxCorreo" Grid.Row="1" VerticalAlignment="Top" TextWrapping="Wrap" Margin="30,5,0,0" PreviewKeyDown="txtBoxCorreo_PreviewKeyDown" FontSize="16"/>
+            <TextBox x:Name="txtBoxCorreo" Grid.Row="1" VerticalAlignment="Top" TextWrapping="Wrap" Margin="30,5,0,20" PreviewKeyDown="txtBoxCorreo_PreviewKeyDown" FontSize="16"/>
 
 
-            <Label Grid.Row="2" Content="Contraseña" FontFamily="Arial Black" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="24,10,0,10"/>
+            <Label Grid.Row="2" Content="Contraseña" FontFamily="Arial Black" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="25,0,0,0"/>
             <TextBox x:Name="txtBoxContrasenia" Grid.Row="3" VerticalAlignment="Center" TextWrapping="Wrap" Margin="30,0,0,0" PreviewKeyDown="txtBoxContrasenia_PreviewKeyDown" FontSize="16"/>
 
             <Button x:Name="btnVisualizacionContraseña" HorizontalAlignment="Right"
                     Width="20" Height="20" VerticalAlignment="Top" BorderBrush="{x:Null}"
-                    Margin="0,48,-25,0" Grid.Row="2" Click="btnVisualizacionContraseña_Click" RenderTransformOrigin="0.245,0.602" Grid.RowSpan="2" >
+                    Margin="0,30,-25,0" Grid.Row="2" Click="btnVisualizacionContraseña_Click" RenderTransformOrigin="0.245,0.602" Grid.RowSpan="2" >
                 <Button.Effect>
                     <DropShadowEffect/>
                 </Button.Effect>
@@ -214,13 +214,14 @@
                     </Style>
                 </Button.Style>
             </Button>
-            <Label x:Name="lblCorreoError" Content="El correo electrónico no es correcto"  Margin="27,18,0,43" 
+            
+            <Label x:Name="lblCorreoError" Content="⚠ El correo electrónico no es correcto"  Margin="0,30,0,0" 
             Grid.Row="1" FontFamily="Arial Black" 
             Visibility="Collapsed"
             Foreground="Red" 
             FontSize="10" Grid.RowSpan="2"/>
 
-            <Label x:Name="lblCredencialesError" Grid.Column="1" Content="Credenciales Incorrectas" 
+            <Label x:Name="lblCredencialesError" Grid.Column="1" Content="⚠ Credenciales Incorrectas" 
             Margin="27,18,0,43" Grid.Row="1"
             Visibility="Collapsed"
             FontFamily="Arial Black"
@@ -236,7 +237,7 @@
         Grid.Row="3" 
         Grid.Column="1" 
         HorizontalAlignment="Center" 
-        VerticalAlignment="Center"
+        VerticalAlignment="Top"
         Width="200" 
         Height="50" 
         Click="btnIniciarSesion_Click">
