@@ -1473,7 +1473,7 @@ namespace EMA
 
                         if (edicionSeleccionada != null)
                         {
-                            edicionSeleccionada.ImgEscP.Add(destinationPath);
+                            edicionSeleccionada.Galeria.Add(destinationPath);
                             MessageBox.Show("Imagen del cartel añadida correctamente.");
                         }
                         else
@@ -1779,6 +1779,7 @@ namespace EMA
 
                             if (edicionSeleccionada != null)
                             {
+                                edicionSeleccionada.ImgEscP.Add(destinationPath);
                                 MessageBox.Show("Imagen añadida correctamente.");
                             }
                             else
