@@ -12,7 +12,7 @@
         Title="AvisoModificacion" 
         Height="200" 
         Width="388" 
-        Icon="/ImagesIconosUsuario/img_logomarca.png">
+        Icon="/ImagesIconosUsuario/icono_EMA.png">
 
     <!-- Recursos compartidos -->
     <Window.Resources>

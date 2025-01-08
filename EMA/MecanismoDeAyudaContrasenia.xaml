@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EMA"
         mc:Ignorable="d"
-        Height="260" Width="480" Icon="/ImagesIconosUsuario/img_logomarca.png">
+        Height="260" Width="480" Icon="/ImagesIconosUsuario/icono_EMA.png">
 
     <Window.Resources>
         <!-- Definir el estilo RoundedButtonStyle -->
