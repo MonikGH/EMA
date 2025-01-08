@@ -174,11 +174,11 @@ namespace EMA
                 return;
             }
 
-            if (element is Button moneyButton &&
-                (moneyButton.Name == "btnEur" || moneyButton.Name == "btnDolar" || moneyButton.Name == "btnLibra"))
+            if (element is ComboBox moneyCombo &&
+                (moneyCombo.Name == "comboMoney"))
             {
                 // Dejar habilitados estos botones específicos
-                moneyButton.IsEnabled = true;
+                moneyCombo.IsEnabled = true;
                 return;
             }
 
@@ -1766,6 +1766,24 @@ namespace EMA
             }
         }
 
+
+        private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectedCurrency = (sender as ComboBox)?.SelectedItem as string;
+            switch (selectedCurrency)
+            {
+                case "€":
+                    btnEur_Click(sender, e);
+                    break;
+                case "$":
+                    btnDolar_Click(sender, e);
+                    break;
+                case "£":
+                    btnLibra_Click(sender, e);
+                    break;
+            }
+        }
+
         private void btnEur_Click(object sender, RoutedEventArgs e)
         {
             if (edicionSeleccionada != null)
@@ -1808,6 +1826,11 @@ namespace EMA
             }
         }
 
+        private void btnAboutUs_Click(object sender, RoutedEventArgs e)
+        {
+            About ventanaAbout = new About();
+            ventanaAbout.Show();
+        }
     }
 }
 

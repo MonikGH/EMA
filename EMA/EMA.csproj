@@ -59,6 +59,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="About.xaml.cs">
+      <DependentUpon>About.xaml</DependentUpon>
+    </Compile>
     <Compile Include="AvisoEliminacion.xaml.cs">
       <DependentUpon>AvisoEliminacion.xaml</DependentUpon>
     </Compile>
@@ -83,6 +86,10 @@
     <Compile Include="VentanaUsuario.xaml.cs">
       <DependentUpon>VentanaUsuario.xaml</DependentUpon>
     </Compile>
+    <Page Include="About.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="AvisoEliminacion.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -193,7 +200,6 @@
     <Resource Include="ImagesPatrocinadores\patrocinador1.png" />
     <Resource Include="ImagesIconosUsuario\boton_siguiente.png" />
     <Resource Include="ImagesIconosUsuario\boton_anterior.png" />
-    <Resource Include="ImagesIconosUsuario\img_logomarca.png" />
     <Resource Include="ImagesIconosUsuario\img_iconoengranaje.png" />
     <Resource Include="ImagesIconosUsuario\img_iconoayuda.png" />
     <Resource Include="ImagesIconosUsuario\calendar-icon.jpg" />
@@ -204,6 +210,7 @@
     <Resource Include="ImagesArtistas\Zetazen.jpg" />
     <Resource Include="ImagesArtistas\Waor.jpg" />
     <Resource Include="ImagesArtistas\Natos.jpg" />
+    <Resource Include="ImagesIconosUsuario\icono_About_Us.png" />
     <Content Include="ImagesPatrocinadores\patrocinador2.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

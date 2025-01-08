@@ -450,26 +450,24 @@
                                     <TextBox x:Name="txtPrecioEntradaVIP" Width="106" Height="23" />
                                 </Grid>
                             </StackPanel>
+                            
                             <StackPanel Grid.Column="2" Grid.ColumnSpan="2" Width="60" Orientation="Horizontal" Margin="90,8,0,0">
-                                
-                                <Button x:Name="btnEur" FontFamily="Arial Black" Width="20" Height="23" Content="€" Click="btnEur_Click">
-                                    <Button.Effect>
-                                        <DropShadowEffect/>
-                                    </Button.Effect>
-                                </Button>
-
-                                <Button x:Name="btnDolar" FontFamily="Arial Black" Width="20" Height="23" Content="$" Click="btnDolar_Click">
-                                    <Button.Effect>
-                                        <DropShadowEffect/>
-                                    </Button.Effect>
-                                </Button>
-
-                                <Button x:Name="btnLibra" FontFamily="Arial Black"  Width="20" Height="23" Content="£" Click="btnLibra_Click">
-                                    <Button.Effect>
-                                        <DropShadowEffect/>
-                                    </Button.Effect>
-                                </Button>
+                                <ComboBox x:Name="comboMoney" Width="60" Height="23" SelectionChanged="ComboBox_SelectionChanged">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock FontFamily="Arial Black" Text="{Binding}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                    <ComboBox.ItemsSource>
+                                        <x:Array Type="sys:String" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                                            <sys:String>€</sys:String>
+                                            <sys:String>$</sys:String>
+                                            <sys:String>£</sys:String>
+                                        </x:Array>
+                                    </ComboBox.ItemsSource>
+                                </ComboBox>
                             </StackPanel>
+
                         </Grid>
                     </GroupBox>
 
@@ -1086,7 +1084,7 @@
             </TabItem>
         </TabControl>
         <!-- Patrocinadores -->
-        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="10,10,10,10">
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="10,10,10,57">
             <TextBlock Text="Patrocinadores:" FontSize="16"/>
             <ItemsControl x:Name="PatrocinadoresControl">
                 <ItemsControl.ItemsPanel>
@@ -1096,10 +1094,48 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Image Source="{Binding}" Width="100" Height="100" Margin="5" Stretch="Uniform"/>
+                        <Image Source="{Binding}" Width="70" Height="70" Margin="5" Stretch="Uniform"/>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </StackPanel>
+        <Button x:Name="btnAboutUs" Grid.Column="1" Width="40" Height="40" HorizontalAlignment="Right"
+                Grid.Row="2" VerticalAlignment="Top" Margin="0,90,50,0" BorderBrush="{x:Null}" Click="btnAboutUs_Click">
+
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Background">
+                        <Setter.Value>
+                            <ImageBrush ImageSource="/ImagesIconosUsuario/icono_About_Us.png" />
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                        </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Opacity" Value="0.8"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
     </Grid>
 </Window>
