@@ -34,7 +34,6 @@ namespace EMA
         private string simboloMoneda = "€"; 
         private Edicion edicionSeleccionada;
 
-
         // Variables para manejar el arrastre del carrusel de escenarios
         private bool _isDragging = false;
         private Point _startPoint;
@@ -44,7 +43,9 @@ namespace EMA
         public ObservableCollection<string> ImagesEsc { get; set; }
         public ObservableCollection<string> ImagesGaleriaCarteles { get; set; }
         public ObservableCollection<Escenario> Escenarios { get; set; }
-
+        public ObservableCollection<Escenario> EscenariosFiltrados { get; set; } = new ObservableCollection<Escenario>();
+        XDocument xmlDoc = XDocument.Load("festivales.xml"); // Carga tu archivo XML
+        private Dictionary<string, List<Escenario>> datosGuardados = new Dictionary<string, List<Escenario>>();
 
         public MainWindow(String correo)
         {
@@ -57,7 +58,8 @@ namespace EMA
             lstBoxArtistas.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(e => e.Grupos).Select(a => a.Nombre).ToList();
             lstBoxEscenarios.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(esc => esc.Escenarios).Select(a => a.Nombre).ToList();
             Escenarios = new ObservableCollection<Escenario>();
-            dgEscenarios.ItemsSource = Escenarios; // Asignar la colección al DataGrid
+            dgEscenarios.ItemsSource = EscenariosFiltrados; // Asignar la colección al DataGrid
+            CargarDatosEnDataGrid();
 
             ImagesGaleriaCarteles = new ObservableCollection<string>
             {
@@ -237,10 +239,8 @@ namespace EMA
 
             else if (element is DataGrid dataGrid)
             {
-                // Aquí configuramos el DataGrid para que esté en modo solo lectura si isEnabled es false
-                dataGrid.IsReadOnly = !isEnabled;
 
-                // Hacer que las columnas sean también no editables cuando el DataGrid está en solo lectura, lo puedes hacer de esta forma:
+                // Hacer que las columnas sean también no editables cuando el DataGrid está en solo lectura.
                 foreach (var column in dataGrid.Columns)
                 {
                     column.IsReadOnly = !isEnabled;
@@ -396,6 +396,9 @@ namespace EMA
                             Nombre = escenario.Element("Nombre")?.Value,
                             Aforo = escenario.Element("Aforo")?.Value,
                             Ubicacion = escenario.Element("Ubicacion")?.Value,
+                            Grupo = escenario.Element("Grupo")?.Value,
+                            Dia = escenario.Element("Dia")?.Value,
+                            Hora = escenario.Element("Hora")?.Value,
                         }).ToList(),
                     }).ToList()
                 }).ToList();
@@ -1335,36 +1338,21 @@ namespace EMA
             VentanaUsuario ventanaUsuario = new VentanaUsuario(this.correo);
             ventanaUsuario.Show();
         }
-
-        private void OnShowDateTime(object sender, RoutedEventArgs e)
+        private void CargarDatosEnDataGrid()
         {
-            if (datePicker.SelectedDate.HasValue && timePicker.SelectedItem is ComboBoxItem selectedTime)
-            {
-                string timeString = selectedTime.Content.ToString();
-                DateTime selectedDateTime = DateTime.Parse($"{datePicker.SelectedDate.Value.ToShortDateString()} {timeString}");
-
-                string nombreGrupo = lstBoxArtistas.SelectedItem.ToString();
-
-                // Buscar al artista en la lista de artistas de la edición seleccionada
-                var edicionSeleccionada = ObtenerEdicionSeleccionada();
-                var grupoSeleccionado = edicionSeleccionada?.Grupos.FirstOrDefault(g => g.Nombre.Equals(nombreGrupo));
-
-
-                // Crear una nueva fila con la información seleccionada
-                var nuevaFila = new Escenario
+            // Parsear el XML para obtener los grupos
+            var grupos = xmlDoc.Descendants("Grupo")
+                .Select(grupo => new
                 {
-                    Grupo = nombreGrupo,
-                    Día = selectedDateTime.ToShortDateString(),
-                    Hora = selectedDateTime.ToShortTimeString()
-                };
+                    Nombre = (string)grupo.Element("Nombre"),
+                    Escenario = (string)grupo.Element("Escenario"),
+                    Dia = DateTime.Parse((string)grupo.Element("Dia")).ToString("dd/MM/yyyy"),
+                    Hora = (string)grupo.Element("Hora")
+                })
+                .ToList();
 
-                // Añadir la nueva fila al ObservableCollection
-                Escenarios.Add(nuevaFila);
-
-                // Mostrar la fecha y hora en un MessageBox (opcional)
-                MessageBox.Show($"Fecha y Hora confirmadas: {selectedDateTime}");
-            }
         }
+
 
         // Evento: Se inicia el arrastre
         private void ImageScrollViewer_MouseDown(object sender, MouseButtonEventArgs e)
@@ -1684,37 +1672,136 @@ namespace EMA
         {
             if (lstBoxEscenarios.SelectedItem != null)
             {
+
                 // Obtener el nombre del escenario seleccionado
                 string nombreEscenario = lstBoxEscenarios.SelectedItem.ToString();
 
-                // Buscar al escenari en la lista de escenarios de la edición seleccionada
+                // Buscar el escenario en la lista de escenarios de la edición seleccionada
                 var edicionSeleccionada = ObtenerEdicionSeleccionada();
                 var escenarioSeleccionado = edicionSeleccionada?.Escenarios.FirstOrDefault(a => a.Nombre == nombreEscenario);
 
-                if (escenarioSeleccionado != null)
+                if (escenarioSeleccionado != null || edicionSeleccionada != null)
                 {
-                    // Mostrar los datos del artista en los controles correspondientes
+                    // Mostrar detalles del escenario en los controles de texto
                     txtBoxNombreEsc.Text = escenarioSeleccionado.Nombre;
                     txtBoxAforoEsc.Text = escenarioSeleccionado.Aforo;
                     txtBoxUbicaciónEsc.Text = escenarioSeleccionado.Ubicacion;
+                    string clave = $"{edicionSeleccionada.Anio}_{nombreEscenario}";
+
+                    // Cargar datos guardados si existen
+                    if (datosGuardados.ContainsKey(clave))
+                    {
+                        EscenariosFiltrados.Clear();
+                        foreach (var grupo in datosGuardados[clave])
+                        {
+                            EscenariosFiltrados.Add(grupo);
+                        }
+                    }
+                    else
+                    {
+                        // Filtrar grupos de la edición seleccionada y asociados al escenario seleccionado
+                        var grupos = xmlDoc.Descendants("Edicion")
+                            .Where(edicion => (string)edicion.Element("Anio") == edicionSeleccionada.Anio)
+                            .Descendants("Grupo")
+                            .Where(grupo => (string)grupo.Element("Escenario") == nombreEscenario)
+                            .Select(grupo => new Escenario
+                            {
+                                Grupo = (string)grupo.Element("Nombre"),
+                                Dia = DateTime.Parse((string)grupo.Element("Dia")).ToString("dd/MM/yyyy"),
+                                Hora = (string)grupo.Element("Hora")
+                            });
+
+                        // Actualizar la colección observable
+                        EscenariosFiltrados.Clear();
+                        foreach (var grupo in grupos)
+                        {
+                            EscenariosFiltrados.Add(grupo);
+                        }
+
+                        // Guardar los datos iniciales en el diccionario
+                        datosGuardados[clave] = EscenariosFiltrados.ToList();
+                    }
                 }
                 else
                 {
                     LimpiarEscenario();
+                    EscenariosFiltrados.Clear(); // Limpiar el DataGrid si no se encuentra el escenario
                 }
-
-                // Cargar las rutas de la galería de imágenes desde el XML
-                rutasImagenes = edicionSeleccionada.ImgEscP;
-                if (rutasImagenes != null && rutasImagenes.Count > 0)
-                {
-                    CargarImagesEsce(rutasImagenes);
+                // Cargar imágenes del escenario si existen
+                rutasImagenes = edicionSeleccionada?.ImgEscP;
+                    if (rutasImagenes != null && rutasImagenes.Count > 0)
+                    {
+                        CargarImagesEsce(rutasImagenes);
+                    }
+                    else
+                    {
+                        ImagesEsc.Clear(); // Limpia el carrusel si no hay imágenes
+                    }
                 }
                 else
                 {
-                    ImagesEsc.Clear(); // Limpia el carrusel si no hay imágenes
+                    // Limpiar los detalles del escenario si no se encuentra el escenario
+                    LimpiarEscenario();
+                    EscenariosFiltrados.Clear(); // Limpiar el DataGrid si no hay escenario seleccionado
+            }
+            }
+
+        private void OnShowDateTime(object sender, RoutedEventArgs e)
+        {
+            if (datePicker.SelectedDate.HasValue && timePicker.SelectedItem is ComboBoxItem selectedTime)
+            {
+                string timeString = selectedTime.Content.ToString();
+                DateTime selectedDateTime = DateTime.Parse($"{datePicker.SelectedDate.Value.ToShortDateString()} {timeString}");
+
+                if (lstBoxArtistas.SelectedItem != null)
+                {
+                    if (lstBoxEscenarios.SelectedItem != null)
+                    {
+                        string nombreGrupo = lstBoxArtistas.SelectedItem.ToString();
+                        string nombreEscenario = lstBoxEscenarios.SelectedItem.ToString();
+                        var edicionSeleccionada = ObtenerEdicionSeleccionada();
+                        if (edicionSeleccionada != null)
+                        {
+                            string clave = $"{edicionSeleccionada.Anio}_{nombreEscenario}";
+
+                            var nuevaFila = new Escenario
+                            {
+                                Grupo = nombreGrupo,
+                                Dia = selectedDateTime.ToString("dd/MM/yyyy"),
+                                Hora = selectedDateTime.ToString("HH:mm"),
+                                Nombre = nombreEscenario
+                            };
+
+                            EscenariosFiltrados.Add(nuevaFila);
+
+                            // Guardar en el diccionario
+                            if (datosGuardados.ContainsKey(clave))
+                            {
+                                datosGuardados[clave].Add(nuevaFila);
+                            }
+                            else
+                            {
+                                datosGuardados[clave] = new List<Escenario> { nuevaFila };
+                            }
+
+                            MessageBox.Show($"Nueva fila añadida: {nombreGrupo} en {nombreEscenario} el {nuevaFila.Dia} a las {nuevaFila.Hora}");
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("Selecciona un escenario en la pestaña de escenarios para confirmar la fecha.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Selecciona un artista en la pestaña de artistas para confirmar la fecha y hora en que actuará.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }
         }
+
+
+
+
         private void LimpiarEscenario()
         {
 

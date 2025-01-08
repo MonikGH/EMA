@@ -8,9 +8,13 @@
         Title="EMA" Height="842" Width="949" Icon="ImagesIconosUsuario/icono_EMA.png" ResizeMode="CanResize" FontFamily="Arial Black" WindowStartupLocation="CenterScreen"
         MinWidth="1450" MinHeight="810"
         PreviewMouseDown="Window_PreviewMouseDown">
+
+    
     <Window.Background>
-        <ImageBrush/>
-    </Window.Background>
+            <ImageBrush/>
+        </Window.Background>
+    
+    
 
     <Grid Opacity="0.995" Height="823">
         <Grid.Effect>
@@ -994,9 +998,9 @@
 
                         <!-- DataGrid de Artistas/Grupos -->
                         <DataGrid x:Name="dgEscenarios" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
-                      AutoGenerateColumns="False" Margin="5" HorizontalAlignment="Stretch">
+                      AutoGenerateColumns="False" Margin="5" HorizontalAlignment="Stretch" ItemsSource="{Binding}">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Día" Binding="{Binding Día}" MinWidth="150" MaxWidth="150"/>
+                                <DataGridTextColumn Header="Día" Binding="{Binding Dia , StringFormat=dd/MM/yyyy}" MinWidth="150" MaxWidth="150"/>
                                 <DataGridTextColumn Header="Hora" Binding="{Binding Hora}" MinWidth="130" MaxWidth="150"/>
                                 <DataGridTextColumn Header="Artista/Grupo" Binding="{Binding Grupo}" MinWidth="290" Width="*"/>
                             </DataGrid.Columns>

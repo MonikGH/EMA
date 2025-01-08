@@ -62,7 +62,6 @@
 					<Aforo>12000</Aforo>
 					<Ubicacion>Junto a la entrada del recinto</Ubicacion>
 				</Escenario>
-
 				<ImgEscP>
 					<Imagen>ImagesPuntosInteres/Plano_OriginalZodiak.png</Imagen>
 					<Imagen>ImagesPuntosInteres/P_Interes2.png</Imagen>
@@ -112,11 +111,13 @@
 					<Nombre>Remember Stage 2021</Nombre>
 					<Aforo>4000</Aforo>
 					<Ubicacion>Junto a la Grada Vip</Ubicacion>
+
 				</Escenario>
 				<Escenario>
 					<Nombre>Drum Stage 2021</Nombre>
 					<Aforo>12000</Aforo>
 					<Ubicacion>Junto a la entrada del recinto</Ubicacion>
+
 				</Escenario>
 				<ImgEscP>
 					<Imagen>ImagesPuntosInteres/Plano_OriginalZodiak.png</Imagen>
