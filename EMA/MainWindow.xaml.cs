@@ -18,6 +18,7 @@ using System.Collections;
 using System.ComponentModel;
 using System.Diagnostics.Contracts;
 using System.Security.Cryptography;
+using System.Xml.XPath;
 
 namespace EMA
 {
@@ -484,6 +485,7 @@ namespace EMA
                     {
                         // Asignar los nombres de los artistas al ListBox
                         lstBoxArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).ToList();
+                        cmBoxEscenario.ItemsSource = edicionSeleccionada.Escenarios.Select(es => es.Nombre).ToList();
                     }
                     else
                     {
@@ -956,19 +958,12 @@ namespace EMA
 
         private bool ValidarEntradaArtista()
         {
-            return !string.IsNullOrEmpty(txtBoxNombre.Text) &&
-                !string.IsNullOrEmpty(txtBoxGenero.Text) &&
-                !string.IsNullOrEmpty(txtBoxBiografia.Text) &&
-                !string.IsNullOrEmpty(txtBoxContacto.Text) &&
-                !string.IsNullOrEmpty(txtBoxEscenario.Text) &&
-                dpDia.SelectedDate.HasValue &&
-                !string.IsNullOrEmpty(txtBoxHora.Text) &&
-                rbConfirmado.IsChecked == true;
+            return !string.IsNullOrEmpty(txtBoxNombre.Text);
         }
 
         private bool ValidarEntradaEscenario()
         {
-            return true;
+            return !string.IsNullOrEmpty(txtBoxNombreEsc.Text);
         }
 
         private bool FestivalYaExiste(string nombreFestival)
@@ -1043,7 +1038,7 @@ namespace EMA
                 Biografia = txtBoxBiografia.Text,
                 Contacto = txtBoxContacto.Text,
                 Cache = decimal.Parse(txtBoxCache.Text),
-                Escenario = txtBoxEscenario.Text,
+                Escenario = cmBoxEscenario.SelectedItem.ToString(),
                 Dia = DateTime.Parse(dpDia.Text),
                 Hora = txtBoxHora.Text,
                 Estado = "",
@@ -1210,7 +1205,7 @@ namespace EMA
                         artista.Biografia = txtBoxBiografia.Text;
                         artista.Contacto = txtBoxContacto.Text;
                         artista.Cache = decimal.Parse(txtBoxCache.Text);
-                        artista.Escenario = txtBoxEscenario.Text;
+                        artista.Escenario = cmBoxEscenario.SelectedItem.ToString();
                         artista.Dia = DateTime.Parse(dpDia.Text);
                         artista.Hora = txtBoxHora.Text;
                         artista.Estado = "";
@@ -1331,7 +1326,6 @@ namespace EMA
                 // Crear una nueva fila con la información seleccionada
                 var nuevaFila = new Escenario
                 {
-                    ArtistaGrupo = nombreArtista, // Ajustar esto
                     Día = selectedDateTime.ToShortDateString(),
                     Hora = selectedDateTime.ToShortTimeString()
                 };
@@ -1472,6 +1466,91 @@ namespace EMA
             }
         }
 
+        private void btnCargarImagenArtista_Click(object sender, RoutedEventArgs e)
+        {
+            // Crear el cuadro de diálogo para seleccionar el archivo
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                Filter = "Archivos de imagen|*.jpg;*.jpeg;*.png;*.bmp;*.gif|Todos los archivos|*.*"
+            };
+
+            // Abrir el cuadro de diálogo y verificar si se seleccionó un archivo
+            if (openFileDialog.ShowDialog() == true)
+            {
+                try
+                {
+                    // Obtener el nombre del archivo seleccionado
+                    string fileName = Path.GetFileName(openFileDialog.FileName);
+
+                    // Obtener la ruta base del proyecto
+                    string projectDirectory = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.FullName; // Obtiene la raíz del proyecto
+
+                    // Construir la ruta hacia la carpeta 'ImagesArtistas' dentro del proyecto
+                    string destinationDirectory = Path.Combine(projectDirectory, "EMA\\ImagesArtistas");
+
+                    // Verificar si la carpeta existe, si no, crearla
+                    if (!Directory.Exists(destinationDirectory))
+                    {
+                        Directory.CreateDirectory(destinationDirectory);
+                    }
+
+                    // Ruta completa de destino
+                    string destinationPath = Path.Combine(destinationDirectory, fileName);
+
+                    // Copiar la imagen seleccionada a la carpeta de destino
+                    File.Copy(openFileDialog.FileName, destinationPath, overwrite: true);
+
+                    // Asignar imagen a la edición correspondiente
+
+                    var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == FestivalLstB.SelectedItem as string);
+                    if (festivalSeleccionado != null)
+                    {
+                        var listaEdiciones = festivalSeleccionado.Ediciones;
+                        var edicionSeleccionada = festivalSeleccionado.Ediciones.FirstOrDefault(ed => ed.Anio == EdicionLstB.SelectedItem as string);
+
+                        if (edicionSeleccionada != null)
+                        {
+                            var grupo = edicionSeleccionada.Grupos.FirstOrDefault(g => g.Nombre.Equals(lstBoxArtistas.SelectedItem.ToString()));
+                            if (grupo != null)
+                            {
+                                var artista = grupo.Artistas.FirstOrDefault(a => a.NombreReal.Equals(cmBoxArtistas.SelectedItem.ToString()));
+                                if (artista != null)
+                                {
+                                    artista.ImagenRuta = $"EMA/ImagesArtistas/{fileName}";
+                                }
+                                else
+                                {
+                                    MessageBox.Show($"No hay ningún artista seleccionado", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                                }
+                            }
+                            else
+                            {
+                                MessageBox.Show($"No hay ningún grupo seleccionado", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            }
+
+                            edicionSeleccionada.Galeria.Add(destinationPath);
+                            btnCargarImagenArtista.Visibility = Visibility.Collapsed;
+                            imgArtista.Visibility = Visibility.Visible;
+                            MessageBox.Show("Imagen del artista añadida correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+                        }
+                        else
+                        {
+                            MessageBox.Show($"No hay ninguna edición seleccionada", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show($"No hay ningún festival seleccionado", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error al cargar la imagen: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
         private bool tieneNumeros(string cadena)
         {
             return cadena.Any(char.IsDigit);
@@ -1505,13 +1584,14 @@ namespace EMA
 
                 if (grupoSeleccionado != null)
                 {
+                    // MessageBox.Show(grupoSeleccionado?.Escenario.Nombre);
                     // Mostrar los datos del artista en los controles correspondientes
                     txtBoxNombre.Text = grupoSeleccionado?.Nombre;
                     txtBoxGenero.Text = grupoSeleccionado?.Genero;
                     txtBoxBiografia.Text = grupoSeleccionado?.Biografia;
                     txtBoxContacto.Text = grupoSeleccionado?.Contacto;
                     txtBoxCache.Text = grupoSeleccionado?.Cache.ToString();
-                    txtBoxEscenario.Text = grupoSeleccionado?.Escenario;
+                    cmBoxEscenario.SelectedItem = grupoSeleccionado?.Escenario;
                     dpDia.Text = grupoSeleccionado.Dia.ToString();
                     txtBoxHora.Text = grupoSeleccionado?.Hora;
                     if (grupoSeleccionado.Estado == "Confirmado")
@@ -1560,7 +1640,7 @@ namespace EMA
             txtBoxBiografia.Text = string.Empty;
             txtBoxContacto.Text = string.Empty;
             txtBoxCache.Text = string.Empty;
-            txtBoxEscenario.Text = string.Empty;
+            cmBoxEscenario.SelectedItem = null;
             dpDia.Text = string.Empty;
             txtBoxHora.Text = string.Empty;
             rbConfirmado.IsChecked = false;
@@ -1701,13 +1781,21 @@ namespace EMA
                         txtBoxNumeroTelf.Text = artista.NumeroTelf.ToString();
                         txtBoxCorreo.Text = artista.Correo;
 
-                        BitmapImage bitmap = new BitmapImage(new Uri(artista.ImagenRuta, UriKind.Relative));
-                        imgArtista.Source = bitmap;
+                        if (artista.ImagenRuta != null)
+                        {
+                            btnCargarImagenArtista.Visibility = Visibility.Collapsed;
+                            imgArtista.Visibility = Visibility.Visible;
+                            BitmapImage bitmap = new BitmapImage(new Uri(artista.ImagenRuta, UriKind.Relative));
+                            imgArtista.Source = bitmap;
+                        }
+                        else
+                        {
+                            btnCargarImagenArtista.Visibility = Visibility.Visible;
+                            imgArtista.Visibility = Visibility.Collapsed;
+                        }    
                     }
-
                 }
             }
-
         }
 
         private void btnAñadirArtista_Click(object sender, RoutedEventArgs e)
@@ -1721,6 +1809,7 @@ namespace EMA
                 {
                     var artista = new Artista
                     {
+                        ImagenRuta = null,
                         NombreReal = txtBoxNombreReal.Text,
                         Direccion = txtBoxDireccion.Text,
                         NumeroTelf = decimal.Parse(txtBoxNumeroTelf.Text),
@@ -1729,6 +1818,8 @@ namespace EMA
 
                     grupo.Artistas.Add(artista);
                     cmBoxArtistas.ItemsSource = grupo.Artistas.Select(a => a.NombreReal).ToList();
+                    cmBoxArtistas.SelectedItem = artista.NombreReal;
+                    MessageBox.Show($"Artista añadido correctamente", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
@@ -1751,9 +1842,10 @@ namespace EMA
                 if (grupo != null)
                 {
                     var removingElement = grupo.Artistas.FirstOrDefault(g => g.NombreReal == cmBoxArtistas.SelectedItem.ToString());
-
                     grupo.Artistas.Remove(removingElement);
                     cmBoxArtistas.ItemsSource = grupo.Artistas.Select(a => a.NombreReal).ToList();
+                    cmBoxArtistas.SelectedItem = null;
+                    MessageBox.Show($"Artista eliminado correctamente", "Éxito", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 else
                 {
