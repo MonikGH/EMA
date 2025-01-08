@@ -20,6 +20,7 @@ namespace EMA
         public decimal PrecioNormal { get; set; }
         public string VideoPromocional { get; set; }
         public List<string> Galeria { get; set; }
+        public List<string> ImgEscP { get; set; }
         public List<string> Patrocinadores { get; set; }
         public List<Grupo> Grupos { get; set; }
         public List<Escenario> Escenarios { get; set; }
@@ -60,6 +61,7 @@ namespace EMA
     {
         public string Nombre { get; set; }
         public string Aforo { get; set; }
+        public string Grupo { get; set; }
         public string Ubicacion { get; set; }
         public string Día { get; set; }
         public string Hora { get; set; }

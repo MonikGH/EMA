@@ -178,6 +178,7 @@
     <Resource Include="ImagesIconosUsuario\icono_EMA.png" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="ImagesPuntosInteres\Plano_OriginalZodiak.png" />
     <Resource Include="ImagesPuntosInteres\ImagesPlano\icono_Copas.png" />
     <Resource Include="ImagesPuntosInteres\ImagesPlano\img_Plano_Ciudad_Deportiva_Tomelloso %28Zodiak Festival%29.png" />
     <Resource Include="ImagesPuntosInteres\img_MapaPlanoPuntosdeInterés.png" />

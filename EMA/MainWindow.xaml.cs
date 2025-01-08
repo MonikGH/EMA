@@ -74,10 +74,7 @@ namespace EMA
 
             ImagesEsc = new ObservableCollection<string>
         {
-            "ImagesPuntosInteres/P_Interes1.png",
-            "ImagesPuntosInteres/P_Interes2.png",
-            "ImagesPuntosInteres/P_Interes3.png",
-            "ImagesPuntosInteres/P_Interes4.png"
+
         };
             // Asignar la colección al ItemsControl
             ImageCarouselEsc.ItemsSource = ImagesEsc;
@@ -122,6 +119,33 @@ namespace EMA
                     if (!string.IsNullOrEmpty(ruta))
                     {
                         ImagesGaleriaCarteles.Add(ruta);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al cargar la galería: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void CargarImagesEsce(List<string> rutasImagenes)
+        {
+            try
+            {
+                // Limpia la colección antes de agregar nuevas imágenes
+                ImagesEsc.Clear();
+
+                if (rutasImagenes == null || rutasImagenes.Count == 0)
+                {
+                    throw new Exception("No hay imágenes para mostrar.");
+                }
+
+                // Agregar rutas de imágenes a la colección
+                foreach (var ruta in rutasImagenes)
+                {
+                    if (!string.IsNullOrEmpty(ruta))
+                    {
+                        ImagesEsc.Add(ruta);
                     }
                 }
             }
@@ -343,6 +367,7 @@ namespace EMA
                         PrecioNormal = decimal.TryParse(edicion.Element("PrecioNormal")?.Value, out var precioNormal) ? precioNormal : 0,
                         VideoPromocional = edicion.Element("VideoPromocional")?.Value,
                         Galeria = edicion.Element("Galeria")?.Elements("Imagen").Select(img => img.Value).ToList(),
+                        ImgEscP = edicion.Element("ImgEscP")?.Elements("Imagen").Select(img => img.Value).ToList(),
                         Patrocinadores = edicion.Element("Patrocinadores")?.Elements("Imagen").Select(img => img.Value).ToList(),
                         Grupos = edicion.Descendants("Grupo").Select(grupo => new Grupo
                         {
@@ -1318,14 +1343,17 @@ namespace EMA
                 string timeString = selectedTime.Content.ToString();
                 DateTime selectedDateTime = DateTime.Parse($"{datePicker.SelectedDate.Value.ToShortDateString()} {timeString}");
 
-                // Obtener el nombre del artista seleccionado
-                string nombreArtista = lstBoxArtistas.SelectedItem.ToString();
+                string nombreGrupo = lstBoxArtistas.SelectedItem.ToString();
+
                 // Buscar al artista en la lista de artistas de la edición seleccionada
                 var edicionSeleccionada = ObtenerEdicionSeleccionada();
-                var artistaSeleccionado = edicionSeleccionada?.Grupos.FirstOrDefault(a => a.Nombre == nombreArtista);
+                var grupoSeleccionado = edicionSeleccionada?.Grupos.FirstOrDefault(g => g.Nombre.Equals(nombreGrupo));
+
+
                 // Crear una nueva fila con la información seleccionada
                 var nuevaFila = new Escenario
                 {
+                    Grupo = nombreGrupo,
                     Día = selectedDateTime.ToShortDateString(),
                     Hora = selectedDateTime.ToShortTimeString()
                 };
@@ -1334,7 +1362,7 @@ namespace EMA
                 Escenarios.Add(nuevaFila);
 
                 // Mostrar la fecha y hora en un MessageBox (opcional)
-                MessageBox.Show($"Fecha y Hora seleccionada: {selectedDateTime}");
+                MessageBox.Show($"Fecha y Hora confirmadas: {selectedDateTime}");
             }
         }
 
@@ -1445,7 +1473,7 @@ namespace EMA
 
                         if (edicionSeleccionada != null)
                         {
-                            edicionSeleccionada.Galeria.Add(destinationPath);
+                            edicionSeleccionada.ImgEscP.Add(destinationPath);
                             MessageBox.Show("Imagen del cartel añadida correctamente.");
                         }
                         else
@@ -1673,6 +1701,17 @@ namespace EMA
                 else
                 {
                     LimpiarEscenario();
+                }
+
+                // Cargar las rutas de la galería de imágenes desde el XML
+                rutasImagenes = edicionSeleccionada.ImgEscP;
+                if (rutasImagenes != null && rutasImagenes.Count > 0)
+                {
+                    CargarImagesEsce(rutasImagenes);
+                }
+                else
+                {
+                    ImagesEsc.Clear(); // Limpia el carrusel si no hay imágenes
                 }
             }
         }

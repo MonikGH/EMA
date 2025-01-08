@@ -62,6 +62,11 @@
 					<Aforo>12000</Aforo>
 					<Ubicacion>Junto a la entrada del recinto</Ubicacion>
 				</Escenario>
+
+				<ImgEscP>
+					<Imagen>ImagesPuntosInteres/Plano_OriginalZodiak.png</Imagen>
+					<Imagen>ImagesPuntosInteres/P_Interes2.png</Imagen>
+				</ImgEscP>
 			</Edicion>
 			<Edicion>
 				<Anio>2021</Anio>
@@ -113,6 +118,10 @@
 					<Aforo>12000</Aforo>
 					<Ubicacion>Junto a la entrada del recinto</Ubicacion>
 				</Escenario>
+				<ImgEscP>
+					<Imagen>ImagesPuntosInteres/Plano_OriginalZodiak.png</Imagen>
+					<Imagen>ImagesPuntosInteres/P_Interes1.png</Imagen>
+				</ImgEscP>
 			</Edicion>
 		</Ediciones>
 	</Festival>
@@ -133,6 +142,10 @@
 					<Imagen>ImagesCarteles/czartel2.png</Imagen>
 					<Imagen>ImagesCarteles/cartel3.png</Imagen>
 				</Galeria>
+				<ImgEscP>
+					<Imagen>ImagesPuntosInteres/P_Interes3.png</Imagen>
+					<Imagen>ImagesPuntosInteres/P_Interes4.png</Imagen>
+				</ImgEscP>
 				<Patrocinadores>
 					<Imagen>ImagesPatrocinadores/patrocinador1.png</Imagen>
 					<Imagen>ImagesPatrocinadores/patrocinador2.png</Imagen>
