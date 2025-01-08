@@ -25,7 +25,7 @@
 					<Biografia>Cantan</Biografia>
 					<Contacto>12345</Contacto>
 					<Cache>20</Cache>
-					<Escenario>2</Escenario>
+					<Escenario>Zlive Stage 2022</Escenario>
 					<Dia>2022-07-12</Dia>
 					<Hora>18:30</Hora>
 					<Estado>Confirmado</Estado>
@@ -83,7 +83,7 @@
 					<Biografia>Nació en Madrid</Biografia>
 					<Contacto>12345</Contacto>
 					<Cache>20</Cache>
-					<Escenario>2</Escenario>
+					<Escenario>Remember Stage 2021</Escenario>
 					<Dia>2021-06-02</Dia>
 					<Hora>19:00</Hora>
 					<Estado>Cancelado</Estado>
@@ -130,7 +130,7 @@
 				<VideoPromocional>https://youtube.com/exampleC</VideoPromocional>
 				<Galeria>
 					<Imagen>ImagesCarteles/cartel1.png</Imagen>
-					<Imagen>ImagesCarteles/cartel2.png</Imagen>
+					<Imagen>ImagesCarteles/czartel2.png</Imagen>
 					<Imagen>ImagesCarteles/cartel3.png</Imagen>
 				</Galeria>
 				<Patrocinadores>

@@ -61,7 +61,6 @@ namespace EMA
         public string Nombre { get; set; }
         public string Aforo { get; set; }
         public string Ubicacion { get; set; }
-        public string ArtistaGrupo { get; set; }
         public string Día { get; set; }
         public string Hora { get; set; }
     }
