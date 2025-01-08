@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EMA"
         mc:Ignorable="d"
-            Height="450" Width="800">
+        ResizeMode="CanMinimize"
+        Height="450" Width="800" Icon="/ImagesIconosUsuario/icono_EMA.png">
     <Grid>
         <Grid.Background>
             <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
