@@ -705,7 +705,7 @@
                                         <RadioButton x:Name="rbConfirmado" FontSize="12" Content="Confirmado" GroupName="Estado" Margin="0,0,10,0"/>
                                     </StackPanel>
                                     <StackPanel Grid.Row="3" Grid.Column="1" Margin="0,20,0,0">
-                                        <RadioButton x:Name="rbCancelado1" FontSize="12" Content="Cancelado" GroupName="Estado"/>
+                                        <RadioButton x:Name="rbCanceladoArtis" FontSize="12" Content="Cancelado" GroupName="Estado"/>
                                     </StackPanel>
                                 </Grid>
                             </GroupBox>

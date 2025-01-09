@@ -1095,7 +1095,7 @@ namespace EMA
             {
                 nuevoArtista.Estado = "Confirmado";
             }
-            else if (rbCancelado.IsChecked == true)
+            else if (rbCanceladoArtis.IsChecked == true)
             {
                 nuevoArtista.Estado = "Cancelado";
             }
@@ -1261,7 +1261,7 @@ namespace EMA
                         {
                             artista.Estado = "Confirmado";
                         }
-                        else if (rbCancelado.IsChecked == true)
+                        else if (rbCanceladoArtis.IsChecked == true)
                         {
                             artista.Estado = "Cancelado";
                         }
@@ -1634,12 +1634,12 @@ namespace EMA
                     }
                     else if (grupoSeleccionado.Estado == "Cancelado")
                     {
-                        rbCancelado.IsChecked = true;
+                        rbCanceladoArtis.IsChecked = true;
                     }
                     else
                     {
                         rbConfirmado.IsChecked = false;
-                        rbCancelado.IsChecked = false;
+                        rbCanceladoArtis.IsChecked = false;
                     }
                     txtBoxAlojamiento.Text = grupoSeleccionado?.Alojamiento;
                     lstBoxPeticiones.ItemsSource = grupoSeleccionado.Peticiones;
@@ -1678,7 +1678,7 @@ namespace EMA
             dpDia.Text = string.Empty;
             txtBoxHora.Text = string.Empty;
             rbConfirmado.IsChecked = false;
-            rbCancelado.IsChecked = false;
+            rbCanceladoArtis.IsChecked = false;
             cmBoxArtistas.ItemsSource = null;
             txtBoxDireccion.Text = string.Empty;
             txtBoxNumeroTelf.Text = string.Empty;
