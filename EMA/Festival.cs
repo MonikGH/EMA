@@ -67,6 +67,15 @@ namespace EMA
         public string Hora { get; set; }
     }
 
+    [Serializable]
+    public class SavedImage
+    {
+        public string Source { get; set; }
+        public double X { get; set; }
+        public double Y { get; set; }
+    }
+
+
 
 }
 

@@ -1832,9 +1832,31 @@ namespace EMA
 
         private void btnMapaPlanoPInteres_Click(object sender, RoutedEventArgs e)
         {
-            PlanoFestival ventanaPlanoFestival = new PlanoFestival();
-            ventanaPlanoFestival.Show();
+            // Verificamos si se ha seleccionado un item en el ListBox
+            if (FestivalLstB.SelectedItem != null)
+            {
+                // Convertimos el elemento seleccionado a string solo si no es null
+                string nombreFestival = FestivalLstB.SelectedItem.ToString();
+
+                // Verificamos que el nombre del festival no sea vacío
+                if (!string.IsNullOrEmpty(nombreFestival))
+                {
+                    // Creación y apertura de la ventana con el nombre del festival
+                    PlanoFestival ventanaPlanoFestival = new PlanoFestival(nombreFestival);
+                    ventanaPlanoFestival.Show();
+                }
+                else
+                {
+                    MessageBox.Show("El festival seleccionado no tiene un nombre válido.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            }
+            else
+            {
+                // Si no se seleccionó ningún festival, mostramos el mensaje de advertencia
+                MessageBox.Show("Selecciona un festival para ver el plano de puntos de interés en su editor gráfico.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
+
 
         private void btnCargarImagenPInteres_Click(object sender, RoutedEventArgs e)
         {

@@ -77,9 +77,6 @@
     <Compile Include="PlanoFestival.xaml.cs">
       <DependentUpon>PlanoFestival.xaml</DependentUpon>
     </Compile>
-    <Compile Include="PruebaCarrusel.xaml.cs">
-      <DependentUpon>PruebaCarrusel.xaml</DependentUpon>
-    </Compile>
     <Compile Include="VentanaLogin.xaml.cs">
       <DependentUpon>VentanaLogin.xaml</DependentUpon>
     </Compile>
@@ -123,10 +120,6 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="PruebaCarrusel.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="VentanaLogin.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -158,6 +151,7 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <None Include="savedImages.bin" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -178,6 +172,8 @@
     <Resource Include="ImagesIconosUsuario\icono_EMA.png" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="ImagesPuntosInteres\Plano_Boombastic.png" />
+    <Resource Include="ImagesPuntosInteres\ImagesPlano\img_Plano_Recinto_La_Morgal %28Boombastic Festival%29.png" />
     <Resource Include="ImagesPuntosInteres\Plano_OriginalZodiak.png" />
     <Resource Include="ImagesPuntosInteres\ImagesPlano\icono_Copas.png" />
     <Resource Include="ImagesPuntosInteres\ImagesPlano\img_Plano_Ciudad_Deportiva_Tomelloso %28Zodiak Festival%29.png" />
@@ -235,6 +231,7 @@
     <Resource Include="ImagesArtistas\YSYA.jpg" />
     <Resource Include="ImagesArtistas\LolaIndigo.jpg" />
     <Resource Include="ImagesArtistas\Trueno.jpg" />
+    <Resource Include="ImagesCarteles\cartel_boombastic.png" />
     <Content Include="ImagesPatrocinadores\patrocinador2.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

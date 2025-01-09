@@ -6,7 +6,7 @@
 			<Edicion>
 				<Anio>2022</Anio>
 				<FechaInicio>2022-07-12</FechaInicio>
-				<FechaFin>2022-07-13</FechaFin>
+				<FechaFin>2022-07-22</FechaFin>
 				<Estado>Planeado</Estado>
 				<PrecioVIP>120</PrecioVIP>
 				<PrecioNormal>80</PrecioNormal>
@@ -531,8 +531,8 @@
 			</Edicion>
 			<Edicion>
 				<Anio>2021</Anio>
-				<FechaInicio>2021-06-01</FechaInicio>
-				<FechaFin>2021-06-05</FechaFin>
+				<FechaInicio>2021-07-02</FechaInicio>
+				<FechaFin>2021-07-22</FechaFin>
 				<Estado>Pasado</Estado>
 				<PrecioVIP>100</PrecioVIP>
 				<PrecioNormal>70</PrecioNormal>
@@ -550,7 +550,7 @@
 					<Contacto>12345</Contacto>
 					<Cache>20</Cache>
 					<Escenario>Remember Stage 2021</Escenario>
-					<Dia>2021-06-02</Dia>
+					<Dia>2021-07-02</Dia>
 					<Hora>19:00</Hora>
 					<Estado>Cancelado</Estado>
 					<Alojamiento>Hotel Zetazen</Alojamiento>
@@ -1078,30 +1078,536 @@
 		</Ediciones>
 	</Festival>
 	<Festival>
-		<Nombre>Festival B</Nombre>
-		<Ubicacion>Barcelona</Ubicacion>
+		<Nombre>Boombastic Festival</Nombre>
+		<Ubicacion>Asturias</Ubicacion>
 		<Ediciones>
 			<Edicion>
 				<Anio>2023</Anio>
-				<FechaInicio>2023-07-01</FechaInicio>
-				<FechaFin>2023-07-07</FechaFin>
+				<FechaInicio>2023-07-12</FechaInicio>
+				<FechaFin>2023-07-22</FechaFin>
 				<Estado>Planeado</Estado>
 				<PrecioVIP>150</PrecioVIP>
 				<PrecioNormal>100</PrecioNormal>
 				<VideoPromocional>https://youtube.com/exampleC</VideoPromocional>
 				<Galeria>
+					<Imagen>ImagesCarteles/cartel_boombastic.png</Imagen>
 					<Imagen>ImagesCarteles/cartel1.png</Imagen>
-					<Imagen>ImagesCarteles/czartel2.png</Imagen>
 					<Imagen>ImagesCarteles/cartel3.png</Imagen>
 				</Galeria>
-				<ImgEscP>
-					<Imagen>ImagesPuntosInteres/P_Interes3.png</Imagen>
-					<Imagen>ImagesPuntosInteres/P_Interes4.png</Imagen>
-				</ImgEscP>
 				<Patrocinadores>
 					<Imagen>ImagesPatrocinadores/patrocinador1.png</Imagen>
 					<Imagen>ImagesPatrocinadores/patrocinador2.png</Imagen>
 				</Patrocinadores>
+				<Grupo>
+					<Nombre>Natos y Waor</Nombre>
+					<Genero>Hip Hop</Genero>
+					<Biografia>Cantan</Biografia>
+					<Contacto>12345</Contacto>
+					<Cache>20</Cache>
+					<Escenario>Jager Stage 2023</Escenario>
+					<Dia>2023-07-12</Dia>
+					<Hora>18:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel PepeyPaco</Alojamiento>
+					<Peticiones>Más dinero,Menos trabajo</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/Natos.jpg</ImagenRuta>
+						<NombreReal>Pepe</NombreReal>
+						<Direccion>Calle SinCalle</Direccion>
+						<NumeroTelefono>987654321</NumeroTelefono>
+						<Correo>natos@web.es</Correo>
+					</Artista>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/Waor.jpg</ImagenRuta>
+						<NombreReal>Paco</NombreReal>
+						<Direccion>Calle SinCalle</Direccion>
+						<NumeroTelefono>9876</NumeroTelefono>
+						<Correo>waor@web.es</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Saiko</Nombre>
+					<Genero>Trap</Genero>
+					<Biografia>Artista emergente de la escena urbana.</Biografia>
+					<Contacto>12345</Contacto>
+					<Cache>25</Cache>
+					<Escenario>Jager Stage 2023</Escenario>
+					<Dia>2023-07-12</Dia>
+					<Hora>18:30</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Urban Vibes</Alojamiento>
+					<Peticiones>Agua Fiji, Frutas frescas</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/Saiko.jpg</ImagenRuta>
+						<NombreReal>Samuel</NombreReal>
+						<Direccion>Calle del Ritmo</Direccion>
+						<NumeroTelefono>987654321</NumeroTelefono>
+						<Correo>saiko@music.es</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Lola Indigo</Nombre>
+					<Genero>Pop</Genero>
+					<Biografia>Cantante y bailarina española.</Biografia>
+					<Contacto>54321</Contacto>
+					<Cache>40</Cache>
+					<Escenario>Águila Stage 2023</Escenario>
+					<Dia>2023-07-12</Dia>
+					<Hora>18:30</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Dance and Chill</Alojamiento>
+					<Peticiones>Vestuario extra, Zumo de naranja</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/LolaIndigo.jpg</ImagenRuta>
+						<NombreReal>Miriam</NombreReal>
+						<Direccion>Calle del Arte</Direccion>
+						<NumeroTelefono>678912345</NumeroTelefono>
+						<Correo>lolaindigo@pop.es</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Young Miko</Nombre>
+					<Genero>Reguetón</Genero>
+					<Biografia>Artista puertorriqueña de reguetón y trap.</Biografia>
+					<Contacto>98765</Contacto>
+					<Cache>30</Cache>
+					<Escenario>Negrita Stage 2023</Escenario>
+					<Dia>2023-07-12</Dia>
+					<Hora>18:30</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Ritmo Caribeño</Alojamiento>
+					<Peticiones>Platos veganos, Espacio privado</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/YoungMiko.jpg</ImagenRuta>
+						<NombreReal>Mikaela</NombreReal>
+						<Direccion>Av. del Flow</Direccion>
+						<NumeroTelefono>123789456</NumeroTelefono>
+						<Correo>youngmiko@reggaeton.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Trueno</Nombre>
+					<Genero>Rap</Genero>
+					<Biografia>Rapero y freestyler argentino.</Biografia>
+					<Contacto>65432</Contacto>
+					<Cache>35</Cache>
+					<Escenario>Jager Stage 2023</Escenario>
+					<Dia>2023-07-13</Dia>
+					<Hora>19:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Beats and Rhymes</Alojamiento>
+					<Peticiones>Toallas frías, Té de jengibre</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/Trueno.jpg</ImagenRuta>
+						<NombreReal>Mateo</NombreReal>
+						<Direccion>Calle de los Sueños</Direccion>
+						<NumeroTelefono>456123789</NumeroTelefono>
+						<Correo>trueno@rap.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Paulo Londra</Nombre>
+					<Genero>Pop Urbano</Genero>
+					<Biografia>Uno de los artistas más destacados de la música urbana argentina.</Biografia>
+					<Contacto>98712</Contacto>
+					<Cache>45</Cache>
+					<Escenario>Águila Stage 2023</Escenario>
+					<Dia>2023-07-13</Dia>
+					<Hora>19:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Melody</Alojamiento>
+					<Peticiones>Batidos energéticos, Silencio total</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/PauloLondra.jpg</ImagenRuta>
+						<NombreReal>Paulo</NombreReal>
+						<Direccion>Avenida de las Estrellas</Direccion>
+						<NumeroTelefono>789321654</NumeroTelefono>
+						<Correo>paulolondra@urbano.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Nicki Nicole</Nombre>
+					<Genero>Trap</Genero>
+					<Biografia>Reconocida cantante y compositora argentina.</Biografia>
+					<Contacto>45678</Contacto>
+					<Cache>50</Cache>
+					<Escenario>Negrita Stage 2023</Escenario>
+					<Dia>2023-07-13</Dia>
+					<Hora>19:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Sound Waves</Alojamiento>
+					<Peticiones>Snacks sin gluten, Iluminación tenue</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/NickiNicole.jpg</ImagenRuta>
+						<NombreReal>Nicole</NombreReal>
+						<Direccion>Calle del Sonido</Direccion>
+						<NumeroTelefono>123456987</NumeroTelefono>
+						<Correo>nickinicole@trap.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Jhayco</Nombre>
+					<Genero>Reguetón</Genero>
+					<Biografia>Cantante y compositor puertorriqueño.</Biografia>
+					<Contacto>85274</Contacto>
+					<Cache>55</Cache>
+					<Escenario>Jager Stage 2023</Escenario>
+					<Dia>2023-07-14</Dia>
+					<Hora>20:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Isla Bonita</Alojamiento>
+					<Peticiones>Comida típica, Bebidas energéticas</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/Jhayco.jpg</ImagenRuta>
+						<NombreReal>Jesús</NombreReal>
+						<Direccion>Puerto del Sol</Direccion>
+						<NumeroTelefono>456987123</NumeroTelefono>
+						<Correo>jhayco@reggaeton.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Bad Bunny</Nombre>
+					<Genero>Reguetón</Genero>
+					<Biografia>El Conejo Malo, líder de la música urbana.</Biografia>
+					<Contacto>15973</Contacto>
+					<Cache>150</Cache>
+					<Escenario>Águila Stage 2023</Escenario>
+					<Dia>2023-07-14</Dia>
+					<Hora>20:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Superstar</Alojamiento>
+					<Peticiones>Botellas de champán, Gafas de sol</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/BadBunny.jpg</ImagenRuta>
+						<NombreReal>Benito</NombreReal>
+						<Direccion>Calle Borinquen</Direccion>
+						<NumeroTelefono>753951456</NumeroTelefono>
+						<Correo>badbunny@urbano.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Yan Block</Nombre>
+					<Genero>Trap</Genero>
+					<Biografia>Promesa del trap latino.</Biografia>
+					<Contacto>36587</Contacto>
+					<Cache>30</Cache>
+					<Escenario>Negrita Stage 2023</Escenario>
+					<Dia>2023-07-14</Dia>
+					<Hora>20:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Trap House</Alojamiento>
+					<Peticiones>Refrescos, Sala de juegos</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/YanBlock.jpg</ImagenRuta>
+						<NombreReal>Yan</NombreReal>
+						<Direccion>Trap Street</Direccion>
+						<NumeroTelefono>951753456</NumeroTelefono>
+						<Correo>yanblock@trap.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Recycled J</Nombre>
+					<Genero>Hip Hop</Genero>
+					<Biografia>Experimentador nato del hip hop español.</Biografia>
+					<Contacto>45783</Contacto>
+					<Cache>40</Cache>
+					<Escenario>Jager Stage 2023</Escenario>
+					<Dia>2023-07-15</Dia>
+					<Hora>21:30</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Lírica Urbana</Alojamiento>
+					<Peticiones>Frutas, Micrófonos inalámbricos</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/RecycledJ.jpg</ImagenRuta>
+						<NombreReal>Javier</NombreReal>
+						<Direccion>Hip Hop Avenue</Direccion>
+						<NumeroTelefono>321654987</NumeroTelefono>
+						<Correo>recycledj@hiphop.es</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>El Alfa</Nombre>
+					<Genero>Dembow</Genero>
+					<Biografia>El Rey del Dembow dominicano.</Biografia>
+					<Contacto>99874</Contacto>
+					<Cache>80</Cache>
+					<Escenario>Águila Stage 2023</Escenario>
+					<Dia>2023-07-15</Dia>
+					<Hora>21:30</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Tropical Beats</Alojamiento>
+					<Peticiones>Comida dominicana, Bebidas isotónicas</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/ElAlfa.jpg</ImagenRuta>
+						<NombreReal>Emanuel</NombreReal>
+						<Direccion>Dominican Way</Direccion>
+						<NumeroTelefono>123654987</NumeroTelefono>
+						<Correo>elalfa@dembow.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Duki</Nombre>
+					<Genero>Trap</Genero>
+					<Biografia>Pionero del trap en Argentina.</Biografia>
+					<Contacto>78564</Contacto>
+					<Cache>70</Cache>
+					<Escenario>Negrita Stage 2023</Escenario>
+					<Dia>2023-07-15</Dia>
+					<Hora>21:30</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Trap Nation</Alojamiento>
+					<Peticiones>Frutas, Bebidas frías</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/Duki.jpg</ImagenRuta>
+						<NombreReal>Mauro</NombreReal>
+						<Direccion>Trap Way</Direccion>
+						<NumeroTelefono>321987654</NumeroTelefono>
+						<Correo>duki@trap.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Quevedo</Nombre>
+					<Genero>Pop Urbano</Genero>
+					<Biografia>Fenómeno de la música urbana en España.</Biografia>
+					<Contacto>12475</Contacto>
+					<Cache>45</Cache>
+					<Escenario>Jager Stage 2023</Escenario>
+					<Dia>2023-07-16</Dia>
+					<Hora>17:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Urban Groove</Alojamiento>
+					<Peticiones>Bebidas energéticas, Dulces</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/Quevedo.jpg</ImagenRuta>
+						<NombreReal>Pedro</NombreReal>
+						<Direccion>Pop Lane</Direccion>
+						<NumeroTelefono>789456123</NumeroTelefono>
+						<Correo>quevedo@pop.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Rauw Alejandro</Nombre>
+					<Genero>Reguetón</Genero>
+					<Biografia>Uno de los artistas más influyentes del reguetón moderno.</Biografia>
+					<Contacto>45621</Contacto>
+					<Cache>100</Cache>
+					<Escenario>Águila Stage 2023</Escenario>
+					<Dia>2023-07-16</Dia>
+					<Hora>17:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Caribeño</Alojamiento>
+					<Peticiones>Iluminación especial, Comida vegana</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/RauwAlejandro.jpg</ImagenRuta>
+						<NombreReal>Raúl</NombreReal>
+						<Direccion>Reggaeton Boulevard</Direccion>
+						<NumeroTelefono>789654123</NumeroTelefono>
+						<Correo>rauwalejandro@reggaeton.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Kidd Keo</Nombre>
+					<Genero>Trap</Genero>
+					<Biografia>Icono del trap en España.</Biografia>
+					<Contacto>12458</Contacto>
+					<Cache>50</Cache>
+					<Escenario>Negrita Stage 2023</Escenario>
+					<Dia>2023-07-16</Dia>
+					<Hora>17:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Trap City</Alojamiento>
+					<Peticiones>Luces LED, Bebidas energéticas</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/KiddKeo.jpg</ImagenRuta>
+						<NombreReal>Keoma</NombreReal>
+						<Direccion>Trap Avenue</Direccion>
+						<NumeroTelefono>654123789</NumeroTelefono>
+						<Correo>kiddkeo@trap.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Xina Mora</Nombre>
+					<Genero>Pop</Genero>
+					<Biografia>Voz dulce y melódica en la escena pop.</Biografia>
+					<Contacto>47512</Contacto>
+					<Cache>35</Cache>
+					<Escenario>Jager Stage 2023</Escenario>
+					<Dia>2023-07-17</Dia>
+					<Hora>16:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Sweet Harmony</Alojamiento>
+					<Peticiones>Infusiones, Chocolates artesanales</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/XinaMora.jpg</ImagenRuta>
+						<NombreReal>Claudia</NombreReal>
+						<Direccion>Harmony Road</Direccion>
+						<NumeroTelefono>753456951</NumeroTelefono>
+						<Correo>xinamora@pop.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>YSY A</Nombre>
+					<Genero>Trap</Genero>
+					<Biografia>Uno de los referentes del trap argentino.</Biografia>
+					<Contacto>47521</Contacto>
+					<Cache>65</Cache>
+					<Escenario>Águila Stage 2023</Escenario>
+					<Dia>2023-07-17</Dia>
+					<Hora>16:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Rhythm</Alojamiento>
+					<Peticiones>Luces estroboscópicas, Agua de coco</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/YSYA.jpg</ImagenRuta>
+						<NombreReal>Alejandro</NombreReal>
+						<Direccion>Trap Boulevard</Direccion>
+						<NumeroTelefono>321654987</NumeroTelefono>
+						<Correo>ysya@trap.com</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Rosalía</Nombre>
+					<Genero>Pop</Genero>
+					<Biografia>Artista innovadora y reconocida internacionalmente.</Biografia>
+					<Contacto>555001</Contacto>
+					<Cache>50</Cache>
+					<Escenario>Jager Stage 2023</Escenario>
+					<Dia>2023-07-18</Dia>
+					<Hora>20:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel GranVista</Alojamiento>
+					<Peticiones>Aguas sin gas, luz tenue</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/Rosalia.jpg</ImagenRuta>
+						<NombreReal>Rosalía Vila</NombreReal>
+						<Direccion>Calle Fama</Direccion>
+						<NumeroTelefono>555001</NumeroTelefono>
+						<Correo>rosalia@web.es</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Judeline</Nombre>
+					<Genero>Indie</Genero>
+					<Biografia>Promesa del indie español.</Biografia>
+					<Contacto>555002</Contacto>
+					<Cache>15</Cache>
+					<Escenario>Águila Stage 2023</Escenario>
+					<Dia>2023-07-19</Dia>
+					<Hora>21:30</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Costa Azul</Alojamiento>
+					<Peticiones>Comida vegana</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/Judeline.jpg</ImagenRuta>
+						<NombreReal>Judeline Pérez</NombreReal>
+						<Direccion>Calle Creativa</Direccion>
+						<NumeroTelefono>555002</NumeroTelefono>
+						<Correo>judeline@web.es</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Milo J</Nombre>
+					<Genero>Rap</Genero>
+					<Biografia>Revolucionando la escena del rap.</Biografia>
+					<Contacto>555003</Contacto>
+					<Cache>30</Cache>
+					<Escenario>Negrita Stage 2023</Escenario>
+					<Dia>2023-07-20</Dia>
+					<Hora>22:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Beats</Alojamiento>
+					<Peticiones>Micrófonos inalámbricos</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/MiloJ.jpg</ImagenRuta>
+						<NombreReal>Milo Johnson</NombreReal>
+						<Direccion>Calle Rima</Direccion>
+						<NumeroTelefono>555003</NumeroTelefono>
+						<Correo>milo@web.es</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Myke Towers</Nombre>
+					<Genero>Reggaetón</Genero>
+					<Biografia>Ícono del reggaetón moderno.</Biografia>
+					<Contacto>555004</Contacto>
+					<Cache>60</Cache>
+					<Escenario>Jager Stage 2023</Escenario>
+					<Dia>2023-07-21</Dia>
+					<Hora>23:00</Hora>
+					<Estado>Confirmado</Estado>
+					<Alojamiento>Hotel Urbano</Alojamiento>
+					<Peticiones>Bebidas energéticas</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/MykeTowers.jpg</ImagenRuta>
+						<NombreReal>Michael Torres</NombreReal>
+						<Direccion>Calle Flow</Direccion>
+						<NumeroTelefono>555004</NumeroTelefono>
+						<Correo>myke@web.es</Correo>
+					</Artista>
+				</Grupo>
+
+				<Grupo>
+					<Nombre>Juancho Marqués</Nombre>
+					<Genero>Hip Hop</Genero>
+					<Biografia>Poeta y músico en uno.</Biografia>
+					<Contacto>555005</Contacto>
+					<Cache>25</Cache>
+					<Escenario>Águila Stage 2023</Escenario>
+					<Dia>2023-07-22</Dia>
+					<Hora>20:30</Hora>
+					<Estado>Cancelado</Estado>
+					<Alojamiento>Hotel Lírica</Alojamiento>
+					<Peticiones>Zona de relax</Peticiones>
+					<Artista>
+						<ImagenRuta>/ImagesArtistas/JuanchoMarques.jpg</ImagenRuta>
+						<NombreReal>Juan Márquez</NombreReal>
+						<Direccion>Calle Lírica</Direccion>
+						<NumeroTelefono>555005</NumeroTelefono>
+						<Correo>juancho@web.es</Correo>
+					</Artista>
+				</Grupo>
+
+				<Escenario>
+					<Nombre>Jager Stage 2023</Nombre>
+					<Aforo>2000</Aforo>
+					<Ubicacion>Entrada del Campamento</Ubicacion>
+				</Escenario>
+				<Escenario>
+					<Nombre>Águila Stage 2023</Nombre>
+					<Aforo>15000</Aforo>
+					<Ubicacion>Zona Buses de la Entrada</Ubicacion>
+				</Escenario>
+				<Escenario>
+					<Nombre>Negrita Stage 2023</Nombre>
+					<Aforo>12000</Aforo>
+					<Ubicacion>Zona Piscinas</Ubicacion>
+				</Escenario>
+				<ImgEscP>
+					<Imagen>ImagesPuntosInteres/Plano_Boombastic.png</Imagen>
+					<Imagen>ImagesPuntosInteres/P_Interes3.png</Imagen>
+					<Imagen>ImagesPuntosInteres/P_Interes4.png</Imagen>
+				</ImgEscP>
 			</Edicion>
 		</Ediciones>
 	</Festival>
