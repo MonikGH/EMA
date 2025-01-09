@@ -769,7 +769,7 @@
                                                 </Style>
                                             </Button.Style>
                                         </Button>
-                                        <Image x:Name="imgArtista" Margin="5" Grid.Column="0"/>
+                                        <Image x:Name="imgArtista" Width="200" Height="100" Margin="5" Grid.Column="0"/>
                                         <Button x:Name="btnAñadirArtista" IsEnabled="True" Grid.Column="1" Margin="5,0,5,40" Content="Añadir Artista" Click="btnAñadirArtista_Click" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="30"></Button>
                                         <Button x:Name="btnEliminarArtista" IsEnabled="True" Grid.Column="1" Margin="5,40,5,0" Content="Eliminar Artista" Click="btnEliminarArtista_Click" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="30"></Button>
 

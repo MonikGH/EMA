@@ -55,8 +55,26 @@ namespace EMA
             string rutaArchivo = "Festivales.xml";
             festivales = CargarFestivales(rutaArchivo);
             FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
-            lstBoxArtistas.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(e => e.Grupos).Select(a => a.Nombre).ToList();
-            lstBoxEscenarios.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(esc => esc.Escenarios).Select(a => a.Nombre).ToList();
+
+            Edicion edicionSeleccion = ObtenerEdicionSeleccionada(); // Método que obtiene la edición seleccionada.
+
+            // Filtrar los artistas de la edición seleccionada.
+            lstBoxArtistas.ItemsSource = edicionSeleccionada != null
+                ? edicionSeleccionada.Grupos
+                    .Select(g => g.Nombre) // Selecciona los nombres de los grupos/artistas
+                    .OrderBy(nombre => nombre) // Ordena alfabéticamente
+                    .ToList() // Convierte la lista a una lista para asignarla al ItemsSource
+                : new List<string>(); // Si no hay edición seleccionada, el ListBox estará vacío.
+
+
+            lstBoxEscenarios.ItemsSource = festivales
+                .SelectMany(f => f.Ediciones) // Iteramos sobre las ediciones de los festivales
+                .SelectMany(esc => esc.Escenarios) // Iteramos sobre los escenarios de cada edición
+                .Where(esc => !string.IsNullOrEmpty(esc.Nombre)) // Aseguramos que solo se seleccionen escenarios válidos
+                .Select(esc => esc.Nombre) // Seleccionamos el nombre de cada escenario
+                .OrderBy(nombre => nombre) // Ordena los escenarios alfabéticamente
+                .Distinct() // Eliminamos posibles duplicados
+                .ToList();
             Escenarios = new ObservableCollection<Escenario>();
             dgEscenarios.ItemsSource = EscenariosFiltrados; // Asignar la colección al DataGrid
             CargarDatosEnDataGrid();
@@ -512,7 +530,7 @@ namespace EMA
                     if (edicionSeleccionada.Grupos != null && edicionSeleccionada.Grupos.Count > 0)
                     {
                         // Asignar los nombres de los artistas al ListBox
-                        lstBoxArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).ToList();
+                        lstBoxArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).OrderBy(nombre => nombre).ToList();// Ordena alfabéticamente.ToList();
                         cmBoxEscenario.ItemsSource = edicionSeleccionada.Escenarios.Select(es => es.Nombre).ToList();
                     }
                     else
@@ -524,7 +542,7 @@ namespace EMA
                     if (edicionSeleccionada.Escenarios != null && edicionSeleccionada.Escenarios.Count > 0)
                     {
                         // Asignar los nombres de los escenarios al ListBox
-                        lstBoxEscenarios.ItemsSource = edicionSeleccionada.Escenarios.Select(a => a.Nombre).ToList();
+                        lstBoxEscenarios.ItemsSource = edicionSeleccionada.Escenarios.Where(esc => !string.IsNullOrEmpty(esc.Nombre)).Select(esc => esc.Nombre).OrderBy(nombre => nombre).Distinct().ToList();
                     }
                     else
                     {

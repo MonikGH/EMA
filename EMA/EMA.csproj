@@ -212,6 +212,29 @@
     <Resource Include="ImagesArtistas\Waor.jpg" />
     <Resource Include="ImagesArtistas\Natos.jpg" />
     <Resource Include="ImagesIconosUsuario\icono_About_Us.png" />
+    <Resource Include="ImagesArtistas\MykeTowers.jpg" />
+    <Resource Include="ImagesArtistas\BadBunny.jpg" />
+    <Resource Include="ImagesArtistas\Duki.jpg" />
+    <Resource Include="ImagesArtistas\ElAlfa.jpg" />
+    <Resource Include="ImagesArtistas\images.jpeg" />
+    <Resource Include="ImagesArtistas\Jhayco.jpg" />
+    <Resource Include="ImagesArtistas\JuanchoMarques.jpg" />
+    <Resource Include="ImagesArtistas\Judeline.jpg" />
+    <Resource Include="ImagesArtistas\KiddKeo.jpg" />
+    <Resource Include="ImagesArtistas\MiloJ.jpg" />
+    <Resource Include="ImagesArtistas\NickiNicole.jpg" />
+    <Resource Include="ImagesArtistas\PauloLondra.jpg" />
+    <Resource Include="ImagesArtistas\Quevedo.jpg" />
+    <Resource Include="ImagesArtistas\RauwAlejandro.jpg" />
+    <Resource Include="ImagesArtistas\RecycledJ.jpg" />
+    <Resource Include="ImagesArtistas\Rosalia.jpg" />
+    <Resource Include="ImagesArtistas\saiko.jpg" />
+    <Resource Include="ImagesArtistas\XinaMora.jpg" />
+    <Resource Include="ImagesArtistas\YanBlock.jpg" />
+    <Resource Include="ImagesArtistas\YoungMiko.jpg" />
+    <Resource Include="ImagesArtistas\YSYA.jpg" />
+    <Resource Include="ImagesArtistas\LolaIndigo.jpg" />
+    <Resource Include="ImagesArtistas\Trueno.jpg" />
     <Content Include="ImagesPatrocinadores\patrocinador2.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
