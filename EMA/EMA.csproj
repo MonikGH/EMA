@@ -172,6 +172,7 @@
     <Resource Include="ImagesIconosUsuario\icono_EMA.png" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="save.png" />
     <Resource Include="ImagesPuntosInteres\Plano_Boombastic.png" />
     <Resource Include="ImagesPuntosInteres\ImagesPlano\img_Plano_Recinto_La_Morgal %28Boombastic Festival%29.png" />
     <Resource Include="ImagesPuntosInteres\Plano_OriginalZodiak.png" />
@@ -232,6 +233,7 @@
     <Resource Include="ImagesArtistas\LolaIndigo.jpg" />
     <Resource Include="ImagesArtistas\Trueno.jpg" />
     <Resource Include="ImagesCarteles\cartel_boombastic.png" />
+    <Resource Include="ImagesIconosUsuario\save.png" />
     <Content Include="ImagesPatrocinadores\patrocinador2.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

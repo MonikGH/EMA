@@ -727,14 +727,10 @@ namespace EMA
             return sinErrores;
         }
 
-        private bool ControlErroresArtista()
+        private bool ControlErroresGrupo()
         {
             bool sinErrores = true;
-            if (tieneNumeros(txtBoxNombre.Text)) // Nombre no puede tener números
-            {
-                sinErrores = false;
-                txtBoxNombre.ToolTip = createToolTip("⚠ El nombre no puede contener números.", txtBoxNombre);
-            }
+
             if (tieneLetras(txtBoxCache.Text)) // Cache solo puede ser decimal
             {
                 sinErrores = false;
@@ -760,16 +756,23 @@ namespace EMA
                 dpDia.ToolTip = createToolTip("⚠ El día debe de estar entre el inicio y el fin de la edición", dpDia);
             }
 
+            return sinErrores;
+        }
+
+        private bool ControlErroresArtista()
+        {
+            bool sinErrores = true;
+
             if (tieneNumeros(txtBoxNombreReal.Text))
             {
                 sinErrores = false;
                 txtBoxNombreReal.ToolTip = createToolTip("⚠ El nombre real no puede contener números.", txtBoxNombreReal);
             }
 
-            if (ContieneSoloNumeros(txtBoxNumeroTelf.Text))
+            if (numeroTelf(txtBoxNumeroTelf.Text))
             {
                 sinErrores = false;
-                txtBoxNumeroTelf.ToolTip = createToolTip("⚠ El numero de telefono solo puede contener numeros", txtBoxNumeroTelf);
+                txtBoxNumeroTelf.ToolTip = createToolTip("⚠ El numero de telefono debe de contener nueve números", txtBoxNumeroTelf);
             }
 
             if (!txtBoxCorreo.Text.Contains('@') || !txtBoxCorreo.Text.Contains('.'))
@@ -779,6 +782,11 @@ namespace EMA
             }
 
             return sinErrores;
+        }
+
+        private bool numeroTelf(string text)
+        {
+            return Regex.IsMatch(text, @"^\d{9}$");
         }
 
         private bool ControlErroresEscenario()
@@ -875,7 +883,7 @@ namespace EMA
 
                     edicion.Grupos.Remove(artista);
                     lstBoxArtistas.ItemsSource = null;
-                    lstBoxArtistas.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(e => e.Grupos).Select(a => a.Nombre).ToList();
+                    lstBoxArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).OrderBy(nombre => nombre).ToList();
                     LimpiarArtista();
 
                     MessageBox.Show("Artista eliminado correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -977,7 +985,7 @@ namespace EMA
                 }
                 else
                 {
-                    if (ControlErroresArtista())
+                    if (ControlErroresGrupo())
                     {
                         CrearNuevoArtista(FestivalLstB.SelectedItem.ToString(), EdicionLstB.SelectedItem.ToString());
                     }
@@ -1243,7 +1251,7 @@ namespace EMA
                         return;
                     }
 
-                    if (ControlErroresArtista())
+                    if (ControlErroresGrupo())
                     {
                         // Modificar el artista
                         artista.Nombre = txtBoxNombre.Text;
@@ -1551,6 +1559,24 @@ namespace EMA
                                 if (artista != null)
                                 {
                                     artista.ImagenRuta = $"EMA/ImagesArtistas/{fileName}";
+                                    edicionSeleccionada.Galeria.Add(destinationPath);
+                                    btnCargarImagenArtista.Visibility = Visibility.Collapsed;
+                                    artista.ImagenRuta = destinationPath.ToString();
+
+                                    try
+                                    {
+                                        BitmapImage bitmap = new BitmapImage();
+                                        bitmap.BeginInit();
+                                        bitmap.UriSource = new Uri(artista.ImagenRuta, UriKind.Absolute);
+                                        bitmap.EndInit();
+                                        imgArtista.Source = bitmap;
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        MessageBox.Show($"Error al cargar la imagen: {ex.Message}");
+                                    }
+                                    imgArtista.Visibility = Visibility.Visible;
+                                    MessageBox.Show("Imagen del artista añadida correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
                                 }
                                 else
                                 {
@@ -1561,11 +1587,6 @@ namespace EMA
                             {
                                 MessageBox.Show($"No hay ningún grupo seleccionado", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                             }
-
-                            edicionSeleccionada.Galeria.Add(destinationPath);
-                            btnCargarImagenArtista.Visibility = Visibility.Collapsed;
-                            imgArtista.Visibility = Visibility.Visible;
-                            MessageBox.Show("Imagen del artista añadida correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
                         }
                         else
                         {
@@ -1646,6 +1667,8 @@ namespace EMA
 
                     List<Artista> artistas = grupoSeleccionado.Artistas;
                     cmBoxArtistas.ItemsSource = artistas.Select(a => a.NombreReal).ToList();
+                    imgArtista.Source = null;
+                    txtBoxNombreReal.Text = string.Empty;
                 }
                 else
                 {
@@ -1967,36 +1990,40 @@ namespace EMA
 
         private void btnAñadirArtista_Click(object sender, RoutedEventArgs e)
         {
-            var edicion = ObtenerEdicionSeleccionada();
-
-            if (edicion != null)
+            if (ControlErroresArtista())
             {
-                var grupo = edicion?.Grupos.FirstOrDefault(g => g.Nombre == lstBoxArtistas.SelectedItem.ToString());
-                if (grupo != null)
-                {
-                    var artista = new Artista
-                    {
-                        ImagenRuta = null,
-                        NombreReal = txtBoxNombreReal.Text,
-                        Direccion = txtBoxDireccion.Text,
-                        NumeroTelf = decimal.Parse(txtBoxNumeroTelf.Text),
-                        Correo = txtBoxCorreo.Text,
-                    };
+                var edicion = ObtenerEdicionSeleccionada();
 
-                    grupo.Artistas.Add(artista);
-                    cmBoxArtistas.ItemsSource = grupo.Artistas.Select(a => a.NombreReal).ToList();
-                    cmBoxArtistas.SelectedItem = artista.NombreReal;
-                    MessageBox.Show($"Artista añadido correctamente", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+                if (edicion != null)
+                {
+                    var grupo = edicion?.Grupos.FirstOrDefault(g => g.Nombre == lstBoxArtistas.SelectedItem.ToString());
+                    if (grupo != null)
+                    {
+                        var artista = new Artista
+                        {
+                            ImagenRuta = null,
+                            NombreReal = txtBoxNombreReal.Text,
+                            Direccion = txtBoxDireccion.Text,
+                            NumeroTelf = decimal.Parse(txtBoxNumeroTelf.Text),
+                            Correo = txtBoxCorreo.Text,
+                        };
+
+                        grupo.Artistas.Add(artista);
+                        cmBoxArtistas.ItemsSource = grupo.Artistas.Select(a => a.NombreReal).ToList();
+                        cmBoxArtistas.SelectedItem = artista.NombreReal;
+                        MessageBox.Show($"Artista añadido correctamente", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
+                    else
+                    {
+                        MessageBox.Show($"Selecciona un grupo", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show($"Selecciona un grupo", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show($"Selecciona un festival y una edición", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
-            else
-            {
-                MessageBox.Show($"Selecciona un festival y una edición", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
+            
         }
 
         private void btnEliminarArtista_Click(object sender, RoutedEventArgs e)
@@ -2008,11 +2035,24 @@ namespace EMA
                 var grupo = edicion?.Grupos.FirstOrDefault(g => g.Nombre == lstBoxArtistas.SelectedItem.ToString());
                 if (grupo != null)
                 {
-                    var removingElement = grupo.Artistas.FirstOrDefault(g => g.NombreReal == cmBoxArtistas.SelectedItem.ToString());
-                    grupo.Artistas.Remove(removingElement);
-                    cmBoxArtistas.ItemsSource = grupo.Artistas.Select(a => a.NombreReal).ToList();
-                    cmBoxArtistas.SelectedItem = null;
-                    MessageBox.Show($"Artista eliminado correctamente", "Éxito", MessageBoxButton.OK, MessageBoxImage.Error);
+                    try
+                    {
+                        var removingElement = grupo.Artistas.FirstOrDefault(g => g.NombreReal == cmBoxArtistas.SelectedItem.ToString());
+                        grupo.Artistas.Remove(removingElement);
+                        cmBoxArtistas.ItemsSource = grupo.Artistas.Select(a => a.NombreReal).ToList();
+                        cmBoxArtistas.SelectedItem = null;
+                        imgArtista.Source = null;
+                        txtBoxNombreReal.Text = string.Empty;
+                        txtBoxDireccion.Text = string.Empty;
+                        txtBoxNumeroTelf.Text = string.Empty;
+                        txtBoxCorreo.Text += string.Empty;
+                        MessageBox.Show($"Artista eliminado correctamente", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Selecciona un artista para eliminarlo: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+
                 }
                 else
                 {
