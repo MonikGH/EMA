@@ -19,6 +19,7 @@ using System.ComponentModel;
 using System.Diagnostics.Contracts;
 using System.Security.Cryptography;
 using System.Xml.XPath;
+using System.Security.Policy;
 
 namespace EMA
 {
@@ -33,6 +34,22 @@ namespace EMA
         private double tasaConversion = 1.0; // Por defecto, 1.0 para euros.
         private string simboloMoneda = "€"; 
         private Edicion edicionSeleccionada;
+        private int estado = 0;
+
+        // Links a las redes sociales
+        string ytFestival = "";
+        string ytGrupo = "";
+        string igFestival = "";
+        string igGrupo = "";
+        string xFestival = "";
+        string xrupo = "";
+
+        string rrssSelected = "";
+
+        bool ytChanged = false;
+        bool igChanged = false;
+        bool xChanged = false;
+
 
         // Variables para manejar el arrastre del carrusel de escenarios
         private bool _isDragging = false;
@@ -279,8 +296,21 @@ namespace EMA
             }
         }
 
-        private void ModoLecturaBtn_Click(object sender, RoutedEventArgs e) => ToggleEditMode(false);
-        private void ModoEscrituraBtn_Click(object sender, RoutedEventArgs e) => ToggleEditMode(true);
+        private void ModoLecturaBtn_Click(object sender, RoutedEventArgs e)
+        {
+            estado = 0;
+            btnRRSSFestivales.Visibility = Visibility.Collapsed;
+            txtBoxModRRSS.Visibility = Visibility.Collapsed;
+            ToggleEditMode(false);
+        } 
+        private void ModoEscrituraBtn_Click(object sender, RoutedEventArgs e)
+        {
+            estado = 1;
+            btnRRSSFestivales.Visibility = Visibility.Visible;
+            txtBoxModRRSS.Visibility = Visibility.Visible;
+            txtBoxModRRSS.Text = "Pulse una red social para modificar el link";
+            ToggleEditMode(true);
+        }
 
         // Método para abrir un enlace en el navegador
         private void OpenUrl(string url)
@@ -301,12 +331,83 @@ namespace EMA
 
         private void btnRRSSFestivales_Click(object sender, RoutedEventArgs e)
         {
-
+            MessageBox.Show("HOLA");
+            if (rrssSelected.Equals("yt"))
+            {
+                ytFestival = txtBoxModRRSS.Text;
+                ytChanged = true;
+                MessageBox.Show("Pulsado" + ytFestival);
+            }
+            else if (rrssSelected.Equals("ig"))
+            {
+                igFestival = txtBoxModRRSS.Text;
+                igChanged = true;
+            }
+            else if (rrssSelected.Equals("x"))
+            {
+                xFestival = txtBoxModRRSS.Text;
+                xChanged = true;
+            }
         }
 
-        private void btnYoutube_Click(object sender, RoutedEventArgs e) => OpenUrl("https://www.youtube.com/");
-        private void btnInstagram_Click(object sender, RoutedEventArgs e) => OpenUrl("https://www.instagram.com/monicaanovillo/");
-        private void btnX_Click(object sender, RoutedEventArgs e) => OpenUrl("https://x.com/moniiiktw");
+        private void btnYoutube_Click(object sender, RoutedEventArgs e)
+        {
+            if (FestivalLstB.SelectedItem != null)
+            {
+                if (estado == 0)
+                {
+                    OpenUrl(festivales.FirstOrDefault(f => f.Nombre.Equals(FestivalLstB.SelectedItem.ToString())).ytLink);
+                }
+                else
+                {
+                    rrssSelected = "yt";
+                    txtBoxModRRSS.Text = "Introduzca el link para YouTube";
+                }
+            }
+            else
+            {
+                MessageBox.Show($"Selecciona un festival primero", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void btnInstagram_Click(object sender, RoutedEventArgs e)
+        {
+            if (FestivalLstB.SelectedItem != null)
+            {
+                if (estado == 0)
+                {
+                    OpenUrl(festivales.FirstOrDefault(f => f.Nombre.Equals(FestivalLstB.SelectedItem.ToString())).igLink);
+                }
+                else
+                {
+                    rrssSelected = "ig";
+                    txtBoxModRRSS.Text = "Introduzca el link para Instagram";
+                }
+            }
+            else
+            {
+                MessageBox.Show($"Selecciona un festival primero", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+
+        }
+        private void btnX_Click(object sender, RoutedEventArgs e)
+        {
+            if (FestivalLstB.SelectedItem != null)
+            {
+                if (estado == 0)
+                {
+                    OpenUrl(festivales.FirstOrDefault(f => f.Nombre.Equals(FestivalLstB.SelectedItem.ToString())).xLink);
+                }
+                else
+                {
+                    rrssSelected = "x";
+                    txtBoxModRRSS.Text = "Introduzca el link para X";
+                }
+            }
+            else
+            {
+                MessageBox.Show($"Selecciona un festival primero", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
 
         // Actualiza las migas de pan dinámicamente
         private void AddBreadcrumb(string breadcrumbText)
@@ -375,6 +476,9 @@ namespace EMA
                 {
                     Nombre = festival.Element("Nombre")?.Value,
                     Ubicacion = festival.Element("Ubicacion")?.Value,
+                    ytLink = festival.Element("ytLink")?.Value,
+                    igLink = festival.Element("igLink")?.Value,
+                    xLink = festival.Element("xLink")?.Value,
                     Ediciones = festival.Descendants("Edicion").Select(edicion => new Edicion
                     {
                         Anio = edicion.Element("Anio")?.Value,
@@ -408,6 +512,9 @@ namespace EMA
                                 NumeroTelf = decimal.TryParse(artista.Element("NumeroTelefono")?.Value, out var numeroTelf) ? numeroTelf : 0,
                                 Correo = artista.Element("Correo")?.Value,
                             }).ToList(),
+                            ytLink = festival.Element("ytLink")?.Value,
+                            igLink = festival.Element("igLink")?.Value,
+                            xLink = festival.Element("xLink")?.Value,
                         }).ToList(),
                         Escenarios = edicion.Descendants("Escenario").Select(escenario => new Escenario
                         {
@@ -1320,6 +1427,23 @@ namespace EMA
             string nuevoEstado = rbPlaneado.IsChecked == true ? "Planeado" :
                                  rbPasado.IsChecked == true ? "Pasado" :
                                  rbCancelado.IsChecked == true ? "Cancelado" : null;
+
+            MessageBox.Show(ytFestival);
+            if (ytChanged)
+            {
+                ytChanged = false;
+                festival.ytLink = ytFestival;
+            }
+            if (igChanged)
+            {
+                igChanged = false;
+                festival.igLink = igFestival;
+            }
+            if (xChanged)
+            {
+                xChanged = false;
+                festival.xLink = xFestival;
+            }
 
             if (!nuevaFechaInicio.HasValue || !nuevaFechaFin.HasValue || nuevoEstado == null)
             {

@@ -31,7 +31,11 @@ namespace EMA
         public string Nombre { get; set; }
         public string Ubicacion { get; set; }
         public List<Edicion> Ediciones { get; set; }
+        public string ytLink { get; set; }
+        public string igLink { get; set; }
+        public string xLink { get; set; }
     }
+
     public class Artista
     {
         public string ImagenRuta { get; set; }
@@ -55,6 +59,9 @@ namespace EMA
         public string Alojamiento { get; set; }
         public List<string> Peticiones { get; set; }
         public List<Artista> Artistas { get; set; }
+        public string ytLink { get; set; }
+        public string igLink { get; set; }
+        public string xLink { get; set; }
     }
    
     public class Escenario

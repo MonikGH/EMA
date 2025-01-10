@@ -186,9 +186,9 @@
                                 <!-- Expande los controles dinámicamente -->
                             </Grid.ColumnDefinitions>
 
-                            <TextBox Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="25" Margin="140,0,0,0" Width="400" BorderBrush="Black" BorderThickness="2"></TextBox>
+                            <TextBox x:Name="txtBoxModRRSS" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="25" Margin="140,0,0,0" Width="400" BorderBrush="Black" BorderThickness="2" Visibility="Collapsed"></TextBox>
 
-                            <Button x:Name="btnRRSSFestivales" MinWidth="10" Margin="762,10,0,0"  Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Click="btnYoutube_Click" BorderBrush="Transparent" RenderTransformOrigin="0.5,0.5" Width="25">
+                            <Button x:Name="btnRRSSFestivales" Height="30" Margin="0,0,155,0"  Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Click="btnRRSSFestivales_Click" BorderBrush="Transparent" RenderTransformOrigin="0.5,0.5" Width="25" Visibility="Collapsed">
                                 <Button.Background>
                                     <ImageBrush ImageSource="/save.png"/>
                                 </Button.Background>
