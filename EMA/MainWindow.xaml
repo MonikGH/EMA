@@ -345,8 +345,14 @@
 
                             <Label Content="Video Promocional:" FontSize="12" Margin="0,10,0,0" Grid.Row="6" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             <TextBlock Grid.Row="6" Grid.Column="1" FontSize="12" Foreground="Blue" VerticalAlignment="Top" Margin="5,17,75,0">
-<Hyperlink NavigateUri="https://google.es">video promocional</Hyperlink>
+                                <Hyperlink x:Name="hlVideo" RequestNavigate="Hyperlink_RequestNavigate">video promocional</Hyperlink>
                             </TextBlock>
+                            <Button x:Name="btnModVideo" Grid.Row="6" Grid.Column="1" BorderBrush="Transparent" VerticalAlignment="Center" Height="20" Width="20" HorizontalAlignment="Left" Margin="660,8,0,0" Click="btnModVideo_Click">
+                                <Button.Background>
+                                    <ImageBrush ImageSource="/pen-to-square-solid.png"/>
+                                </Button.Background>
+                            </Button>
+                            <TextBox x:Name="txtBoxModVideo" Grid.Row="6" Grid.Column="1" Height="25" BorderBrush="Black" BorderThickness="2" VerticalAlignment="Center" HorizontalAlignment="Left" Width="500" Margin="150,10,0,0"></TextBox>
                         </Grid>
                     </GroupBox>
 

@@ -50,6 +50,9 @@ namespace EMA
         bool igChanged = false;
         bool xChanged = false;
 
+        string videoPromocional = "";
+        bool videoChanged = false;
+
 
         // Variables para manejar el arrastre del carrusel de escenarios
         private bool _isDragging = false;
@@ -301,6 +304,8 @@ namespace EMA
             estado = 0;
             btnRRSSFestivales.Visibility = Visibility.Collapsed;
             txtBoxModRRSS.Visibility = Visibility.Collapsed;
+            btnModVideo.Visibility = Visibility.Collapsed;
+            txtBoxModVideo.Visibility = Visibility.Collapsed;
             ToggleEditMode(false);
         } 
         private void ModoEscrituraBtn_Click(object sender, RoutedEventArgs e)
@@ -308,7 +313,10 @@ namespace EMA
             estado = 1;
             btnRRSSFestivales.Visibility = Visibility.Visible;
             txtBoxModRRSS.Visibility = Visibility.Visible;
+            btnModVideo.Visibility = Visibility.Visible;
+            txtBoxModVideo.Visibility = Visibility.Visible;
             txtBoxModRRSS.Text = "Pulse una red social para modificar el link";
+            txtBoxModVideo.Text = "Introduzca una url y pulse el botón a la derecha para modificar";
             ToggleEditMode(true);
         }
 
@@ -329,14 +337,25 @@ namespace EMA
             }
         }
 
+        private void btnModVideo_Click(object sender, RoutedEventArgs e)
+        {
+            videoPromocional = txtBoxModVideo.Text;
+            videoChanged = true;
+            txtBoxModVideo.Text = "Correcto! Pulsa modificar para guardar los cambios";
+        }
+
+        private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+            e.Handled = true;
+        }
+
         private void btnRRSSFestivales_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("HOLA");
             if (rrssSelected.Equals("yt"))
             {
                 ytFestival = txtBoxModRRSS.Text;
                 ytChanged = true;
-                MessageBox.Show("Pulsado" + ytFestival);
             }
             else if (rrssSelected.Equals("ig"))
             {
@@ -348,6 +367,8 @@ namespace EMA
                 xFestival = txtBoxModRRSS.Text;
                 xChanged = true;
             }
+
+            txtBoxModRRSS.Text = "Correcto! Pulsa modificar para guardar los cambios";
         }
 
         private void btnYoutube_Click(object sender, RoutedEventArgs e)
@@ -618,6 +639,9 @@ namespace EMA
 
                     // Establecer un precio inicial dependiendo del tipo de entrada seleccionado
                     ActualizarPrecioEntrada(edicionSeleccionada);
+                    hlVideo.NavigateUri = new Uri(edicionSeleccionada.VideoPromocional);
+                    txtBoxModRRSS.Text = "Pulse una red social para modificar el link";
+                    txtBoxModVideo.Text = "Introduzca una url y pulse el botón a la derecha para modificar";
 
                     // Cargar las rutas de la galería de imágenes desde el XML
                     rutasImagenes = edicionSeleccionada.Galeria;
@@ -1428,7 +1452,6 @@ namespace EMA
                                  rbPasado.IsChecked == true ? "Pasado" :
                                  rbCancelado.IsChecked == true ? "Cancelado" : null;
 
-            MessageBox.Show(ytFestival);
             if (ytChanged)
             {
                 ytChanged = false;
@@ -1444,13 +1467,14 @@ namespace EMA
                 xChanged = false;
                 festival.xLink = xFestival;
             }
-
+            rrssSelected = string.Empty;
             if (!nuevaFechaInicio.HasValue || !nuevaFechaFin.HasValue || nuevoEstado == null)
             {
                 MessageBox.Show("Completa todos los campos de la edición antes de modificar.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
+            festival.Ediciones.FirstOrDefault(f => f.Anio == EdicionLstB.SelectedItem.ToString()).VideoPromocional = videoPromocional;
             // Modificar la edición seleccionada
             edicion.FechaInicio = nuevaFechaInicio.Value;
             edicion.FechaFin = nuevaFechaFin.Value;
@@ -1502,7 +1526,6 @@ namespace EMA
                 .ToList();
 
         }
-
 
         // Evento: Se inicia el arrastre
         private void ImageScrollViewer_MouseDown(object sender, MouseButtonEventArgs e)
