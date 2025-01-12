@@ -57,7 +57,7 @@ namespace EMA
         public string Hora { get; set; }
         public string Estado { get; set; }
         public string Alojamiento { get; set; }
-        public List<string> Peticiones { get; set; }
+        public string Peticiones { get; set; }
         public List<Artista> Artistas { get; set; }
         public string ytLink { get; set; }
         public string igLink { get; set; }

@@ -649,7 +649,7 @@ namespace EMA
                             Hora = grupo.Element("Hora")?.Value,
                             Estado = grupo.Element("Estado")?.Value,
                             Alojamiento = grupo.Element("Alojamiento")?.Value,
-                            Peticiones = grupo.Element("Peticiones")?.Value?.Split(',').ToList(),
+                            Peticiones = grupo.Element("Peticiones")?.Value,
                             Artistas = grupo.Descendants("Artista").Select(artista => new Artista
                             {
                                 ImagenRuta = artista.Element("ImagenRuta")?.Value,
@@ -729,6 +729,7 @@ namespace EMA
 
         private void FestivalLstB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            LimpiarTodosLosCampos();
             if (FestivalLstB.SelectedItem != null)
             {
                 string nombreFestival = FestivalLstB.SelectedItem.ToString();
@@ -743,6 +744,7 @@ namespace EMA
         }
         private void EdicionLstB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            LimpiarTodosLosCampos();
             if (FestivalLstB.SelectedItem != null && EdicionLstB.SelectedItem != null)
             {
                 string nombreFestival = FestivalLstB.SelectedItem.ToString();
@@ -788,7 +790,7 @@ namespace EMA
                     {
                         // Asignar los nombres de los artistas al ListBox
                         lstBoxArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).OrderBy(nombre => nombre).ToList();// Ordena alfabéticamente.ToList();
-                        cmBoxEscenario.ItemsSource = edicionSeleccionada.Escenarios.Select(es => es.Nombre).ToList();
+                        cmBoxEscenario.ItemsSource = edicionSeleccionada.Escenarios.Where(esc => !string.IsNullOrEmpty(esc.Nombre)).Select(es => es.Nombre).ToList();
                     }
                     else
                     {
@@ -988,7 +990,7 @@ namespace EMA
         {
             bool sinErrores = true;
 
-            if (tieneLetras(txtBoxCache.Text)) // Cache solo puede ser decimal
+            if (tieneCaracteresInvalidos(txtBoxCache.Text)) // Cache solo puede ser decimal
             {
                 sinErrores = false;
                 txtBoxCache.ToolTip = createToolTip("⚠ Este campo solo acepta numeros decimales", txtBoxCache);
@@ -1014,6 +1016,13 @@ namespace EMA
             }
 
             return sinErrores;
+        }
+        private static bool tieneCaracteresInvalidos(string input)
+        {
+            // Expresión regular: permite un número decimal seguido opcionalmente por un símbolo de moneda (€ £ $)
+            string patron = @"^[0-9]+([.,][0-9]{1,2})? ?[€£$]?$";
+
+            return !Regex.IsMatch(input, patron);
         }
 
         private bool ControlErroresArtista()
@@ -1216,9 +1225,9 @@ namespace EMA
         }
         private void InsertarArtista()
         {
+
             try
             {
-
                 // Comprobar si hay un festival y edición seleccionados
                 if (FestivalLstB.SelectedItem == null || EdicionLstB.SelectedItem == null)
                 {
@@ -1245,6 +1254,13 @@ namespace EMA
                     if (ControlErroresGrupo())
                     {
                         CrearNuevoArtista(FestivalLstB.SelectedItem.ToString(), EdicionLstB.SelectedItem.ToString());
+                        lstBoxArtistas.ItemsSource = edicionSeleccionada != null
+                            ? edicionSeleccionada.Grupos
+                                .Select(g => g.Nombre) // Selecciona los nombres de los grupos/artistas
+                                .OrderBy(nombre => nombre) // Ordena alfabéticamente
+                                .ToList() // Convierte la lista a una lista para asignarla al ItemsSource
+                            : new List<string>(); // Si no hay edición seleccionada, el ListBox estará vacío.
+                        MessageBox.Show("Grupo añadido correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
 
                 }
@@ -1362,7 +1378,9 @@ namespace EMA
                 grupo.Hora = string.IsNullOrWhiteSpace(txtBoxHora.Text) ? null : txtBoxHora.Text;
                 grupo.Estado = "";
                 grupo.Alojamiento = string.IsNullOrWhiteSpace(txtBoxAlojamiento.Text) ? null : txtBoxAlojamiento.Text;
-                
+                grupo.Peticiones = string.IsNullOrWhiteSpace(txtBoxPeticiones.Text) ? null : txtBoxPeticiones.Text;
+
+
                 if (rbConfirmado.IsChecked == true)
                 {
                     grupo.Estado = "Confirmado";
@@ -1529,7 +1547,8 @@ namespace EMA
                         grupo.Genero = txtBoxGenero.Text;
                         grupo.Biografia = txtBoxBiografia.Text;
                         grupo.Contacto = txtBoxContacto.Text;
-                        grupo.Cache = decimal.Parse(txtBoxCache.Text);
+                        decimal cacheEnMonedaSeleccionada = decimal.Parse(txtBoxCache.Text.Replace(simboloMoneda, "").Trim());
+                        grupo.Cache = cacheEnMonedaSeleccionada / tasaConversion;
                         grupo.Escenario = cmBoxEscenario.SelectedItem.ToString();
                         grupo.Dia = DateTime.Parse(dpDia.Text);
                         grupo.Hora = txtBoxHora.Text;
@@ -1964,8 +1983,7 @@ namespace EMA
                     txtBoxContacto.Text = grupoSeleccionado?.Contacto;
                     txtBoxCache.Text = grupoSeleccionado?.Cache.ToString();
                     // Convertir el cache al valor correspondiente
-                    decimal cacheConvertido = grupoSeleccionado.Cache * tasaConversion;
-                    txtBoxCache.Text = $"{cacheConvertido:F2} {simboloMoneda}";
+                    txtBoxCache.Text = $"{(grupoSeleccionado.Cache * tasaConversion):F2} {simboloMoneda}";
 
                     cmBoxEscenario.SelectedItem = grupoSeleccionado?.Escenario;
                     dpDia.Text = grupoSeleccionado.Dia.ToString();
@@ -1984,10 +2002,10 @@ namespace EMA
                         rbCanceladoArtis.IsChecked = false;
                     }
                     txtBoxAlojamiento.Text = grupoSeleccionado?.Alojamiento;
-                    lstBoxPeticiones.ItemsSource = grupoSeleccionado.Peticiones;
+                    txtBoxPeticiones.Text = grupoSeleccionado?.Peticiones;
 
                     List<Artista> artistas = grupoSeleccionado.Artistas;
-                    cmBoxArtistas.ItemsSource = artistas.Select(a => a.NombreReal).ToList();
+                    cmBoxArtistas.ItemsSource = (artistas?.Select(a => a.NombreReal).ToList()) ?? new List<string>();
                     imgArtista.Source = null;
                     txtBoxNombreReal.Text = string.Empty;
                 }
@@ -1996,6 +2014,11 @@ namespace EMA
                     LimpiarArtista();
                 }
             }
+            else
+            {
+                LimpiarTodosLosCampos();
+            }
+
         }
 
         private void ActualizarCache()
@@ -2008,7 +2031,10 @@ namespace EMA
 
                 if (grupoSeleccionado != null)
                 {
+                    // Convertir el valor de Cache al valor en la moneda seleccionada
                     decimal cacheConvertido = grupoSeleccionado.Cache * tasaConversion;
+
+                    // Mostrar el valor convertido en el TextBox con el símbolo de moneda
                     txtBoxCache.Text = $"{cacheConvertido:F2} {simboloMoneda}";
                 }
             }
@@ -2119,12 +2145,7 @@ namespace EMA
                 }
                 else
                 {
-                    // Limpiar los detalles del escenario si no se encuentra el escenario
-                    LimpiarEscenario();
-                    EscenariosFiltrados.Clear(); // Limpiar el DataGrid si no hay escenario seleccionado
-                    txtBoxNombreEsc.Clear();
-                    txtBoxAforoEsc.Clear();
-                    txtBoxUbicaciónEsc.Clear();
+                    LimpiarTodosLosCampos();
             }
         }
 
@@ -2180,9 +2201,6 @@ namespace EMA
                 }
             }
         }
-
-
-
 
         private void LimpiarEscenario()
         {
@@ -2340,6 +2358,12 @@ namespace EMA
                     var grupo = edicion?.Grupos.FirstOrDefault(g => g.Nombre == lstBoxArtistas.SelectedItem.ToString());
                     if (grupo != null)
                     {
+                        // Asegurarse de que la colección de artistas esté inicializada
+                        if (grupo.Artistas == null)
+                        {
+                            grupo.Artistas = new List<Artista>();
+                        }
+
                         var artista = new Artista
                         {
                             ImagenRuta = null,
@@ -2353,6 +2377,8 @@ namespace EMA
                         cmBoxArtistas.ItemsSource = grupo.Artistas.Select(a => a.NombreReal).ToList();
                         cmBoxArtistas.SelectedItem = artista.NombreReal;
                         MessageBox.Show($"Artista añadido correctamente", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+                        cmBoxArtistas.ItemsSource = (grupo.Artistas.Select(a => a.NombreReal).ToList()) ?? new List<string>();
+
                     }
                     else
                     {
@@ -2474,6 +2500,30 @@ namespace EMA
             About ventanaAbout = new About();
             ventanaAbout.Show();
         }
+
+        private void LimpiarTodosLosCampos()
+        {
+            txtBoxNombre.Clear();
+            txtBoxGenero.Clear();
+            txtBoxBiografia.Clear();
+            txtBoxContacto.Clear();
+            txtBoxCache.Clear();
+            cmBoxEscenario.SelectedItem = null;
+            dpDia.Text = string.Empty;
+            txtBoxHora.Clear();
+            rbConfirmado.IsChecked = false;
+            rbCanceladoArtis.IsChecked = false;
+            txtBoxAlojamiento.Clear();
+            txtBoxPeticiones.Clear();
+            cmBoxArtistas.ItemsSource = null;
+            imgArtista.Source = null;
+            txtBoxNombreReal.Clear();
+            EscenariosFiltrados.Clear(); // Limpiar el DataGrid si no hay escenario seleccionado
+            txtBoxNombreEsc.Clear();
+            txtBoxAforoEsc.Clear();
+            txtBoxUbicaciónEsc.Clear();
+        }
+
     }
 
 }
