@@ -188,7 +188,7 @@
 
                             <TextBox x:Name="txtBoxModRRSS" Grid.Column="1" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Center" Height="25" Margin="0,0,200,0" Width="400" BorderBrush="Black" BorderThickness="2"></TextBox>
 
-                            <Button x:Name="btnRRSSFestivales" Height="30" Margin="0,0,155,0" Visibility="Collapsed" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Click="btnRRSSFestivales_Click" BorderBrush="Transparent" RenderTransformOrigin="0.5,0.5" Width="25">
+                            <Button x:Name="btnRRSSFestivales" ToolTip="Guardar Link" Height="30" Margin="0,0,155,0" Visibility="Collapsed" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Click="btnRRSSFestivales_Click" BorderBrush="Transparent" RenderTransformOrigin="0.5,0.5" Width="25">
                                 <Button.Background>
                                     <ImageBrush ImageSource="/ImagesIconosUsuario/save.png"/>
                                 </Button.Background>
@@ -347,7 +347,7 @@
                             <TextBlock Grid.Row="6" Grid.Column="1" FontSize="12" Foreground="Blue" VerticalAlignment="Top" Margin="5,17,75,0">
                                 <Hyperlink x:Name="hlVideo" RequestNavigate="Hyperlink_RequestNavigate">video promocional</Hyperlink>
                             </TextBlock>
-                            <Button x:Name="btnModVideo" Grid.Row="6" Visibility="Collapsed" Grid.Column="1" BorderBrush="Transparent" VerticalAlignment="Center" Height="20" Width="20" HorizontalAlignment="Left" Margin="660,8,0,0" Click="btnModVideo_Click">
+                            <Button x:Name="btnModVideo" ToolTip="Guardar Vídeo" Grid.Row="6" Visibility="Collapsed" Grid.Column="1" BorderBrush="Transparent" VerticalAlignment="Center" Height="20" Width="20" HorizontalAlignment="Left" Margin="660,8,0,0" Click="btnModVideo_Click">
                                 <Button.Background>
                                     <ImageBrush ImageSource="/ImagesIconosUsuario/pen-to-square-solid.png"/>
                                 </Button.Background>
@@ -390,7 +390,7 @@
 
 
                             <Button x:Name="btnCargarImagenCartel" Grid.Column="2" Width="40" Height="40" HorizontalAlignment="Right"
-                                    VerticalAlignment="Bottom" BorderBrush="{x:Null}" Click="btnCargarImagenCartel_Click">
+                                    VerticalAlignment="Bottom" BorderBrush="{x:Null}" Click="btnCargarImagenCartel_Click" ToolTip="Cargar Imagen">
                                 <Button.Effect>
                                     <DropShadowEffect/>
                                 </Button.Effect>
@@ -507,7 +507,7 @@
 
                         <TextBox x:Name="txtBoxModRRSSGrupos" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="25" Margin="0,5,20,0" Width="500" BorderBrush="Black" BorderThickness="2" Visibility="Collapsed"></TextBox>
 
-                        <Button x:Name="btnRRSSGrupos" Height="30" Margin="0,0,35,0"  Grid.Row="0" Grid.Column="1" Visibility="Collapsed" HorizontalAlignment="Right" Click="btnRRSSGrupos_Click" BorderBrush="Transparent" RenderTransformOrigin="0.5,0.5" Width="25">
+                        <Button x:Name="btnRRSSGrupos" ToolTip="Guardar Link" Height="30" Margin="0,0,35,0"  Grid.Row="0" Grid.Column="1" Visibility="Collapsed" HorizontalAlignment="Right" Click="btnRRSSGrupos_Click" BorderBrush="Transparent" RenderTransformOrigin="0.5,0.5" Width="25">
                             <Button.Background>
                                 <ImageBrush ImageSource="/ImagesIconosUsuario/save.png"/>
                             </Button.Background>
@@ -695,8 +695,8 @@
                                     <TextBlock Grid.Row="4" Grid.Column="1" FontSize="12" Foreground="Blue" VerticalAlignment="Center" Margin="0,0,50,0">
                                     <Hyperlink x:Name="hlWeb" RequestNavigate="Hyperlink_RequestNavigate">web_oficial</Hyperlink>
                                     </TextBlock>
-                                    <TextBox x:Name="txtBoxModWeb" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" Height="20" HorizontalAlignment="Stretch" FontSize="12" Margin="80,0,30,0"></TextBox>
-                                    <Button x:Name="btnModWeb" Grid.Row="4" Grid.Column="1" Width="20" Height="20" BorderBrush="Transparent" Click="btnModWeb_Click" HorizontalAlignment="Right" Margin="0,0,5,2">
+                                    <TextBox x:Name="txtBoxModWeb" Grid.Row="4" Visibility="Collapsed" Grid.Column="1" VerticalAlignment="Center" Height="20" HorizontalAlignment="Stretch" FontSize="12" Margin="80,0,30,0"></TextBox>
+                                    <Button x:Name="btnModWeb" Grid.Row="4" Visibility="Collapsed" ToolTip="Guardar Web" Grid.Column="1" Width="20" Height="20" BorderBrush="Transparent" Click="btnModWeb_Click" HorizontalAlignment="Right" Margin="0,0,5,2">
                                         <Button.Background>
                                             <ImageBrush ImageSource="/ImagesIconosUsuario/pen-to-square-solid.png"/>
                                         </Button.Background>
@@ -759,7 +759,7 @@
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Button x:Name="btnCargarImagenArtista" Grid.Column="0" Width="40" Height="40" HorizontalAlignment="Center"
+                                        <Button x:Name="btnCargarImagenArtista" ToolTip="Cargar Imagen" Grid.Column="0" Width="40" Height="40" HorizontalAlignment="Center"
                                         VerticalAlignment="Center" BorderBrush="{x:Null}" Click="btnCargarImagenArtista_Click" Visibility="Collapsed">
                                             <Button.Effect>
                                                 <DropShadowEffect/>
@@ -802,7 +802,7 @@
                                         <Image x:Name="imgArtista" Width="200" Height="100" Margin="5" Grid.Column="0"/>
                                         <Button x:Name="btnEliminarArtista" IsEnabled="True" Grid.Column="1" Margin="5,0,5,70" Content="Eliminar Artista" Click="btnEliminarArtista_Click" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="30"></Button>
                                         <Button x:Name="btnAñadirArtista" IsEnabled="True" Grid.Column="1" Margin="5,70,5,0" Content="Añadir Artista" Click="btnAñadirArtista_Click" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="30"></Button>
-                                        <Button x:Name="btnModificarArtista" IsEnabled="True" Grid.Column="1" Margin="5,0,5,0" Content="Modificar Artista" Click="btnEliminarArtista_Click" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="30"></Button>
+                                        <Button x:Name="btnModificarArtista" IsEnabled="True" Grid.Column="1" Margin="5,0,5,0" Content="Modificar Artista" Click="btnModificarArtista_Click" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="30"></Button>
 
                                     </Grid>
 

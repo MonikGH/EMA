@@ -318,6 +318,8 @@ namespace EMA
             txtBoxModVideo.Visibility = Visibility.Collapsed;
             txtBoxModRRSSGrupos.Visibility = Visibility.Collapsed;
             btnRRSSGrupos.Visibility = Visibility.Collapsed;
+            btnModWeb.Visibility = Visibility.Collapsed;
+            txtBoxModWeb.Visibility = Visibility.Collapsed;
             ToggleEditMode(false);
         } 
         private void ModoEscrituraBtn_Click(object sender, RoutedEventArgs e)
@@ -329,9 +331,12 @@ namespace EMA
             txtBoxModVideo.Visibility = Visibility.Visible;
             txtBoxModRRSSGrupos.Visibility = Visibility.Visible;
             btnRRSSGrupos.Visibility = Visibility.Visible;
+            btnModWeb.Visibility = Visibility.Visible;
+            txtBoxModWeb.Visibility = Visibility.Visible;
             txtBoxModRRSS.Text = "Pulse una red social para modificar el link";
             txtBoxModVideo.Text = "Introduzca una url y pulse el botón a la derecha para modificar";
             txtBoxModRRSSGrupos.Text = "Pulse una red social para modificar el link";
+            txtBoxModWeb.Text = "Introduzca una url y pulse el botón a la derecha para modificar";
             ToggleEditMode(true);
         }
 
@@ -2399,14 +2404,15 @@ namespace EMA
                             grupo.Artistas = new List<Artista>();
                         }
 
-                        var artista = new Artista
+                        Artista artista = new Artista();
+                        artista.ImagenRuta = null;
+                        artista.NombreReal = string.IsNullOrWhiteSpace(txtBoxNombreReal.Text) ? null : txtBoxNombreReal.Text;
+                        artista.Direccion = string.IsNullOrWhiteSpace(txtBoxDireccion.Text) ? null : txtBoxDireccion.Text;
+                        if (decimal.TryParse(txtBoxNumeroTelf.Text, out decimal numeroTelf))
                         {
-                            ImagenRuta = null,
-                            NombreReal = txtBoxNombreReal.Text,
-                            Direccion = txtBoxDireccion.Text,
-                            NumeroTelf = decimal.Parse(txtBoxNumeroTelf.Text),
-                            Correo = txtBoxCorreo.Text,
-                        };
+                            artista.NumeroTelf = numeroTelf;
+                        }
+                        artista.Correo = string.IsNullOrWhiteSpace(txtBoxCorreo.Text) ? null : txtBoxCorreo.Text;
 
                         grupo.Artistas.Add(artista);
                         cmBoxArtistas.ItemsSource = grupo.Artistas.Select(a => a.NombreReal).ToList();
@@ -2559,6 +2565,49 @@ namespace EMA
             txtBoxUbicaciónEsc.Clear();
         }
 
+        private void btnModificarArtista_Click(object sender, RoutedEventArgs e)
+        {
+            if (ControlErroresArtista())
+            {
+                var edicion = ObtenerEdicionSeleccionada();
+
+                if (edicion != null)
+                {
+                    var grupo = edicion?.Grupos.FirstOrDefault(g => g.Nombre == lstBoxArtistas.SelectedItem.ToString());
+                    if (grupo != null)
+                    {
+                        // Asegurarse de que la colección de artistas esté inicializada
+                        if (grupo.Artistas == null)
+                        {
+                            grupo.Artistas = new List<Artista>();
+                        }
+
+                        Artista artista = grupo.Artistas.FirstOrDefault(a => a.NombreReal.Equals(cmBoxArtistas.SelectedItem.ToString()));
+                        artista.ImagenRuta = null;
+                        artista.NombreReal = string.IsNullOrWhiteSpace(txtBoxNombreReal.Text) ? null : txtBoxNombreReal.Text;
+                        artista.Direccion = string.IsNullOrWhiteSpace(txtBoxDireccion.Text) ? null : txtBoxDireccion.Text;
+                        if (decimal.TryParse(txtBoxNumeroTelf.Text, out decimal numeroTelf))
+                        {
+                            artista.NumeroTelf = numeroTelf;
+                        }
+                        artista.Correo = string.IsNullOrWhiteSpace(txtBoxCorreo.Text) ? null : txtBoxCorreo.Text;
+
+                        cmBoxArtistas.ItemsSource = grupo.Artistas.Select(a => a.NombreReal).ToList();
+                        cmBoxArtistas.SelectedItem = artista.NombreReal;
+                        MessageBox.Show($"Artista modificado correctamente", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+                        cmBoxArtistas.ItemsSource = (grupo.Artistas.Select(a => a.NombreReal).ToList()) ?? new List<string>();
+                    }
+                    else
+                    {
+                        MessageBox.Show($"Selecciona un grupo", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show($"Selecciona un festival y una edición", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
     }
 
 }
