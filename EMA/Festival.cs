@@ -62,6 +62,7 @@ namespace EMA
         public string ytLink { get; set; }
         public string igLink { get; set; }
         public string xLink { get; set; }
+        public string Web {  get; set; }
     }
    
     public class Escenario

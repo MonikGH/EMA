@@ -353,15 +353,38 @@ namespace EMA
 
         private void btnModVideo_Click(object sender, RoutedEventArgs e)
         {
-            videoPromocional = txtBoxModVideo.Text;
-            videoChanged = true;
-            txtBoxModVideo.Text = "Correcto! Pulsa modificar para guardar los cambios";
+            if (edicionSeleccionada != null)
+            {
+                videoPromocional = txtBoxModVideo.Text;
+                videoChanged = true;
+                txtBoxModVideo.Text = "Correcto! Pulsa modificar para guardar los cambios";
+            }
+            else
+            {
+                MessageBox.Show("Selecciona un festival y una edición", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+
+            }
+
         }
 
         private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
         {
             Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
             e.Handled = true;
+        }
+
+        private void btnModWeb_Click(object sender, RoutedEventArgs e)
+        {
+            if (edicionSeleccionada != null && lstBoxArtistas.SelectedItem != null)
+            {
+                webOficial = txtBoxModWeb.Text;
+                webOficialChanged = true;
+                txtBoxModWeb.Text = "Correcto! Pulsa modificar para guardar los cambios";
+            }
+            else
+            {
+                MessageBox.Show("Selecciona un festival, una edición y un artista", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void btnRRSSFestivales_Click(object sender, RoutedEventArgs e)
@@ -657,9 +680,10 @@ namespace EMA
                                 NumeroTelf = decimal.TryParse(artista.Element("NumeroTelefono")?.Value, out var numeroTelf) ? numeroTelf : 0,
                                 Correo = artista.Element("Correo")?.Value,
                             }).ToList(),
-                            ytLink = festival.Element("ytLink")?.Value,
-                            igLink = festival.Element("igLink")?.Value,
-                            xLink = festival.Element("xLink")?.Value,
+                            ytLink = grupo.Element("ytLink")?.Value,
+                            igLink = grupo.Element("igLink")?.Value,
+                            xLink = grupo.Element("xLink")?.Value,
+                            Web = grupo.Element("Web")?.Value,
                         }).ToList(),
                         Escenarios = edicion.Descendants("Escenario").Select(escenario => new Escenario
                         {
@@ -1550,7 +1574,13 @@ namespace EMA
                         var festival = festivales.FirstOrDefault(f => f.Nombre.Equals(FestivalLstB.SelectedItem.ToString()));
                         var edicionSeleccionada = festival.Ediciones.FirstOrDefault(ed => ed.Anio.Equals(EdicionLstB.SelectedItem.ToString()));
                         lstBoxArtistas.ItemsSource =edicionSeleccionada.Grupos.Select(g => g.Nombre).ToList();
-
+                        if (webOficialChanged)
+                        {
+                            webOficialChanged = false;
+                            grupo.Web = webOficial;
+                            hlWeb.NavigateUri = new Uri(webOficial);
+                        }
+                        txtBoxModWeb.Text = "Introduce una web y pulsa el botón a la derecha para modificarla";
                         MessageBox.Show("Información del artista modificada correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
                 }
@@ -1985,6 +2015,11 @@ namespace EMA
                     cmBoxArtistas.ItemsSource = artistas.Select(a => a.NombreReal).ToList();
                     imgArtista.Source = null;
                     txtBoxNombreReal.Text = string.Empty;
+                    if (grupoSeleccionado.Web != null)
+                    {
+                        hlWeb.NavigateUri = new Uri(grupoSeleccionado.Web);
+                    }
+                    txtBoxModWeb.Text = "Introduce una web y pulsa el botón a la derecha para modificarla";
                 }
                 else
                 {
