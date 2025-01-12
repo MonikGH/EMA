@@ -20,6 +20,7 @@ using System.Diagnostics.Contracts;
 using System.Security.Cryptography;
 using System.Xml.XPath;
 using System.Security.Policy;
+using System.Linq.Expressions;
 
 namespace EMA
 {
@@ -42,16 +43,24 @@ namespace EMA
         string igFestival = "";
         string igGrupo = "";
         string xFestival = "";
-        string xrupo = "";
+        string xGrupo = "";
 
         string rrssSelected = "";
+        string rrssSelectedGrupo = "";
 
         bool ytChanged = false;
         bool igChanged = false;
         bool xChanged = false;
 
+        bool ytChangedG = false;
+        bool igChangedG = false;
+        bool xChangedG = false;
+
         string videoPromocional = "";
         bool videoChanged = false;
+
+        string webOficial = "";
+        bool webOficialChanged = false;
 
 
         // Variables para manejar el arrastre del carrusel de escenarios
@@ -306,6 +315,8 @@ namespace EMA
             txtBoxModRRSS.Visibility = Visibility.Collapsed;
             btnModVideo.Visibility = Visibility.Collapsed;
             txtBoxModVideo.Visibility = Visibility.Collapsed;
+            txtBoxModRRSSGrupos.Visibility = Visibility.Collapsed;
+            btnRRSSGrupos.Visibility = Visibility.Collapsed;
             ToggleEditMode(false);
         } 
         private void ModoEscrituraBtn_Click(object sender, RoutedEventArgs e)
@@ -315,8 +326,11 @@ namespace EMA
             txtBoxModRRSS.Visibility = Visibility.Visible;
             btnModVideo.Visibility = Visibility.Visible;
             txtBoxModVideo.Visibility = Visibility.Visible;
+            txtBoxModRRSSGrupos.Visibility = Visibility.Visible;
+            btnRRSSGrupos.Visibility = Visibility.Visible;
             txtBoxModRRSS.Text = "Pulse una red social para modificar el link";
             txtBoxModVideo.Text = "Introduzca una url y pulse el botón a la derecha para modificar";
+            txtBoxModRRSSGrupos.Text = "Pulse una red social para modificar el link";
             ToggleEditMode(true);
         }
 
@@ -369,6 +383,26 @@ namespace EMA
             }
 
             txtBoxModRRSS.Text = "Correcto! Pulsa modificar para guardar los cambios";
+        }
+
+        private void btnRRSSGrupos_Click(object sender, RoutedEventArgs e)
+        {
+            if (rrssSelectedGrupo.Equals("yt"))
+            {
+                ytGrupo = txtBoxModRRSSGrupos.Text;
+                ytChangedG = true;
+            }
+            else if (rrssSelectedGrupo.Equals("ig"))
+            {
+                igGrupo = txtBoxModRRSSGrupos.Text;
+                igChangedG = true;
+            }
+            else if (rrssSelectedGrupo.Equals("x"))
+            {
+                xGrupo = txtBoxModRRSSGrupos.Text;
+                xChanged = true;
+            }
+            txtBoxModRRSSGrupos.Text = "Correcto! Pulsa modificar para guardar los cambios";
         }
 
         private void btnYoutube_Click(object sender, RoutedEventArgs e)
@@ -427,6 +461,96 @@ namespace EMA
             else
             {
                 MessageBox.Show($"Selecciona un festival primero", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void btnYoutubeGrupo_Click(object sender, RoutedEventArgs e)
+        {
+            if (FestivalLstB.SelectedItem != null && EdicionLstB.SelectedItem != null)
+            {
+                if (lstBoxArtistas.SelectedItem != null)
+                {
+                    if (estado == 0)
+                    {
+                        var edicion = festivales.FirstOrDefault(f => f.Nombre.Equals(FestivalLstB.SelectedItem.ToString())).Ediciones.FirstOrDefault(ed => ed.Anio.Equals(EdicionLstB.SelectedItem.ToString()));
+                        var grupo = edicion.Grupos.FirstOrDefault(g => g.Nombre.Equals(lstBoxArtistas.SelectedItem.ToString()));
+                        OpenUrl(grupo.ytLink);
+                    }
+                    else
+                    {
+                        rrssSelectedGrupo = "yt";
+                        txtBoxModRRSSGrupos.Text = "Introduzca el link para YouTube";
+                    }
+                }
+                else
+                {
+                    MessageBox.Show($"Selecciona un grupo", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+
+                }
+            }
+            else
+            {
+                MessageBox.Show($"Selecciona un festival y una edición primero", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void btnInstagramGrupo_Click(object sender, RoutedEventArgs e)
+        {
+            if (FestivalLstB.SelectedItem != null && EdicionLstB.SelectedItem != null)
+            {
+                if (lstBoxArtistas.SelectedItem != null)
+                {
+                    if (estado == 0)
+                    {
+                        var edicion = festivales.FirstOrDefault(f => f.Nombre.Equals(FestivalLstB.SelectedItem.ToString())).Ediciones.FirstOrDefault(ed => ed.Anio.Equals(EdicionLstB.SelectedItem.ToString()));
+                        var grupo = edicion.Grupos.FirstOrDefault(g => g.Nombre.Equals(lstBoxArtistas.SelectedItem.ToString()));
+                        OpenUrl(grupo.igLink);
+                    }
+                    else
+                    {
+                        rrssSelectedGrupo = "ig";
+                        txtBoxModRRSSGrupos.Text = "Introduzca el link para Instagram";
+                    }
+                }
+                else
+                {
+                    MessageBox.Show($"Selecciona un grupo", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+
+                }
+            }
+            else
+            {
+                MessageBox.Show($"Selecciona un festival y una edición primero", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void btnXGrupo_Click(object sender, RoutedEventArgs e)
+        {
+            if (FestivalLstB.SelectedItem != null && EdicionLstB.SelectedItem != null)
+            {
+                if (lstBoxArtistas.SelectedItem != null)
+                {
+                    if (estado == 0)
+                    {
+                        var edicion = festivales.FirstOrDefault(f => f.Nombre.Equals(FestivalLstB.SelectedItem.ToString())).Ediciones.FirstOrDefault(ed => ed.Anio.Equals(EdicionLstB.SelectedItem.ToString()));
+                        var grupo = edicion.Grupos.FirstOrDefault(g => g.Nombre.Equals(lstBoxArtistas.SelectedItem.ToString()));
+                        OpenUrl(grupo.xLink);
+                    }
+                    else
+                    {
+                        rrssSelectedGrupo = "x";
+                        txtBoxModRRSSGrupos.Text = "Introduzca el link para X";
+                    }
+                }
+                else
+                {
+                    MessageBox.Show($"Selecciona un grupo", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+
+                }
+            }
+            else
+            {
+                MessageBox.Show($"Selecciona un festival y una edición primero", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -642,6 +766,7 @@ namespace EMA
                     hlVideo.NavigateUri = new Uri(edicionSeleccionada.VideoPromocional);
                     txtBoxModRRSS.Text = "Pulse una red social para modificar el link";
                     txtBoxModVideo.Text = "Introduzca una url y pulse el botón a la derecha para modificar";
+                    txtBoxModRRSSGrupos.Text = "Pulse una red social para modificar el link";
 
                     // Cargar las rutas de la galería de imágenes desde el XML
                     rutasImagenes = edicionSeleccionada.Galeria;
@@ -1216,30 +1341,44 @@ namespace EMA
 
         private void CrearNuevoArtista(string festival, string edicion)
         {
-            var nuevoArtista = new Grupo
+            try
             {
-                Nombre = txtBoxNombre.Text,
-                Genero = txtBoxGenero.Text,
-                Biografia = txtBoxBiografia.Text,
-                Contacto = txtBoxContacto.Text,
-                Cache = decimal.Parse(txtBoxCache.Text),
-                Escenario = cmBoxEscenario.SelectedItem.ToString(),
-                Dia = DateTime.Parse(dpDia.Text),
-                Hora = txtBoxHora.Text,
-                Estado = "",
-                Alojamiento = txtBoxAlojamiento.Text,
-            };
+                Grupo grupo = new Grupo();
+                // usuario.Nombre = string.IsNullOrWhiteSpace(txtNombre.Text) ? null : txtNombre.Text;
+                grupo.Nombre = string.IsNullOrWhiteSpace(txtBoxNombre.Text) ? null : txtBoxNombre.Text;
+                grupo.Genero = string.IsNullOrWhiteSpace(txtBoxGenero.Text) ? null : txtBoxGenero.Text;
+                grupo.Biografia = string.IsNullOrWhiteSpace(txtBoxBiografia.Text) ? null : txtBoxBiografia.Text;
+                grupo.Contacto = string.IsNullOrWhiteSpace(txtBoxContacto.Text) ? null : txtBoxContacto.Text;
+                if (decimal.TryParse(txtBoxCache.Text, out decimal cache))
+                {
+                    grupo.Cache = cache;
+                }
+                grupo.Escenario = string.IsNullOrWhiteSpace(cmBoxEscenario.SelectedItem.ToString()) ? null : cmBoxEscenario.SelectedItem.ToString();
+                if (DateTime.TryParse(dpDia.Text, out DateTime dia))
+                {
+                    grupo.Dia = dia;
+                }
+                grupo.Hora = string.IsNullOrWhiteSpace(txtBoxHora.Text) ? null : txtBoxHora.Text;
+                grupo.Estado = "";
+                grupo.Alojamiento = string.IsNullOrWhiteSpace(txtBoxAlojamiento.Text) ? null : txtBoxAlojamiento.Text;
+                
+                if (rbConfirmado.IsChecked == true)
+                {
+                    grupo.Estado = "Confirmado";
+                }
+                else if (rbCanceladoArtis.IsChecked == true)
+                {
+                    grupo.Estado = "Cancelado";
+                }
+                // Añadir artista
+                festivales.FirstOrDefault(f => f.Nombre == festival)?.Ediciones.FirstOrDefault(e => e.Anio == edicion).Grupos.Add(grupo);
+            }
+            catch
+            {
 
-            if (rbConfirmado.IsChecked == true)
-            {
-                nuevoArtista.Estado = "Confirmado";
             }
-            else if (rbCanceladoArtis.IsChecked == true)
-            {
-                nuevoArtista.Estado = "Cancelado";
-            }
-            // Añadir artista
-            festivales.FirstOrDefault(f => f.Nombre == festival)?.Ediciones.FirstOrDefault(e => e.Anio == edicion).Grupos.Add(nuevoArtista);
+
+
 
         }
 
@@ -1372,11 +1511,11 @@ namespace EMA
                         MessageBox.Show("La edición seleccionada no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
-                    var artista = lstBoxArtistas.SelectedItem != null
+                    var grupo = lstBoxArtistas.SelectedItem != null
                         ? edicion.Grupos.FirstOrDefault(a => a.Nombre == lstBoxArtistas.SelectedItem.ToString())
                         : null;
 
-                    if (artista == null)
+                    if (grupo == null)
                     {
                         MessageBox.Show("El artista seleccionado no existe o no se ha seleccionado ninguno.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
@@ -1385,28 +1524,32 @@ namespace EMA
                     if (ControlErroresGrupo())
                     {
                         // Modificar el artista
-                        artista.Nombre = txtBoxNombre.Text;
-                        artista.Genero = txtBoxGenero.Text;
-                        artista.Biografia = txtBoxBiografia.Text;
-                        artista.Contacto = txtBoxContacto.Text;
-                        artista.Cache = decimal.Parse(txtBoxCache.Text);
-                        artista.Escenario = cmBoxEscenario.SelectedItem.ToString();
-                        artista.Dia = DateTime.Parse(dpDia.Text);
-                        artista.Hora = txtBoxHora.Text;
-                        artista.Estado = "";
-                        artista.Alojamiento = txtBoxAlojamiento.Text;
+                        grupo.Nombre = txtBoxNombre.Text;
+                        grupo.Genero = txtBoxGenero.Text;
+                        grupo.Biografia = txtBoxBiografia.Text;
+                        grupo.Contacto = txtBoxContacto.Text;
+                        grupo.Cache = decimal.Parse(txtBoxCache.Text);
+                        grupo.Escenario = cmBoxEscenario.SelectedItem.ToString();
+                        grupo.Dia = DateTime.Parse(dpDia.Text);
+                        grupo.Hora = txtBoxHora.Text;
+                        grupo.Estado = "";
+                        grupo.Alojamiento = txtBoxAlojamiento.Text;
+
+                        ComprobarCambiosRRSSGrupo(grupo);
 
                         if (rbConfirmado.IsChecked == true)
                         {
-                            artista.Estado = "Confirmado";
+                            grupo.Estado = "Confirmado";
                         }
                         else if (rbCanceladoArtis.IsChecked == true)
                         {
-                            artista.Estado = "Cancelado";
+                            grupo.Estado = "Cancelado";
                         }
 
                         lstBoxArtistas.ItemsSource = null;
-                        lstBoxArtistas.ItemsSource = festivales.SelectMany(f => f.Ediciones).SelectMany(e => e.Grupos).Select(a => a.Nombre).ToList();
+                        var festival = festivales.FirstOrDefault(f => f.Nombre.Equals(FestivalLstB.SelectedItem.ToString()));
+                        var edicionSeleccionada = festival.Ediciones.FirstOrDefault(ed => ed.Anio.Equals(EdicionLstB.SelectedItem.ToString()));
+                        lstBoxArtistas.ItemsSource =edicionSeleccionada.Grupos.Select(g => g.Nombre).ToList();
 
                         MessageBox.Show("Información del artista modificada correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
@@ -1424,6 +1567,26 @@ namespace EMA
             {
                 MessageBox.Show($"Error al modificar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void ComprobarCambiosRRSSGrupo(Grupo grupo)
+        {
+            if (ytChangedG)
+            {
+                ytChangedG = false;
+                grupo.ytLink = ytGrupo;
+            }
+            if (igChangedG)
+            {
+                igChangedG = false;
+                grupo.igLink = igGrupo;
+            }
+            if (xChangedG)
+            {
+                xChangedG = false;
+                grupo.xLink = xGrupo;
+            }
+            rrssSelectedGrupo = string.Empty;
         }
 
         private void ModificarEscenario()
@@ -1452,22 +1615,8 @@ namespace EMA
                                  rbPasado.IsChecked == true ? "Pasado" :
                                  rbCancelado.IsChecked == true ? "Cancelado" : null;
 
-            if (ytChanged)
-            {
-                ytChanged = false;
-                festival.ytLink = ytFestival;
-            }
-            if (igChanged)
-            {
-                igChanged = false;
-                festival.igLink = igFestival;
-            }
-            if (xChanged)
-            {
-                xChanged = false;
-                festival.xLink = xFestival;
-            }
-            rrssSelected = string.Empty;
+            ComprobarCambiosRRSSFestival(festival);
+
             if (!nuevaFechaInicio.HasValue || !nuevaFechaFin.HasValue || nuevoEstado == null)
             {
                 MessageBox.Show("Completa todos los campos de la edición antes de modificar.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -1494,6 +1643,26 @@ namespace EMA
             EdicionLstB.ItemsSource = festival.Ediciones.Select(e => e.Anio).ToList();
 
             MessageBox.Show("Información de la edición modificada correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void ComprobarCambiosRRSSFestival(Festival festival)
+        {
+            if (ytChanged)
+            {
+                ytChanged = false;
+                festival.ytLink = ytFestival;
+            }
+            if (igChanged)
+            {
+                igChanged = false;
+                festival.igLink = igFestival;
+            }
+            if (xChanged)
+            {
+                xChanged = false;
+                festival.xLink = xFestival;
+            }
+            rrssSelected = string.Empty;
         }
         private void MostrarPatrocinadores(List<string> patrocinadores)
         {
@@ -2278,5 +2447,6 @@ namespace EMA
             ventanaAbout.Show();
         }
     }
+
 }
 
