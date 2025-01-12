@@ -32,7 +32,7 @@ namespace EMA
         private int indiceActual; // Índice de la imagen actual
         private List<Festival> festivales;
         private List<ToolTip> toolTipActivos = new List<ToolTip>();
-        private double tasaConversion = 1.0; // Por defecto, 1.0 para euros.
+        private decimal tasaConversion = 1.0m; // Usa el sufijo 'm' para definir valores decimales.
         private string simboloMoneda = "€"; 
         private Edicion edicionSeleccionada;
         private int estado = 0;
@@ -95,15 +95,16 @@ namespace EMA
                     .ToList() // Convierte la lista a una lista para asignarla al ItemsSource
                 : new List<string>(); // Si no hay edición seleccionada, el ListBox estará vacío.
 
+            lstBoxEscenarios.ItemsSource = edicionSeleccionada != null
+                ? edicionSeleccionada.Escenarios
+                    .Where(esc => !string.IsNullOrEmpty(esc.Nombre)) // Aseguramos que solo se seleccionen escenarios válidos
+                    .Select(esc => esc.Nombre) // Seleccionamos el nombre de cada escenario
+                    .OrderBy(nombre => nombre) // Ordena los escenarios alfabéticamente
+                    .Distinct() // Eliminamos posibles duplicados
+                    .ToList()
+                : new List<string>(); // Si no hay edición seleccionada, el ListBox estará vacío.
 
-            lstBoxEscenarios.ItemsSource = festivales
-                .SelectMany(f => f.Ediciones) // Iteramos sobre las ediciones de los festivales
-                .SelectMany(esc => esc.Escenarios) // Iteramos sobre los escenarios de cada edición
-                .Where(esc => !string.IsNullOrEmpty(esc.Nombre)) // Aseguramos que solo se seleccionen escenarios válidos
-                .Select(esc => esc.Nombre) // Seleccionamos el nombre de cada escenario
-                .OrderBy(nombre => nombre) // Ordena los escenarios alfabéticamente
-                .Distinct() // Eliminamos posibles duplicados
-                .ToList();
+
             Escenarios = new ObservableCollection<Escenario>();
             dgEscenarios.ItemsSource = EscenariosFiltrados; // Asignar la colección al DataGrid
             CargarDatosEnDataGrid();
@@ -1962,6 +1963,10 @@ namespace EMA
                     txtBoxBiografia.Text = grupoSeleccionado?.Biografia;
                     txtBoxContacto.Text = grupoSeleccionado?.Contacto;
                     txtBoxCache.Text = grupoSeleccionado?.Cache.ToString();
+                    // Convertir el cache al valor correspondiente
+                    decimal cacheConvertido = grupoSeleccionado.Cache * tasaConversion;
+                    txtBoxCache.Text = $"{cacheConvertido:F2} {simboloMoneda}";
+
                     cmBoxEscenario.SelectedItem = grupoSeleccionado?.Escenario;
                     dpDia.Text = grupoSeleccionado.Dia.ToString();
                     txtBoxHora.Text = grupoSeleccionado?.Hora;
@@ -1992,6 +1997,23 @@ namespace EMA
                 }
             }
         }
+
+        private void ActualizarCache()
+        {
+            if (lstBoxArtistas.SelectedItem != null)
+            {
+                string nombreGrupo = lstBoxArtistas.SelectedItem.ToString();
+                var edicionSeleccionada = ObtenerEdicionSeleccionada();
+                var grupoSeleccionado = edicionSeleccionada?.Grupos.FirstOrDefault(g => g.Nombre.Equals(nombreGrupo));
+
+                if (grupoSeleccionado != null)
+                {
+                    decimal cacheConvertido = grupoSeleccionado.Cache * tasaConversion;
+                    txtBoxCache.Text = $"{cacheConvertido:F2} {simboloMoneda}";
+                }
+            }
+        }
+
 
         private Edicion ObtenerEdicionSeleccionada()
         {
@@ -2100,8 +2122,11 @@ namespace EMA
                     // Limpiar los detalles del escenario si no se encuentra el escenario
                     LimpiarEscenario();
                     EscenariosFiltrados.Clear(); // Limpiar el DataGrid si no hay escenario seleccionado
+                    txtBoxNombreEsc.Clear();
+                    txtBoxAforoEsc.Clear();
+                    txtBoxUbicaciónEsc.Clear();
             }
-            }
+        }
 
         private void OnShowDateTime(object sender, RoutedEventArgs e)
         {
@@ -2403,9 +2428,10 @@ namespace EMA
         {
             if (edicionSeleccionada != null)
             {
-                tasaConversion = 1.0; // Los precios están ya en euros.
+                tasaConversion = 1.0m; // Los precios están ya en euros.
                 simboloMoneda = "€";
                 ActualizarPrecioEntrada(edicionSeleccionada);
+                ActualizarCache();
             }
             else
             {
@@ -2417,9 +2443,10 @@ namespace EMA
         {
             if (edicionSeleccionada != null)
             {
-                tasaConversion = 1.04; // (ajusta según el tipo real).
+                tasaConversion = 1.04m; // (ajusta según el tipo real).
                 simboloMoneda = "$";
                 ActualizarPrecioEntrada(edicionSeleccionada);
+                ActualizarCache();
             }
             else
             {
@@ -2431,9 +2458,10 @@ namespace EMA
         {
             if (edicionSeleccionada != null)
             {
-                tasaConversion = 0.83; // (ajusta según el tipo real).
+                tasaConversion = 0.83m; // (ajusta según el tipo real).
                 simboloMoneda = "£";
                 ActualizarPrecioEntrada(edicionSeleccionada);
+                ActualizarCache();
             }
             else
             {

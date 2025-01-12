@@ -172,8 +172,6 @@
     <Resource Include="ImagesIconosUsuario\icono_EMA.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="pen-to-square-solid.png" />
-    <Resource Include="save.png" />
     <Resource Include="ImagesPuntosInteres\Plano_Boombastic.png" />
     <Resource Include="ImagesPuntosInteres\ImagesPlano\img_Plano_Recinto_La_Morgal %28Boombastic Festival%29.png" />
     <Resource Include="ImagesPuntosInteres\Plano_OriginalZodiak.png" />

@@ -190,7 +190,7 @@
 
                             <Button x:Name="btnRRSSFestivales" Height="30" Margin="0,0,155,0" Visibility="Collapsed" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Click="btnRRSSFestivales_Click" BorderBrush="Transparent" RenderTransformOrigin="0.5,0.5" Width="25">
                                 <Button.Background>
-                                    <ImageBrush ImageSource="/save.png"/>
+                                    <ImageBrush ImageSource="/ImagesIconosUsuario/save.png"/>
                                 </Button.Background>
                                 <Button.Effect>
                                     <DropShadowEffect/>
@@ -349,7 +349,7 @@
                             </TextBlock>
                             <Button x:Name="btnModVideo" Grid.Row="6" Visibility="Collapsed" Grid.Column="1" BorderBrush="Transparent" VerticalAlignment="Center" Height="20" Width="20" HorizontalAlignment="Left" Margin="660,8,0,0" Click="btnModVideo_Click">
                                 <Button.Background>
-                                    <ImageBrush ImageSource="/pen-to-square-solid.png"/>
+                                    <ImageBrush ImageSource="/ImagesIconosUsuario/pen-to-square-solid.png"/>
                                 </Button.Background>
                             </Button>
                             <TextBox x:Name="txtBoxModVideo"  Visibility="Collapsed" Grid.Row="6" Grid.Column="1" Height="25" BorderBrush="Black" BorderThickness="2" VerticalAlignment="Center" HorizontalAlignment="Left" Width="500" Margin="150,10,0,0"></TextBox>
@@ -509,7 +509,7 @@
 
                         <Button x:Name="btnRRSSGrupos" Height="30" Margin="0,0,35,0"  Grid.Row="0" Grid.Column="1" Visibility="Collapsed" HorizontalAlignment="Right" Click="btnRRSSGrupos_Click" BorderBrush="Transparent" RenderTransformOrigin="0.5,0.5" Width="25">
                             <Button.Background>
-                                <ImageBrush ImageSource="/save.png"/>
+                                <ImageBrush ImageSource="/ImagesIconosUsuario/save.png"/>
                             </Button.Background>
                             <Button.Effect>
                                 <DropShadowEffect/>
@@ -698,7 +698,7 @@
                                     <TextBox x:Name="txtBoxModWeb" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" Height="20" HorizontalAlignment="Stretch" FontSize="12" Margin="90,0,30,0"></TextBox>
                                     <Button x:Name="btnModWeb" Grid.Row="4" Grid.Column="1" Width="20" Height="20" BorderBrush="Transparent" HorizontalAlignment="Right" Margin="0,0,5,2">
                                         <Button.Background>
-                                            <ImageBrush ImageSource="/pen-to-square-solid.png"/>
+                                            <ImageBrush ImageSource="/ImagesIconosUsuario/pen-to-square-solid.png"/>
                                         </Button.Background>
                                     </Button>
                                     <Label Grid.Row="5" Grid.Column="0" FontSize="12" Content="Caché" Foreground="#FF2A1C78" VerticalAlignment="Center" HorizontalAlignment="Right"/>

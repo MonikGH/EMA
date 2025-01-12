@@ -43,6 +43,7 @@
             <Image Height="50" Width="50" Source="/ImagesPuntosInteres/ImagesPlano/icono_Copas.png" 
                    MouseMove="Image_MouseMove"/>
         </StackPanel>
+        <Label Content="Elimina elementos del plano haciendo click sobre estos." FontFamily="Arial Black" FontSize="16" Margin="20" HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
 
 

@@ -14,7 +14,7 @@
         <Label Content="AppEMA v1.0.0" FontFamily="Arial Black" FontSize="14" HorizontalAlignment="Left" Margin="183,90,0,0" VerticalAlignment="Top"/>
         <Label Content="Version: 2025-01 (1.0.0)" FontFamily="Arial Black" FontSize="14" HorizontalAlignment="Left" Margin="183,121,0,0" VerticalAlignment="Top"/>
         <TextBlock Text="Prototipo de aplicación de escritorio con GUI para la gestión de festivales de música"
-                           FontFamily="Arial" FontSize="14" HorizontalAlignment="Left" Margin="183,38,0,0" VerticalAlignment="Top"
+                           FontFamily="Arial" FontSize="16" HorizontalAlignment="Center" Margin="0,22,0,0" VerticalAlignment="Top"
                            TextWrapping="Wrap" 
                            TextAlignment="Center" />
         <Label Content="Mónica Novillo González: monica.novillo@alu.uclm.es"
