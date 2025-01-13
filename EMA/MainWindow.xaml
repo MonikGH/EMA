@@ -1014,9 +1014,20 @@
                             <StackPanel VerticalAlignment="Top" Margin="10">
                                 <DatePicker x:Name="datePicker"/>
                                 <ComboBox x:Name="timePicker" Margin="0,5,0,0">
+                                    <ComboBoxItem Content="15:00"/>
+                                    <ComboBoxItem Content="16:00"/>
+                                    <ComboBoxItem Content="17:00"/>
+                                    <ComboBoxItem Content="18:00"/>
+                                    <ComboBoxItem Content="19:00"/>
+                                    <ComboBoxItem Content="20:00"/>
+                                    <ComboBoxItem Content="21:00"/>
+                                    <ComboBoxItem Content="22:00"/>
+                                    <ComboBoxItem Content="23:00"/>
                                     <ComboBoxItem Content="00:00"/>
                                     <ComboBoxItem Content="01:00"/>
                                     <ComboBoxItem Content="02:00"/>
+                                    <ComboBoxItem Content="03:00"/>
+
                                 </ComboBox>
                                 <Button Content="Confirmar Fecha y Hora" Click="OnShowDateTime" Margin="0,5,0,0">
                                     <Button.Effect>

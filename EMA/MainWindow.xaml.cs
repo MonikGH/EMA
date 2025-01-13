@@ -21,6 +21,7 @@ using System.Security.Cryptography;
 using System.Xml.XPath;
 using System.Security.Policy;
 using System.Linq.Expressions;
+using System.Windows.Controls.Primitives;
 
 namespace EMA
 {
@@ -2479,8 +2480,22 @@ namespace EMA
 
         private void dgEscenarios_PreviewMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            e.Handled = true; // Cancelar el evento de clic
+            // Obtener el origen del clic
+            var originalSource = e.OriginalSource as DependencyObject;
+
+            // Verificar si el clic ocurrió en la cabecera
+            while (originalSource != null && !(originalSource is DataGridColumnHeader))
+            {
+                originalSource = VisualTreeHelper.GetParent(originalSource);
+            }
+
+            // Si el clic no es en la cabecera, cancelar el evento
+            if (originalSource == null)
+            {
+                e.Handled = true; // Cancelar el clic en filas o celdas
+            }
         }
+
 
         private void LimpiarEscenario()
         {
