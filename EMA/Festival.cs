@@ -76,7 +76,7 @@ namespace EMA
     }
 
     [Serializable]
-    public class SavedImage
+    public class SavedImage // Clase que sirve para guardar las posiciones de las imagenes(elementos) en el canvas de los planos de los festivales.
     {
         public string Source { get; set; }
         public double X { get; set; }

@@ -22,7 +22,7 @@ namespace EMA
         public VentanaUsuario(String correo)
         {
             InitializeComponent();
-            // Cambiar la imagen principal según el festival seleccionado
+            // Cambiar los datos del usuario según quién accede a la app.
             if (correo == "monica.novillo@alu.uclm.es" || correo == "test")
             {
                 ImagenUsuario.Source = new BitmapImage(new Uri("ImagesIconosUsuario/FotoPerfilMonica.jpeg", UriKind.Relative));

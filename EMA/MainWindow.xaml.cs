@@ -30,7 +30,6 @@ namespace EMA
         private String correo;
         private bool isReadOnlyMode = true; // Estado inicial: Modo Lectura
         private List<string> rutasImagenes; // Lista de rutas de las imágenes
-        private int indiceActual; // Índice de la imagen actual
         private List<Festival> festivales;
         private List<ToolTip> toolTipActivos = new List<ToolTip>();
         private decimal tasaConversion = 1.0m; // Usa el sufijo 'm' para definir valores decimales.
@@ -708,52 +707,6 @@ namespace EMA
             {
                 MessageBox.Show($"Error al cargar el XML: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-
-            /*
-            try
-            {
-                var xml = XDocument.Load(rutaArchivo);
-                festivales = xml.Descendants("Festival").Select(festival => new Festival
-                {
-                    Nombre = festival.Element("Nombre")?.Value,
-                    Ubicacion = festival.Element("Ubicacion")?.Value,
-                    Ediciones = festival.Descendants("Edicion").Select(edicion => new Edicion
-                    {
-                        Anio = edicion.Element("Anio")?.Value,
-                        FechaInicio = DateTime.Parse(edicion.Element("FechaInicio")?.Value),
-                        FechaFin = DateTime.Parse(edicion.Element("FechaFin")?.Value),
-                        Estado = edicion.Element("Estado")?.Value,
-                        PrecioVIP = decimal.Parse(edicion.Element("PrecioVIP")?.Value),
-                        PrecioNormal = decimal.Parse(edicion.Element("PrecioNormal")?.Value),
-                        VideoPromocional = edicion.Element("VideoPromocional")?.Value,
-                        Galeria = edicion.Element("Galeria")?.Elements("Imagen").Select(img => img.Value).ToList(),
-                        Patrocinadores = edicion.Element("Patrocinadores")?.Elements("Imagen").Select(img => img.Value).ToList(),
-                        Artistas = edicion.Descendants("Artista").Select(artista => new Artista
-                        {
-                            Nombre = artista.Element("Nombre")?.Value,
-                            Genero = artista.Element("Genero")?.Value,
-                            Biografia = artista.Element("Biografia")?.Value,
-                            Contacto = artista.Element("Contacto")?.Value,
-                            Cache = decimal.Parse(artista.Element("Cache")?.Value),
-                            Escenario = artista.Element("Escenario")?.Value,
-                            Dia = DateTime.Parse(artista.Element("Dia")?.Value),
-                            Hora = artista.Element("Hora")?.Value,
-                            Estado = artista.Element("Estado")?.Value,
-                            NombreReal = artista.Element("NombreReal")?.Value,
-                            Direccion = artista.Element("Direccion")?.Value,
-                            NumeroTelf = decimal.Parse(artista.Element("NumeroTelf")?.Value),
-                            Correo = artista.Element("Correo")?.Value,
-                            Alojamiento = artista.Element("Alojamiento")?.Value,
-                            Peticiones = artista.Element("Peticiones")?.Elements("Imagen").Select(img => img.Value).ToList(),
-                        }).ToList(),
-                    }).ToList()
-                }).ToList();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error al cargar el XML: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            */
             return festivales;
         }
 
@@ -1435,7 +1388,8 @@ namespace EMA
             try
             {
                 Escenario esc = new Escenario();
-                // usuario.Nombre = string.IsNullOrWhiteSpace(txtNombre.Text) ? null : txtNombre.Text;
+                /* usuario.Nombre = string.IsNullOrWhiteSpace(txtNombre.Text) ? null : txtNombre.Text; Comentado por no ser necesario, ya que el nombre del escenario es siempre el
+                mismo, si tiene otro nombre, es porque será otro escenario*/
                 esc.Nombre = string.IsNullOrWhiteSpace(txtBoxNombreEsc.Text) ? null : txtBoxNombreEsc.Text;
                 esc.Aforo = int.TryParse(txtBoxAforoEsc.Text, out var aforo) ? aforo : 0;
                 esc.Ubicacion = string.IsNullOrWhiteSpace(txtBoxUbicaciónEsc.Text) ? null : txtBoxUbicaciónEsc.Text;
@@ -1973,7 +1927,7 @@ namespace EMA
 
         }
 
-        // Evento: Se inicia el arrastre
+        // Evento: Se inicia el arrastre del carrusel de imágenes
         private void ImageScrollViewer_MouseDown(object sender, MouseButtonEventArgs e)
         {
             _isDragging = true;
@@ -1982,7 +1936,7 @@ namespace EMA
             ImageScrollViewerEsc.CaptureMouse(); // Captura el ratón
         }
 
-        // Evento: Se realiza el arrastre
+        // Evento: Se realiza el arrastredel carrusel de imágenes
         private void ImageScrollViewer_MouseMove(object sender, MouseEventArgs e)
         {
             if (_isDragging)
@@ -1996,14 +1950,14 @@ namespace EMA
             }
         }
 
-        // Evento: Se detiene el arrastre
+        // Evento: Se detiene el arrastre del carrusel de imágenes
         private void ImageScrollViewer_MouseUp(object sender, MouseButtonEventArgs e)
         {
             _isDragging = false;
             ImageScrollViewerEsc.ReleaseMouseCapture(); // Liberar el ratón
         }
 
-        // Evento: Se inicia el arrastre
+        // Evento: Se inicia el arrastre del carrusel de imágenes
         private void ImageScrollViewerGal_MouseDown(object sender, MouseButtonEventArgs e)
         {
             _isDragging = true;
@@ -2012,7 +1966,7 @@ namespace EMA
             ImageScrollViewerGal.CaptureMouse(); // Captura el ratón
         }
 
-        // Evento: Se realiza el arrastre
+        // Evento: Se realiza el arrastre del carrusel de imágenes
         private void ImageScrollViewerGal_MouseMove(object sender, MouseEventArgs e)
         {
             if (_isDragging)
@@ -2026,7 +1980,7 @@ namespace EMA
             }
         }
 
-        // Evento: Se detiene el arrastre
+        // Evento: Se detiene el arrastre del carrusel de imágenes
         private void ImageScrollViewerGal_MouseUp(object sender, MouseButtonEventArgs e)
         {
             _isDragging = false;
@@ -2411,7 +2365,7 @@ namespace EMA
             }
         }
 
-        private void OnShowDateTime(object sender, RoutedEventArgs e)
+        private void OnShowDateTime(object sender, RoutedEventArgs e) // Asignación de fecha y hora para un artista DENTRO DE un escenario.
         {
             if (datePicker.SelectedDate.HasValue && timePicker.SelectedItem is ComboBoxItem selectedTime)
             {
@@ -2608,7 +2562,7 @@ namespace EMA
             }
         }
 
-        private void cmBArtistas_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void cmBArtistas_SelectionChanged(object sender, SelectionChangedEventArgs e) // Combobox de los componentes(personas) de un grupo
         {
             var edicion = ObtenerEdicionSeleccionada();
             string nombreGrupo = lstBoxArtistas.SelectedItem.ToString();

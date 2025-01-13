@@ -17,7 +17,7 @@ namespace EMA
     public partial class PlanoFestival : Window
     {
         private List<SavedImage> savedImages = new List<SavedImage>();
-        private const string SaveFileName = "savedImages.bin"; // Nombre del archivo para guardar las posiciones
+        private const string SaveFileName = "savedImages.bin"; // Nombre del archivo binario para guardar las posiciones de los elementos del canvas.
 
         public PlanoFestival(string nombreFestival)
         {
@@ -32,8 +32,6 @@ namespace EMA
             {
                 MainImage.Source = new BitmapImage(new Uri("/ImagesPuntosInteres/ImagesPlano/img_Plano_Recinto_La_Morgal (Boombastic Festival).png", UriKind.Relative));
             }
-
-            // Puedes agregar más lógicas si tienes otros festivales.
 
             Loaded += Window_Loaded; // Asignar el evento de carga de la ventana
 
@@ -50,7 +48,7 @@ namespace EMA
             }
         }
 
-        private void Image_MouseMove(object sender, MouseEventArgs e)
+        private void Image_MouseMove(object sender, MouseEventArgs e) // Control movimiento de imágenes.
         {
             if (e.LeftButton == MouseButtonState.Pressed && sender is Image draggedImage)
             {
@@ -59,32 +57,33 @@ namespace EMA
             }
         }
 
-        private void MainImage_Drop(object sender, DragEventArgs e)
+        private void MainImage_Drop(object sender, DragEventArgs e) // Control de soltar imágenes.
         {
             if (e.Data.GetDataPresent(typeof(ImageSource)))
             {
                 ImageSource droppedImageSource = (ImageSource)e.Data.GetData(typeof(ImageSource));
-                Point dropPosition = e.GetPosition(MainImage);
+                Point dropPosition = e.GetPosition(MainImage); // Obtener la posición de la imagen en el canvas.
 
                 Image newImage = new Image
                 {
                     Source = droppedImageSource,
                     Width = 50,
                     Height = 50
-                };
+                }; // Crear una nueva imagen con la imagen arrastrada.
 
                 if (MainImage.Parent is Grid parentGrid)
                 {
-                    Canvas overlayCanvas = GetOrCreateOverlayCanvas(parentGrid);
-                    Point canvasDropPosition = e.GetPosition(overlayCanvas);
+                    Canvas overlayCanvas = GetOrCreateOverlayCanvas(parentGrid); // Crear imagen canvas de la imagen principal.
+                    Point canvasDropPosition = e.GetPosition(overlayCanvas); // Calcular la posición de la imagen en el canvas.
 
-                    Canvas.SetLeft(newImage, canvasDropPosition.X - (newImage.Width / 2));
-                    Canvas.SetTop(newImage, canvasDropPosition.Y - (newImage.Height / 2));
+                    Canvas.SetLeft(newImage, canvasDropPosition.X - (newImage.Width / 2)); // Establecer la posición (coordenadas) del eje x de la imagen en el canvas.
+                    Canvas.SetTop(newImage, canvasDropPosition.Y - (newImage.Height / 2)); // Establecer la posición (coordenadas) del eje y de la imagen en el canvas.
 
-                    overlayCanvas.Children.Add(newImage);
+                    overlayCanvas.Children.Add(newImage); // Añadir la imagen(elemento) arrastrada al canvas principal.
 
                     newImage.Tag = newImage.Source;
 
+                    // Control de posiciones de las imágenes en el canvas para el archivo binario duarnte la sesión de la aplicación.
                     newImage.MouseDown += (s, args) =>
                     {
                         overlayCanvas.Children.Remove(newImage);
@@ -104,7 +103,7 @@ namespace EMA
             }
         }
 
-        private Canvas GetOrCreateOverlayCanvas(Grid parentGrid)
+        private Canvas GetOrCreateOverlayCanvas(Grid parentGrid) // Obtener canvas dentro de un grid para crear las imágenes.
         {
             foreach (var child in parentGrid.Children)
             {
@@ -122,7 +121,7 @@ namespace EMA
             return overlayCanvas;
         }
 
-        private string GetImageSourceUri(ImageSource source)
+        private string GetImageSourceUri(ImageSource source) // Obtener rutas de las imágenes.
         {
             if (source is BitmapImage bitmapImage && bitmapImage.UriSource != null)
             {
@@ -139,7 +138,7 @@ namespace EMA
             throw new InvalidOperationException("No se pudo obtener una URI válida para la imagen.");
         }
 
-        protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
+        protected override void OnClosing(System.ComponentModel.CancelEventArgs e) // Evento de cierre de la ventana.
         {
             base.OnClosing(e);
 
@@ -169,7 +168,7 @@ namespace EMA
             }
         }
 
-        private void Window_Loaded(object sender, RoutedEventArgs e)
+        private void Window_Loaded(object sender, RoutedEventArgs e) // Evento de carga de la ventana.
         {
             if (File.Exists(SaveFileName))
             {
