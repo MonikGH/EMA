@@ -234,6 +234,8 @@
     <Resource Include="ImagesCarteles\cartel_boombastic.png" />
     <Resource Include="ImagesIconosUsuario\save.png" />
     <Resource Include="ImagesIconosUsuario\pen-to-square-solid.png" />
+    <Resource Include="ImagesIconosUsuario\FotoPerfilAlberto.png" />
+    <Resource Include="ImagesIconosUsuario\FotoPerfilElouan.png" />
     <Content Include="ImagesPatrocinadores\patrocinador2.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

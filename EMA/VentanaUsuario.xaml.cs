@@ -22,10 +22,31 @@ namespace EMA
         public VentanaUsuario(String correo)
         {
             InitializeComponent();
-            this.txtBoxNombre.Text = "Monica";
-            this.txtBoxApellido.Text = "Novillo";
-            this.txtBoxCorreo.Text = correo;
-            txtBoxUltimoAcceso.Text = DateTime.Now.ToString("dd/MM/yyyy");
+            // Cambiar la imagen principal según el festival seleccionado
+            if (correo == "monica.novillo@alu.uclm.es" || correo == "test")
+            {
+                ImagenUsuario.Source = new BitmapImage(new Uri("ImagesIconosUsuario/FotoPerfilMonica.jpeg", UriKind.Relative));
+                this.txtBoxNombre.Text = "Monica";
+                this.txtBoxApellido.Text = "Novillo";
+                this.txtBoxCorreo.Text = correo;
+                txtBoxUltimoAcceso.Text = DateTime.Now.ToString("dd/MM/yyyy");
+            }
+            else if (correo == "alberto.lillo1@alu.uclm.es")
+            {
+                ImagenUsuario.Source = new BitmapImage(new Uri("ImagesIconosUsuario/FotoPerfilAlberto.png", UriKind.Relative));
+                this.txtBoxNombre.Text = "Alberto";
+                this.txtBoxApellido.Text = "Lillo";
+                this.txtBoxCorreo.Text = correo;
+                txtBoxUltimoAcceso.Text = DateTime.Now.ToString("dd/MM/yyyy");
+            }
+            else if (correo == "elouan.rabaud@alu.uclm.es")
+            {
+                ImagenUsuario.Source = new BitmapImage(new Uri("ImagesIconosUsuario/FotoPerfilElouan.png", UriKind.Relative));
+                this.txtBoxNombre.Text = "Elouan";
+                this.txtBoxApellido.Text = "Rabaud";
+                this.txtBoxCorreo.Text = correo;
+                txtBoxUltimoAcceso.Text = DateTime.Now.ToString("dd/MM/yyyy");
+            }
         }
     }
 }

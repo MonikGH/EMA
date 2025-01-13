@@ -795,7 +795,16 @@ namespace EMA
 
                     // Establecer un precio inicial dependiendo del tipo de entrada seleccionado
                     ActualizarPrecioEntrada(edicionSeleccionada);
-                    hlVideo.NavigateUri = new Uri(edicionSeleccionada.VideoPromocional);
+                    if (!string.IsNullOrEmpty(edicionSeleccionada.VideoPromocional))
+                    {
+                        hlVideo.NavigateUri = new Uri(edicionSeleccionada.VideoPromocional);
+                    }
+                    else
+                    {
+                        // Maneja el caso en el que VideoPromocional es null o vacío
+                        // Por ejemplo, podrías asignar un valor por defecto o mostrar un mensaje de error
+                        MessageBox.Show("El video promocional no está disponible.");
+                    }
                     txtBoxModRRSS.Text = "Pulse una red social para modificar el link";
                     txtBoxModVideo.Text = "Introduzca una url y pulse el botón a la derecha para modificar";
                     txtBoxModRRSSGrupos.Text = "Pulse una red social para modificar el link";
@@ -1022,7 +1031,7 @@ namespace EMA
             if (tieneCaracteresInvalidos(txtBoxCache.Text)) // Cache solo puede ser decimal
             {
                 sinErrores = false;
-                txtBoxCache.ToolTip = createToolTip("⚠ Este campo solo acepta numeros decimales", txtBoxCache);
+                txtBoxCache.ToolTip = createToolTip("⚠ Este campo solo acepta numeros decimales para un precio", txtBoxCache);
             }
 
             // Expresión regular para el formato hh:mm
@@ -1064,7 +1073,7 @@ namespace EMA
                 txtBoxNombreReal.ToolTip = createToolTip("⚠ El nombre real no puede contener números.", txtBoxNombreReal);
             }
 
-            if (numeroTelf(txtBoxNumeroTelf.Text))
+            if (!numeroTelf(txtBoxNumeroTelf.Text))
             {
                 sinErrores = false;
                 txtBoxNumeroTelf.ToolTip = createToolTip("⚠ El numero de telefono debe de contener nueve números", txtBoxNumeroTelf);
@@ -1509,6 +1518,7 @@ namespace EMA
 
                     // Modificar la edición
                     ModificarEdicion(festivalSeleccionado, festivalSeleccionado.Ediciones.FirstOrDefault(e => e.Anio == anioEdicion));
+                    EdicionLstB.ItemsSource = festivalSeleccionado.Ediciones.Select(e => e.Anio).ToList();
                 }
                 else
                 {
@@ -1516,6 +1526,7 @@ namespace EMA
                     {
                         // Modificar solo la información del festival
                         ModificarFestival(festivalSeleccionado);
+                        FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
                     }
                 }
             }
@@ -2384,6 +2395,9 @@ namespace EMA
                         }    
                     }
                 }
+            }else
+            {
+                MessageBox.Show("Selecciona un artista para ver sus datos", "Informacion", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -2453,7 +2467,7 @@ namespace EMA
                         txtBoxNombreReal.Text = string.Empty;
                         txtBoxDireccion.Text = string.Empty;
                         txtBoxNumeroTelf.Text = string.Empty;
-                        txtBoxCorreo.Text += string.Empty;
+                        txtBoxCorreo.Clear();
                         MessageBox.Show($"Artista eliminado correctamente", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
                     catch (Exception ex)
