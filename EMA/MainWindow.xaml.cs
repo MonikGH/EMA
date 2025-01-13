@@ -694,10 +694,10 @@ namespace EMA
                         Escenarios = edicion.Descendants("Escenario").Select(escenario => new Escenario
                         {
                             Nombre = escenario.Element("Nombre")?.Value,
-                            Aforo = escenario.Element("Aforo")?.Value,
+                            Aforo = int.TryParse(escenario.Element("Aforo")?.Value, out var aforo) ? aforo : 0,
                             Ubicacion = escenario.Element("Ubicacion")?.Value,
                             Grupo = escenario.Element("Grupo")?.Value,
-                            Dia = escenario.Element("Dia")?.Value,
+                            Dia = DateTime.TryParse(escenario.Element("Dia")?.Value, out var dia) ? dia : DateTime.MinValue,
                             Hora = escenario.Element("Hora")?.Value,
                         }).ToList(),
                     }).ToList()
@@ -1097,6 +1097,13 @@ namespace EMA
         {
             bool sinErrores = true;
 
+            if (!tieneNumeros(txtBoxAforoEsc.Text))
+            {
+                sinErrores = false;
+                txtBoxAforoEsc.ToolTip = createToolTip("⚠ El aforo son la cantidad de personas que admite dicho escenario.", txtBoxAforoEsc);
+            }
+
+
             return sinErrores;
         }
 
@@ -1210,7 +1217,69 @@ namespace EMA
 
         private void EliminarEscenario()
         {
+            try
+            {
+                // Verificar que se haya seleccionado un festival
+                if (FestivalLstB.SelectedItem == null || EdicionLstB.SelectedItem == null)
+                {
+                    MessageBox.Show("Selecciona un festival y una edicion para eliminar un escenario.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
 
+                // Obtener el festival seleccionado
+                string nombreFestival = FestivalLstB.SelectedItem.ToString();
+                var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == nombreFestival);
+
+                if (festivalSeleccionado == null)
+                {
+                    MessageBox.Show("El festival seleccionado no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                // Verificar si también se seleccionó una edición
+                if (EdicionLstB.SelectedItem != null)
+                {
+                    string anioEdicion = EdicionLstB.SelectedItem.ToString();
+                    var edicion = festivalSeleccionado.Ediciones.FirstOrDefault(e => e.Anio == anioEdicion);
+
+                    if (edicion == null)
+                    {
+                        MessageBox.Show("La edición seleccionada no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+                    var escenario = lstBoxEscenarios.SelectedItem != null
+                        ? edicion.Escenarios.FirstOrDefault(esc => esc.Nombre == lstBoxEscenarios.SelectedItem.ToString())
+                        : null;
+
+                    if (escenario == null)
+                    {
+                        MessageBox.Show("El escenario seleccionado no existe o no se ha seleccionado ninguno.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+                    // Eliminar el escenario
+
+                    edicion.Escenarios.Remove(escenario);
+                    lstBoxEscenarios.ItemsSource = null;
+                    lstBoxEscenarios.ItemsSource = edicionSeleccionada.Escenarios.Where(esc => !string.IsNullOrEmpty(esc.Nombre)).Select(esc => esc.Nombre).OrderBy(nombre => nombre).ToList();
+
+                    LimpiarEscenario();
+
+                    MessageBox.Show("Escenario eliminado correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                }
+                else
+                {
+                    if (ControlErroresFestival())
+                    {
+                        // Modificar solo la información del festival
+                        ModificarFestival(festivalSeleccionado);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al modificar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void InsertarBtn_Click(object sender, RoutedEventArgs e)
@@ -1310,6 +1379,73 @@ namespace EMA
         }
         private void InsertarEscenario()
         {
+
+            try
+            {
+                // Comprobar si hay un festival y edición seleccionados
+                if (FestivalLstB.SelectedItem == null || EdicionLstB.SelectedItem == null)
+                {
+                    MessageBox.Show("Por favor, selecciona un festival y una edición para el escenario.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                // Validar entrada del usuario
+                if (!ValidarEntradaEscenario())
+                {
+                    MessageBox.Show("Por favor, completa todos los campos antes de insertar.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                string escenarioNombre = txtBoxNombreEsc.Text;
+                string anioEdicion = dpFechaInicio.SelectedDate?.Year.ToString();
+
+                if (EscenarioYaExiste(escenarioNombre))
+                {
+                    MessageBox.Show("Este escenario ya existe. Por favor, cambie el nombre o pulse modificar si quiere cambiarlo", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                else
+                {
+                    if (ControlErroresEscenario())
+                    {
+                        CrearNuevoEscenario(FestivalLstB.SelectedItem.ToString(), EdicionLstB.SelectedItem.ToString());
+
+                        lstBoxEscenarios.ItemsSource = edicionSeleccionada != null
+                            ? edicionSeleccionada.Escenarios
+                                .Where(esc => !string.IsNullOrEmpty(esc.Nombre)) // Aseguramos que solo se seleccionen escenarios válidos
+                                .Select(esc => esc.Nombre) // Seleccionamos el nombre de cada escenario
+                                .OrderBy(nombre => nombre) // Ordena los escenarios alfabéticamente
+                                .Distinct() // Eliminamos posibles duplicados
+                                .ToList()
+                            : new List<string>(); // Si no hay edición seleccionada, el ListBox estará vacío.
+
+                        MessageBox.Show("Escenario añadido correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al insertar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void CrearNuevoEscenario(string festival, string edicion)
+        {
+            try
+            {
+                Escenario esc = new Escenario();
+                // usuario.Nombre = string.IsNullOrWhiteSpace(txtNombre.Text) ? null : txtNombre.Text;
+                esc.Nombre = string.IsNullOrWhiteSpace(txtBoxNombreEsc.Text) ? null : txtBoxNombreEsc.Text;
+                esc.Aforo = int.TryParse(txtBoxAforoEsc.Text, out var aforo) ? aforo : 0;
+                esc.Ubicacion = string.IsNullOrWhiteSpace(txtBoxUbicaciónEsc.Text) ? null : txtBoxUbicaciónEsc.Text;
+
+                // Añadir escenario
+                festivales.FirstOrDefault(f => f.Nombre == festival)?.Ediciones.FirstOrDefault(e => e.Anio == edicion).Escenarios.Add(esc);
+            }
+            catch
+            {
+
+            }
 
         }
 
@@ -1434,8 +1570,6 @@ namespace EMA
             {
 
             }
-
-
 
         }
 
@@ -1657,7 +1791,83 @@ namespace EMA
 
         private void ModificarEscenario()
         {
+            try
+            {
+                // Verificar que se haya seleccionado un festival
+                if (FestivalLstB.SelectedItem == null || EdicionLstB.SelectedItem == null)
+                {
+                    MessageBox.Show("Selecciona un festival y una edicion para modificar un escenario.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
 
+                // Obtener el festival seleccionado
+                string nombreFestival = FestivalLstB.SelectedItem.ToString();
+                var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == nombreFestival);
+
+                if (festivalSeleccionado == null)
+                {
+                    MessageBox.Show("El festival seleccionado no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                // Verificar si también se seleccionó una edición
+                if (EdicionLstB.SelectedItem != null)
+                {
+                    string anioEdicion = EdicionLstB.SelectedItem.ToString();
+                    var edicion = festivalSeleccionado.Ediciones.FirstOrDefault(e => e.Anio == anioEdicion);
+
+                    // COmprobar si la edición es null
+                    if (edicion == null)
+                    {
+                        MessageBox.Show("La edición seleccionada no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+
+                    var escenari = lstBoxEscenarios.SelectedItem != null
+                            ? edicion.Escenarios.Where(esc => !string.IsNullOrEmpty(esc.Nombre)).FirstOrDefault(esc => esc.Nombre == lstBoxEscenarios.SelectedItem.ToString())
+                            : null;
+
+                    if (escenari == null)
+                    {
+                        MessageBox.Show("El escenario seleccionado no existe o no se ha seleccionado ninguno.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+
+
+                    // Validar que el aforo sea numérico
+                    if (!tieneNumeros(txtBoxAforoEsc.Text))
+                    {
+                        txtBoxAforoEsc.ToolTip = createToolTip("⚠ El aforo debe ser un valor numérico.", txtBoxAforoEsc);
+                        return; // Detener la ejecución si el aforo no es válido
+                    }
+
+                    // Modificar el escenario
+                    escenari.Aforo = int.Parse(txtBoxAforoEsc.Text);
+                    escenari.Ubicacion = txtBoxUbicaciónEsc.Text;
+
+                    // Actualizar la lista de escenarios en la interfaz
+                    lstBoxEscenarios.ItemsSource = null;
+                    var edicionSeleccionada = festivalSeleccionado.Ediciones.FirstOrDefault(ed => ed.Anio.Equals(EdicionLstB.SelectedItem.ToString()));
+                    lstBoxEscenarios.ItemsSource = edicionSeleccionada.Escenarios
+                        .Where(esc => !string.IsNullOrEmpty(esc.Nombre))
+                        .Select(esc => esc.Nombre)
+                        .ToList();
+
+                    MessageBox.Show("Información del escenario modificada correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else
+                {
+                    if (ControlErroresFestival())
+                    {
+                        // Modificar solo la información del festival
+                        ModificarFestival(festivalSeleccionado);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al modificar: (Aforo debe ser un dato númerico)", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void ModificarFestival(Festival festival)
@@ -2140,7 +2350,7 @@ namespace EMA
                 {
                     // Mostrar detalles del escenario en los controles de texto
                     txtBoxNombreEsc.Text = escenarioSeleccionado.Nombre;
-                    txtBoxAforoEsc.Text = escenarioSeleccionado.Aforo;
+                    txtBoxAforoEsc.Text = escenarioSeleccionado.Aforo.ToString();
                     txtBoxUbicaciónEsc.Text = escenarioSeleccionado.Ubicacion;
                     string clave = $"{edicionSeleccionada.Anio}_{nombreEscenario}";
 
@@ -2163,7 +2373,7 @@ namespace EMA
                             .Select(grupo => new Escenario
                             {
                                 Grupo = (string)grupo.Element("Nombre"),
-                                Dia = DateTime.Parse((string)grupo.Element("Dia")).ToString("dd/MM/yyyy"),
+                                Dia = (DateTime)grupo.Element("Dia"),
                                 Hora = (string)grupo.Element("Hora")
                             });
 
@@ -2221,24 +2431,38 @@ namespace EMA
                             var nuevaFila = new Escenario
                             {
                                 Grupo = nombreGrupo,
-                                Dia = selectedDateTime.ToString("dd/MM/yyyy"),
+
+                                Dia = selectedDateTime,
                                 Hora = selectedDateTime.ToString("HH:mm"),
                                 Nombre = nombreEscenario
                             };
 
-                            EscenariosFiltrados.Add(nuevaFila);
+                            DateTime.TryParse(datePicker.Text, out selectedDateTime);
+                            var edicion = ObtenerEdicionSeleccionada();
+                            DateTime inicio = edicion.FechaInicio;
+                            DateTime fin = edicion.FechaFin;
 
-                            // Guardar en el diccionario
-                            if (datosGuardados.ContainsKey(clave))
+                            if (selectedDateTime < inicio || selectedDateTime > fin)
                             {
-                                datosGuardados[clave].Add(nuevaFila);
+                                datePicker.ToolTip = createToolTip("⚠ El día debe de estar entre el inicio y el fin de la edición", datePicker);
                             }
                             else
                             {
-                                datosGuardados[clave] = new List<Escenario> { nuevaFila };
+                                EscenariosFiltrados.Add(nuevaFila);
+
+                                // Guardar en el diccionario
+                                if (datosGuardados.ContainsKey(clave))
+                                {
+                                    datosGuardados[clave].Add(nuevaFila);
+                                }
+                                else
+                                {
+                                    datosGuardados[clave] = new List<Escenario> { nuevaFila };
+                                }
+
+                                MessageBox.Show($"Nueva fila añadida: {nombreGrupo} en {nombreEscenario} el {nuevaFila.Dia} a las {nuevaFila.Hora}");
                             }
 
-                            MessageBox.Show($"Nueva fila añadida: {nombreGrupo} en {nombreEscenario} el {nuevaFila.Dia} a las {nuevaFila.Hora}");
                         }
                     }
                     else
@@ -2253,9 +2477,17 @@ namespace EMA
             }
         }
 
+        private void dgEscenarios_PreviewMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            e.Handled = true; // Cancelar el evento de clic
+        }
+
         private void LimpiarEscenario()
         {
-
+            txtBoxNombreEsc.Text = string.Empty;
+            txtBoxAforoEsc.Text = string.Empty;
+            txtBoxUbicaciónEsc.Text = string.Empty;
+            EscenariosFiltrados.Clear();
         }
 
         private void btnMyMaps_Click(object sender, RoutedEventArgs e)

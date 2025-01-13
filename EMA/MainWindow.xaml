@@ -1029,7 +1029,7 @@
 
                         <!-- DataGrid de Artistas/Grupos -->
                         <DataGrid x:Name="dgEscenarios" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
-                      AutoGenerateColumns="False" Margin="5" HorizontalAlignment="Stretch" ItemsSource="{Binding}">
+                      AutoGenerateColumns="False" Margin="5" HorizontalAlignment="Stretch" SelectionMode="Single" ItemsSource="{Binding}" PreviewMouseDown="dgEscenarios_PreviewMouseDown">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Día" Binding="{Binding Dia , StringFormat=dd/MM/yyyy}" MinWidth="150" MaxWidth="150"/>
                                 <DataGridTextColumn Header="Hora" Binding="{Binding Hora}" MinWidth="130" MaxWidth="150"/>

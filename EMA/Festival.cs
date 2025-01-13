@@ -68,10 +68,10 @@ namespace EMA
     public class Escenario
     {
         public string Nombre { get; set; }
-        public string Aforo { get; set; }
+        public int Aforo { get; set; }
         public string Ubicacion { get; set; }
         public string Grupo { get; set; }
-        public string Dia { get; set; }
+        public DateTime Dia { get; set; }
         public string Hora { get; set; }
     }
 
