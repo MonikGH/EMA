@@ -2492,71 +2492,98 @@ namespace EMA
 
         private void OnShowDateTime(object sender, RoutedEventArgs e) // Asignación de fecha y hora para un artista DENTRO DE un escenario.
         {
-            if (datePicker.SelectedDate.HasValue && timePicker.SelectedItem is ComboBoxItem selectedTime)
+            if (ControlErrorDateTime())
             {
-                string timeString = selectedTime.Content.ToString();
-                DateTime selectedDateTime = DateTime.Parse($"{datePicker.SelectedDate.Value.ToShortDateString()} {timeString}");
-
-                if (lstBoxArtistas.SelectedItem != null)
+                if (datePicker.SelectedDate.HasValue && timePicker.SelectedItem is ComboBoxItem selectedTime)
                 {
-                    if (lstBoxEscenarios.SelectedItem != null)
+                    string timeString = selectedTime.Content.ToString();
+                    DateTime selectedDateTime = DateTime.Parse($"{datePicker.SelectedDate.Value.ToShortDateString()} {timeString}");
+
+                    if (cmBoxEscArtistas.SelectedItem != null)
                     {
-                        string nombreGrupo = lstBoxArtistas.SelectedItem.ToString();
-                        string nombreEscenario = lstBoxEscenarios.SelectedItem.ToString();
-                        var edicionSeleccionada = ObtenerEdicionSeleccionada();
-                        if (edicionSeleccionada != null)
+                        if (lstBoxEscenarios.SelectedItem != null)
                         {
-                            string clave = $"{edicionSeleccionada.Anio}_{nombreEscenario}";
-
-                            var nuevaFila = new Escenario
+                            string nombreGrupo = cmBoxEscArtistas.SelectedItem.ToString();
+                            string nombreEscenario = lstBoxEscenarios.SelectedItem.ToString();
+                            var edicionSeleccionada = ObtenerEdicionSeleccionada();
+                            if (edicionSeleccionada != null)
                             {
-                                Grupo = nombreGrupo,
+                                string clave = $"{edicionSeleccionada.Anio}_{nombreEscenario}";
 
-                                Dia = selectedDateTime,
-                                Hora = selectedDateTime.ToString("HH:mm"),
-                                Nombre = nombreEscenario
-                            };
-
-                            DateTime.TryParse(datePicker.Text, out selectedDateTime);
-                            var edicion = ObtenerEdicionSeleccionada();
-                            DateTime inicio = edicion.FechaInicio;
-                            DateTime fin = edicion.FechaFin;
-
-                            if (selectedDateTime < inicio || selectedDateTime > fin)
-                            {
-                                datePicker.ToolTip = createToolTip("⚠ El día debe de estar entre el inicio y el fin de la edición", datePicker);
-                            }
-                            else
-                            {
-                                EscenariosFiltrados.Add(nuevaFila);
-
-                                // Guardar en el diccionario
-                                if (datosGuardados.ContainsKey(clave))
+                                var nuevaFila = new Escenario
                                 {
-                                    datosGuardados[clave].Add(nuevaFila);
+                                    Grupo = nombreGrupo,
+
+                                    Dia = selectedDateTime,
+                                    Hora = selectedDateTime.ToString("HH:mm"),
+                                    Nombre = nombreEscenario
+                                };
+
+                                DateTime.TryParse(datePicker.Text, out selectedDateTime);
+                                var edicion = ObtenerEdicionSeleccionada();
+                                DateTime inicio = edicion.FechaInicio;
+                                DateTime fin = edicion.FechaFin;
+
+                                if (selectedDateTime < inicio || selectedDateTime > fin)
+                                {
+                                    datePicker.ToolTip = createToolTip("⚠ El día debe de estar entre el inicio y el fin de la edición", datePicker);
                                 }
                                 else
                                 {
-                                    datosGuardados[clave] = new List<Escenario> { nuevaFila };
+                                    EscenariosFiltrados.Add(nuevaFila);
+
+                                    // Guardar en el diccionario
+                                    if (datosGuardados.ContainsKey(clave))
+                                    {
+                                        datosGuardados[clave].Add(nuevaFila);
+                                    }
+                                    else
+                                    {
+                                        datosGuardados[clave] = new List<Escenario> { nuevaFila };
+                                    }
+
+                                    MessageBox.Show($"Nueva fila añadida: {nombreGrupo} en {nombreEscenario} el {nuevaFila.Dia} a las {nuevaFila.Hora}");
                                 }
 
-                                MessageBox.Show($"Nueva fila añadida: {nombreGrupo} en {nombreEscenario} el {nuevaFila.Dia} a las {nuevaFila.Hora}");
                             }
-
+                        }
+                        else
+                        {
+                            MessageBox.Show("Selecciona un escenario en la pestaña de escenarios para confirmar la fecha.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
                         }
                     }
                     else
                     {
-                        MessageBox.Show("Selecciona un escenario en la pestaña de escenarios para confirmar la fecha.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        MessageBox.Show("Selecciona un artista en la pestaña de artistas para confirmar la fecha y hora en que actuará.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
                     }
                 }
-                else
-                {
-                    MessageBox.Show("Selecciona un artista en la pestaña de artistas para confirmar la fecha y hora en que actuará.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
-                }
             }
+            
         }
 
+        private bool ControlErrorDateTime()
+        {
+            bool sinErrores = true;
+
+            if (string.IsNullOrWhiteSpace(datePicker.Text))
+            {
+                sinErrores = false;
+                datePicker.ToolTip = createToolTip("⚠ Indica una fecha", datePicker);
+            }
+            if (cmBoxEscArtistas.SelectedItem == null)
+            {
+                sinErrores = false;
+                cmBoxEscArtistas.ToolTip = createToolTip("⚠ Selecciona un grupo", cmBoxEscArtistas);
+            }
+            if (timePicker.SelectedItem == null)
+            {
+                sinErrores = false;
+                timePicker.ToolTip = createToolTip("⚠ Indica una hora", timePicker);
+            }
+
+            return sinErrores;
+
+        }
         private void dgEscenarios_PreviewMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             // Obtener el origen del clic
