@@ -1916,12 +1916,6 @@ namespace EMA
 
             ComprobarCambiosRRSSFestival(festival);
 
-            if (!nuevaFechaInicio.HasValue || !nuevaFechaFin.HasValue || nuevoEstado == null)
-            {
-                MessageBox.Show("Completa todos los campos de la edición antes de modificar.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
             festival.Ediciones.FirstOrDefault(f => f.Anio == EdicionLstB.SelectedItem.ToString()).VideoPromocional = videoPromocional;
             // Modificar la edición seleccionada
             edicion.FechaInicio = nuevaFechaInicio.Value;
@@ -2367,7 +2361,15 @@ namespace EMA
                     txtBoxNombreReal.Text = string.Empty;
                     if (grupoSeleccionado.Web != null)
                     {
-                        hlWeb.NavigateUri = new Uri(grupoSeleccionado.Web);
+                        try
+                        {
+                            hlWeb.NavigateUri = new Uri(grupoSeleccionado.Web);
+                        }
+                        catch
+                        {
+                            hlWeb.NavigateUri = null;
+                        }
+                        
                     }
                     txtBoxModWeb.Text = "Introduce una web y pulsa el botón a la derecha para modificarla";
                     edicionSeleccionada.Escenarios.RemoveAll(es => string.IsNullOrWhiteSpace(es.Nombre));
