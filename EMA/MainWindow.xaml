@@ -984,12 +984,10 @@
                     <Grid Grid.Row="1" Margin="5">
                         <!-- Definición de columnas -->
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="279*"/>
+                            <ColumnDefinition Width="159*"/>
                             <!-- Lista de Escenarios -->
-                            <ColumnDefinition Width="457*"/>
+                            <ColumnDefinition Width="398*"/>
                             <!-- Detalles Escenario y DatePicker -->
-                            <ColumnDefinition Width="378*"/>
-                            <!-- DatePicker -->
                         </Grid.ColumnDefinitions>
                         <!-- Definición de filas -->
                         <Grid.RowDefinitions>
@@ -1032,59 +1030,8 @@
                             </Grid>
                         </GroupBox>
 
-                        <GroupBox Header="Asignación Día y Hora" Grid.Row="0" Grid.Column="2" Margin="10,5,10,15" BorderBrush="Black" BorderThickness="2">
-                            <Grid>
-                                <!-- Definir las filas del Grid -->
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="*" />
-                                    <!-- Fila superior que ocupa todo el espacio posible -->
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <!-- Fila inferior ajustada a su contenido -->
-                                </Grid.RowDefinitions>
-
-                                <!-- Definir las columnas del Grid -->
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <!-- Primera columna -->
-                                    <ColumnDefinition Width="*" />
-                                    <!-- Segunda columna, solo aplicable a la segunda fila -->
-                                </Grid.ColumnDefinitions>
-                                <DatePicker x:Name="datePicker" Grid.Row="0" Grid.ColumnSpan="2"/>
-                                <Label Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">Hora</Label>
-                                <Label Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">Grupos</Label>
-                                <ComboBox x:Name="timePicker" Margin="5" Grid.Row="2">
-                                    <ComboBoxItem Content="15:00"/>
-                                    <ComboBoxItem Content="16:00"/>
-                                    <ComboBoxItem Content="17:00"/>
-                                    <ComboBoxItem Content="18:00"/>
-                                    <ComboBoxItem Content="19:00"/>
-                                    <ComboBoxItem Content="20:00"/>
-                                    <ComboBoxItem Content="21:00"/>
-                                    <ComboBoxItem Content="22:00"/>
-                                    <ComboBoxItem Content="23:00"/>
-                                    <ComboBoxItem Content="00:00"/>
-                                    <ComboBoxItem Content="01:00"/>
-                                    <ComboBoxItem Content="02:00"/>
-                                    <ComboBoxItem Content="03:00"/>
-
-                                </ComboBox>
-                                <ComboBox x:Name="cmBoxEscArtistas" Grid.Row="2" Grid.Column="1" Margin=" 5">
-
-                                </ComboBox>
-                                <Button Content="Confirmar Fecha, Hora y Artista" Margin="5" Grid.Row="3" Click="OnShowDateTime" Grid.ColumnSpan="2">
-                                    <Button.Effect>
-                                        <DropShadowEffect/>
-                                    </Button.Effect>
-                                </Button>
-
-                            </Grid>
-                        </GroupBox>
-
-
                         <!-- DataGrid de Artistas/Grupos -->
-                        <DataGrid x:Name="dgEscenarios" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                        <DataGrid x:Name="dgEscenarios" Grid.Row="1" Grid.Column="1"
                       AutoGenerateColumns="False" Margin="5,5,5,5" SelectionMode="Single" ItemsSource="{Binding}" PreviewMouseDown="dgEscenarios_PreviewMouseDown">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Día" Binding="{Binding Dia , StringFormat=dd/MM/yyyy}" MinWidth="150" MaxWidth="150"/>
@@ -1094,7 +1041,7 @@
                         </DataGrid>
 
                         <!-- Puntos de Interés -->
-                        <GroupBox Header="Puntos de Interés en el recinto" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
+                        <GroupBox Header="Puntos de Interés en el recinto" Grid.Row="2" Grid.Column="1"
                       BorderBrush="Black" BorderThickness="2" Margin="5,5,5,5">
                             <Grid>
                                 <Grid.RowDefinitions>

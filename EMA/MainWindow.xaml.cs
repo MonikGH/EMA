@@ -792,7 +792,6 @@ namespace EMA
                         // Asignar los nombres de los artistas al ListBox
                         lstBoxArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).OrderBy(nombre => nombre).ToList();// Ordena alfabéticamente.ToList();
                         cmBoxEscenario.ItemsSource = edicionSeleccionada.Escenarios.Where(esc => !string.IsNullOrEmpty(esc.Nombre)).Select(es => es.Nombre).ToList();
-                        cmBoxEscArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).OrderBy(nombre => nombre).ToList();
                     }
                     else
                     {
@@ -1176,7 +1175,6 @@ namespace EMA
                     edicion.Grupos.Remove(artista);
                     lstBoxArtistas.ItemsSource = null;
                     lstBoxArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).OrderBy(nombre => nombre).ToList();
-                    cmBoxEscArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).OrderBy(nombre => nombre).ToList();
                     LimpiarArtista();
 
                     MessageBox.Show("Artista eliminado correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -1746,7 +1744,6 @@ namespace EMA
                         var festival = festivales.FirstOrDefault(f => f.Nombre.Equals(FestivalLstB.SelectedItem.ToString()));
                         var edicionSeleccionada = festival.Ediciones.FirstOrDefault(ed => ed.Anio.Equals(EdicionLstB.SelectedItem.ToString()));
                         lstBoxArtistas.ItemsSource =edicionSeleccionada.Grupos.Select(g => g.Nombre).ToList();
-                        cmBoxEscArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(g => g.Nombre).ToList();
                         if (webOficialChanged)
                         {
                             webOficialChanged = false;
@@ -2490,100 +2487,6 @@ namespace EMA
             }
         }
 
-        private void OnShowDateTime(object sender, RoutedEventArgs e) // Asignación de fecha y hora para un artista DENTRO DE un escenario.
-        {
-            if (ControlErrorDateTime())
-            {
-                if (datePicker.SelectedDate.HasValue && timePicker.SelectedItem is ComboBoxItem selectedTime)
-                {
-                    string timeString = selectedTime.Content.ToString();
-                    DateTime selectedDateTime = DateTime.Parse($"{datePicker.SelectedDate.Value.ToShortDateString()} {timeString}");
-
-                    if (cmBoxEscArtistas.SelectedItem != null)
-                    {
-                        if (lstBoxEscenarios.SelectedItem != null)
-                        {
-                            string nombreGrupo = cmBoxEscArtistas.SelectedItem.ToString();
-                            string nombreEscenario = lstBoxEscenarios.SelectedItem.ToString();
-                            var edicionSeleccionada = ObtenerEdicionSeleccionada();
-                            if (edicionSeleccionada != null)
-                            {
-                                string clave = $"{edicionSeleccionada.Anio}_{nombreEscenario}";
-
-                                var nuevaFila = new Escenario
-                                {
-                                    Grupo = nombreGrupo,
-
-                                    Dia = selectedDateTime,
-                                    Hora = selectedDateTime.ToString("HH:mm"),
-                                    Nombre = nombreEscenario
-                                };
-
-                                DateTime.TryParse(datePicker.Text, out selectedDateTime);
-                                var edicion = ObtenerEdicionSeleccionada();
-                                DateTime inicio = edicion.FechaInicio;
-                                DateTime fin = edicion.FechaFin;
-
-                                if (selectedDateTime < inicio || selectedDateTime > fin)
-                                {
-                                    datePicker.ToolTip = createToolTip("⚠ El día debe de estar entre el inicio y el fin de la edición", datePicker);
-                                }
-                                else
-                                {
-                                    EscenariosFiltrados.Add(nuevaFila);
-
-                                    // Guardar en el diccionario
-                                    if (datosGuardados.ContainsKey(clave))
-                                    {
-                                        datosGuardados[clave].Add(nuevaFila);
-                                    }
-                                    else
-                                    {
-                                        datosGuardados[clave] = new List<Escenario> { nuevaFila };
-                                    }
-
-                                    MessageBox.Show($"Nueva fila añadida: {nombreGrupo} en {nombreEscenario} el {nuevaFila.Dia} a las {nuevaFila.Hora}");
-                                }
-
-                            }
-                        }
-                        else
-                        {
-                            MessageBox.Show("Selecciona un escenario en la pestaña de escenarios para confirmar la fecha.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
-                        }
-                    }
-                    else
-                    {
-                        MessageBox.Show("Selecciona un artista en la pestaña de artistas para confirmar la fecha y hora en que actuará.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    }
-                }
-            }
-            
-        }
-
-        private bool ControlErrorDateTime()
-        {
-            bool sinErrores = true;
-
-            if (string.IsNullOrWhiteSpace(datePicker.Text))
-            {
-                sinErrores = false;
-                datePicker.ToolTip = createToolTip("⚠ Indica una fecha", datePicker);
-            }
-            if (cmBoxEscArtistas.SelectedItem == null)
-            {
-                sinErrores = false;
-                cmBoxEscArtistas.ToolTip = createToolTip("⚠ Selecciona un grupo", cmBoxEscArtistas);
-            }
-            if (timePicker.SelectedItem == null)
-            {
-                sinErrores = false;
-                timePicker.ToolTip = createToolTip("⚠ Indica una hora", timePicker);
-            }
-
-            return sinErrores;
-
-        }
         private void dgEscenarios_PreviewMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             // Obtener el origen del clic
