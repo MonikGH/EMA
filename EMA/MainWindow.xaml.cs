@@ -22,6 +22,7 @@ using System.Xml.XPath;
 using System.Security.Policy;
 using System.Linq.Expressions;
 using System.Windows.Controls.Primitives;
+using System.Windows.Threading;
 
 namespace EMA
 {
@@ -36,6 +37,8 @@ namespace EMA
         private string simboloMoneda = "€"; 
         private Edicion edicionSeleccionada;
         private int estado = 0;
+        private bool _isMouseOverPopup = false; // Bandera para saber si el ratón está sobre el Popup
+        private DispatcherTimer _closePopupTimer; // Temporizador para evitar cierres rápidos
 
         // Links a las redes sociales
         string ytFestival = "";
@@ -135,6 +138,14 @@ namespace EMA
             ImageScrollViewerEsc.PreviewMouseUp += ImageScrollViewer_MouseUp;
 
             this.PreviewMouseDown += Window_PreviewMouseDown;
+
+
+            // Configuración del temporizador
+            _closePopupTimer = new DispatcherTimer
+            {
+                Interval = TimeSpan.FromMilliseconds(4000) // Retraso antes de cerrar el Popup
+            };
+            _closePopupTimer.Tick += ClosePopupTimer_Tick;
         }
 
         private void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e)
@@ -1806,25 +1817,23 @@ namespace EMA
 
 
                     // Validar que el aforo sea numérico
-                    if (!tieneNumeros(txtBoxAforoEsc.Text))
+                    if (ControlErroresEscenario())
                     {
-                        txtBoxAforoEsc.ToolTip = createToolTip("⚠ El aforo debe ser un valor numérico.", txtBoxAforoEsc);
-                        return; // Detener la ejecución si el aforo no es válido
+                        // Modificar el escenario
+                        escenari.Aforo = int.Parse(txtBoxAforoEsc.Text);
+                        escenari.Ubicacion = txtBoxUbicaciónEsc.Text;
+
+                        // Actualizar la lista de escenarios en la interfaz
+                        lstBoxEscenarios.ItemsSource = null;
+                        var edicionSeleccionada = festivalSeleccionado.Ediciones.FirstOrDefault(ed => ed.Anio.Equals(EdicionLstB.SelectedItem.ToString()));
+                        lstBoxEscenarios.ItemsSource = edicionSeleccionada.Escenarios
+                            .Where(esc => !string.IsNullOrEmpty(esc.Nombre))
+                            .Select(esc => esc.Nombre)
+                            .ToList();
+
+                        MessageBox.Show("Información del escenario modificada correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
 
-                    // Modificar el escenario
-                    escenari.Aforo = int.Parse(txtBoxAforoEsc.Text);
-                    escenari.Ubicacion = txtBoxUbicaciónEsc.Text;
-
-                    // Actualizar la lista de escenarios en la interfaz
-                    lstBoxEscenarios.ItemsSource = null;
-                    var edicionSeleccionada = festivalSeleccionado.Ediciones.FirstOrDefault(ed => ed.Anio.Equals(EdicionLstB.SelectedItem.ToString()));
-                    lstBoxEscenarios.ItemsSource = edicionSeleccionada.Escenarios
-                        .Where(esc => !string.IsNullOrEmpty(esc.Nombre))
-                        .Select(esc => esc.Nombre)
-                        .ToList();
-
-                    MessageBox.Show("Información del escenario modificada correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
@@ -1837,7 +1846,7 @@ namespace EMA
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al modificar: (Aforo debe ser un dato númerico)", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error al modificar: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -1942,6 +1951,84 @@ namespace EMA
                 .ToList();
 
         }
+
+        private void ClosePopupTimer_Tick(object sender, EventArgs e)
+        {
+            _closePopupTimer.Stop();
+            if (!_isMouseOverPopup)
+            {
+                CloseAllPopups();
+            }
+        }
+
+        private void Image_MouseEnter(object sender, MouseEventArgs e)
+        {
+            // Encuentra el Popup asociado con la imagen y lo abre
+            var image = sender as Image;
+            if (image != null)
+            {
+                var parentGrid = VisualTreeHelper.GetParent(image) as Grid;
+                if (parentGrid != null)
+                {
+                    var popup = parentGrid.Children.OfType<Popup>().FirstOrDefault();
+                    if (popup != null)
+                    {
+                        popup.IsOpen = true;
+                    }
+                }
+            }
+        }
+
+        private void Image_MouseLeave(object sender, MouseEventArgs e)
+        {
+            // Inicia el temporizador para cerrar el Popup si el ratón no está sobre él
+            _closePopupTimer.Start();
+        }
+
+        private void Popup_MouseEnter(object sender, MouseEventArgs e)
+        {
+            // Marca que el ratón está sobre el Popup y detiene el temporizador
+            _isMouseOverPopup = true;
+            _closePopupTimer.Stop();
+        }
+
+        private void Popup_MouseLeave(object sender, MouseEventArgs e)
+        {
+            // Marca que el ratón ha salido del Popup y activa el temporizador para cerrarlo
+            _isMouseOverPopup = false;
+            _closePopupTimer.Start();
+        }
+
+        private void CloseAllPopups()
+        {
+            // Cierra todos los popups abiertos
+            foreach (var popup in FindVisualChildren<Popup>(this))
+            {
+                popup.IsOpen = false;
+            }
+        }
+
+        // Método auxiliar para encontrar todos los Popups en el árbol visual
+        public static IEnumerable<T> FindVisualChildren<T>(DependencyObject depObj) where T : DependencyObject
+        {
+            if (depObj != null)
+            {
+                for (int i = 0; i < VisualTreeHelper.GetChildrenCount(depObj); i++)
+                {
+                    DependencyObject child = VisualTreeHelper.GetChild(depObj, i);
+                    if (child != null && child is T t)
+                    {
+                        yield return t;
+                    }
+
+                    foreach (T childOfChild in FindVisualChildren<T>(child))
+                    {
+                        yield return childOfChild;
+                    }
+                }
+            }
+        }
+
 
         // Evento: Se inicia el arrastre del carrusel de imágenes
         private void ImageScrollViewer_MouseDown(object sender, MouseButtonEventArgs e)
@@ -2477,7 +2564,28 @@ namespace EMA
 
         private void btnMyMaps_Click(object sender, RoutedEventArgs e)
         {
+            if (FestivalLstB.SelectedItem == null)
+            {
+                MessageBox.Show("Selecciona un festival primero", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
 
+            string nombreFestival = FestivalLstB.SelectedItem.ToString();
+
+            switch (nombreFestival)
+            {
+                case "Zodiak Festival":
+                    OpenUrl("https://www.google.com/maps/d/edit?mid=1oEqLAxB7PM3iUurUZ_ERXZC31Ar7FAA&usp=sharing");
+                    break;
+
+                case "Boombastic Festival":
+                    OpenUrl("https://www.google.com/maps/d/edit?mid=1yA9Pu0eZwtaTZgroz0uMdN6It5PrK7w&usp=sharing");
+                    break;
+
+                default:
+                    MessageBox.Show($"No se encontró un enlace para el festival seleccionado: {nombreFestival}", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    break;
+            }
         }
 
         private void btnMapaPlanoPInteres_Click(object sender, RoutedEventArgs e)

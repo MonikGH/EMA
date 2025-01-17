@@ -368,10 +368,10 @@
 
                             <!-- ScrollViewer para el carrusel -->
                             <ScrollViewer x:Name="ImageScrollViewerGal" Width="280" Height="90" VerticalAlignment="Center" HorizontalAlignment="Center"
-                                HorizontalScrollBarVisibility="Hidden"
-                                VerticalScrollBarVisibility="Disabled"
-                                PanningMode="HorizontalOnly"
-                                Background="#F9F8F8">
+                                  HorizontalScrollBarVisibility="Hidden"
+                                  VerticalScrollBarVisibility="Disabled"
+                                  PanningMode="HorizontalOnly"
+                                  Background="#F9F8F8">
                                 <!-- ItemsControl que contiene las imágenes -->
                                 <ItemsControl x:Name="ImageCarouselGal">
                                     <ItemsControl.ItemsPanel>
@@ -382,12 +382,28 @@
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
                                             <!-- Plantilla para cada imagen -->
-                                            <Image Source="{Binding}" Width="280" Height="90"/>
+                                            <Grid>
+                                                <!-- Imagen normal -->
+                                                <Image Source="{Binding}" Width="280" Height="90"
+                                                   MouseEnter="Image_MouseEnter"
+                                                   MouseLeave="Image_MouseLeave"/>
+
+                                                <!-- Popup para la imagen ampliada -->
+                                                <Popup x:Name="PopupImage" Placement="MousePoint" AllowsTransparency="True" StaysOpen="False" PopupAnimation="Fade">
+                                                    <Border BorderBrush="Black" BorderThickness="4" CornerRadius="10" Background="Transparent" MaxWidth="600" MaxHeight="600"> <!-- Tamaño fijo sin bordes -->
+                                                        <Border.Effect>
+                                                            <DropShadowEffect BlurRadius="15" ShadowDepth="5" Color="Gray"/>
+                                                        </Border.Effect>
+                                                        <Grid MouseEnter="Popup_MouseEnter" MouseLeave="Popup_MouseLeave">
+                                                            <Image Source="{Binding}" Stretch="Uniform" /> <!-- Ajustar la imagen -->
+                                                        </Grid>
+                                                    </Border>
+                                                </Popup>
+                                            </Grid>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
                             </ScrollViewer>
-
 
                             <Button x:Name="btnCargarImagenCartel" Grid.Column="2" Width="40" Height="40" HorizontalAlignment="Right"
                                     VerticalAlignment="Bottom" BorderBrush="{x:Null}" Click="btnCargarImagenCartel_Click" ToolTip="Cargar Imagen">
@@ -1093,10 +1109,10 @@
 
                                 <!-- ScrollViewer para el carrusel -->
                                 <ScrollViewer Grid.Column="1"  x:Name="ImageScrollViewerEsc" Width="260" Height="110" Margin="58,11,22,11"
-                                    HorizontalScrollBarVisibility="Hidden"
-                                    VerticalScrollBarVisibility="Disabled"
-                                    PanningMode="HorizontalOnly"
-                                    Background="#F9F8F8">
+                                  HorizontalScrollBarVisibility="Hidden"
+                                  VerticalScrollBarVisibility="Disabled"
+                                  PanningMode="HorizontalOnly"
+                                  Background="#F9F8F8">
                                     <!-- ItemsControl que contiene las imágenes -->
                                     <ItemsControl x:Name="ImageCarouselEsc">
                                         <ItemsControl.ItemsPanel>
@@ -1107,15 +1123,34 @@
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <!-- Plantilla para cada imagen -->
-                                                <Image Source="{Binding}" Width="260" Height="110"/>
+                                                <Grid>
+                                                    <!-- Imagen normal -->
+                                                    <Image Source="{Binding}" Width="260" Height="110"
+                                                   MouseEnter="Image_MouseEnter"
+                                                   MouseLeave="Image_MouseLeave"/>
+
+                                                    <!-- Popup para la imagen ampliada -->
+                                                    <Popup x:Name="PopupImage" Placement="MousePoint" AllowsTransparency="True" StaysOpen="False" PopupAnimation="Fade">
+                                                        <Border BorderBrush="Black" BorderThickness="4" CornerRadius="10" Background="Transparent" MaxWidth="600" MaxHeight="600">
+                                                            <!-- Tamaño fijo sin bordes -->
+                                                            <Border.Effect>
+                                                                <DropShadowEffect BlurRadius="15" ShadowDepth="5" Color="Gray"/>
+                                                            </Border.Effect>
+                                                            <Grid MouseEnter="Popup_MouseEnter" MouseLeave="Popup_MouseLeave">
+                                                                <Image Source="{Binding}" Stretch="Uniform" />
+                                                                <!-- Ajustar la imagen -->
+                                                            </Grid>
+                                                        </Border>
+                                                    </Popup>
+                                                </Grid>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
                                 </ScrollViewer>
 
                                 <Button x:Name="btnCargarImagenPInteres" Grid.Column="2" HorizontalAlignment="Right"
-                Width="40" Height="40" VerticalAlignment="Bottom" BorderBrush="{x:Null}"
-                Margin="10" Click="btnCargarImagenPInteres_Click">
+                                Width="40" Height="40" VerticalAlignment="Bottom" BorderBrush="{x:Null}"
+                                Margin="10" Click="btnCargarImagenPInteres_Click">
                                     <Button.Effect>
                                         <DropShadowEffect/>
                                     </Button.Effect>
