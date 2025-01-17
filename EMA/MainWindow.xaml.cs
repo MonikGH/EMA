@@ -1059,6 +1059,13 @@ namespace EMA
         {
             bool sinErrores = true;
 
+
+            if (ContieneSoloNumeros(txtBoxAforoEsc.Text))
+            {
+                sinErrores = false;
+                txtBoxAforoEsc.ToolTip = createToolTip("⚠ El aforo son la cantidad de personas que admite dicho escenario.", txtBoxAforoEsc);
+            }
+
             if (!tieneNumeros(txtBoxAforoEsc.Text))
             {
                 sinErrores = false;
@@ -1798,7 +1805,7 @@ namespace EMA
                     string anioEdicion = EdicionLstB.SelectedItem.ToString();
                     var edicion = festivalSeleccionado.Ediciones.FirstOrDefault(e => e.Anio == anioEdicion);
 
-                    // COmprobar si la edición es null
+                    // Comprobar si la edición es null
                     if (edicion == null)
                     {
                         MessageBox.Show("La edición seleccionada no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -1825,6 +1832,7 @@ namespace EMA
 
                         // Actualizar la lista de escenarios en la interfaz
                         lstBoxEscenarios.ItemsSource = null;
+                        var festival = festivales.FirstOrDefault(f => f.Nombre.Equals(FestivalLstB.SelectedItem.ToString()));
                         var edicionSeleccionada = festivalSeleccionado.Ediciones.FirstOrDefault(ed => ed.Anio.Equals(EdicionLstB.SelectedItem.ToString()));
                         lstBoxEscenarios.ItemsSource = edicionSeleccionada.Escenarios
                             .Where(esc => !string.IsNullOrEmpty(esc.Nombre))
