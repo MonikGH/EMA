@@ -712,7 +712,9 @@ namespace EMA
 
         private void FestivalLstB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            LimpiarFestival();
             LimpiarTodosLosCampos();
+            LimpiarEscenario();
             if (FestivalLstB.SelectedItem != null)
             {
                 string nombreFestival = FestivalLstB.SelectedItem.ToString();
@@ -727,7 +729,7 @@ namespace EMA
         }
         private void EdicionLstB_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            LimpiarTodosLosCampos();
+            LimpiarFestival();
             if (FestivalLstB.SelectedItem != null && EdicionLstB.SelectedItem != null)
             {
                 string nombreFestival = FestivalLstB.SelectedItem.ToString();
@@ -753,12 +755,7 @@ namespace EMA
                     {
                         hlVideo.NavigateUri = new Uri(edicionSeleccionada.VideoPromocional);
                     }
-                    else
-                    {
-                        // Maneja el caso en el que VideoPromocional es null o vacío
-                        // Por ejemplo, podrías asignar un valor por defecto o mostrar un mensaje de error
-                        MessageBox.Show("El video promocional no está disponible.");
-                    }
+
                     txtBoxModRRSS.Text = "Pulse una red social para modificar el link";
                     txtBoxModVideo.Text = "Introduzca una url y pulse el botón a la derecha para modificar";
                     txtBoxModRRSSGrupos.Text = "Pulse una red social para modificar el link";
@@ -1262,14 +1259,14 @@ namespace EMA
                 // Validar entrada del usuario
                 if (!ValidarEntradaFestival())
                 {
-                    MessageBox.Show("Por favor, completa todos los campos antes de insertar.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    txtNombre.ToolTip = createToolTip("⚠ Este campo es obligatorio", txtNombre);
                     return;
                 }
 
                 string festivalNombre = txtNombre.Text;
                 string anioEdicion = dpFechaInicio.SelectedDate?.Year.ToString();
-
-                if (FestivalYaExiste(festivalNombre))
+                
+                if (FestivalYaExiste(festivalNombre) && anioEdicion != null)
                 {
                     // Añadir nueva edición si el festival ya existe
                     AgregarEdicionAFestival(festivalNombre, anioEdicion);
@@ -1406,10 +1403,7 @@ namespace EMA
 
         private bool ValidarEntradaFestival()
         {
-            return !string.IsNullOrEmpty(txtNombre.Text) &&
-                   dpFechaInicio.SelectedDate.HasValue &&
-                   dpFechaFin.SelectedDate.HasValue &&
-                   (rbPlaneado.IsChecked == true || rbPasado.IsChecked == true || rbCancelado.IsChecked == true);
+            return !string.IsNullOrEmpty(txtNombre.Text);
         }
 
         private bool ValidarEntradaArtista()
@@ -1467,17 +1461,19 @@ namespace EMA
 
         private void CrearNuevoFestival()
         {
-            var nuevoFestival = new Festival
+            MessageBox.Show(txtNombre.Text);
+            
+            Festival nuevoFestival = new Festival();
+
+            nuevoFestival.Nombre = string.IsNullOrWhiteSpace(txtNombre.Text) ? null : txtNombre.Text;
+            nuevoFestival.Ubicacion = string.IsNullOrWhiteSpace(txtUbicacion.Text) ? null : txtUbicacion.Text;
+            nuevoFestival.Ediciones = new List<Edicion>
             {
-                Nombre = txtNombre.Text,
-                Ubicacion = txtUbicacion.Text,
-                Ediciones = new List<Edicion>
-        {
-            CrearEdicionDesdeFormulario()
-        }
+                CrearEdicionDesdeFormulario()
             };
 
             festivales.Add(nuevoFestival);
+            MessageBox.Show(nuevoFestival.Nombre);
 
             // Actualizar ListBox de festivales
             FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
@@ -1533,18 +1529,38 @@ namespace EMA
             string estado = rbPlaneado.IsChecked == true ? "Planeado" :
                             rbPasado.IsChecked == true ? "Pasado" :
                             "Cancelado";
-
-            return new Edicion
+            Edicion edicion = new Edicion();
+            edicion.Anio = string.IsNullOrWhiteSpace(dpFechaInicio.SelectedDate?.Year.ToString()) ? null : dpFechaInicio.SelectedDate?.Year.ToString();
+            if (dpFechaInicio.SelectedDate.HasValue && DateTime.TryParse(dpFechaInicio.SelectedDate.Value.ToString(), out DateTime fechaInicio))
             {
-                Anio = dpFechaInicio.SelectedDate?.Year.ToString(),
-                FechaInicio = dpFechaInicio.SelectedDate.Value,
-                FechaFin = dpFechaFin.SelectedDate.Value,
-                Estado = estado,
-                PrecioVIP = decimal.TryParse(txtPrecioEntradaVIP.Text, out decimal vip) ? vip : 0,
-                PrecioNormal = decimal.TryParse(txtPrecioEntradaNormal.Text, out decimal normal) ? normal : 0,
-                VideoPromocional = null, // Inicializar sin video
-                Galeria = new List<string>() // Inicializar sin imágenes
-            };
+                edicion.FechaInicio = fechaInicio;
+            }
+
+            if (dpFechaFin.SelectedDate.HasValue && DateTime.TryParse(dpFechaFin.SelectedDate.Value.ToString(), out DateTime fechaFin))
+            {
+                edicion.FechaFin = fechaFin;
+            }
+
+            edicion.Estado = estado;
+            if (decimal.TryParse(txtPrecioEntradaVIP.Text, out decimal vip))
+            {
+                edicion.PrecioVIP = vip;
+            }
+            else
+            {
+                edicion.PrecioVIP = 0;
+            }
+            if (decimal.TryParse(txtPrecioEntradaNormal.Text, out decimal normal))
+            {
+                edicion.PrecioNormal = normal;
+            }
+            else
+            {
+                edicion.PrecioNormal = 0;
+            }
+            edicion.Galeria = new List<string>();
+
+            return edicion;
         }
 
         private void ModificarBtn_Click(object sender, RoutedEventArgs r)
@@ -2359,9 +2375,9 @@ namespace EMA
                         ImagesEsc.Clear(); // Limpia el carrusel si no hay imágenes
                     }
                 }
-                else
-                {
-                    LimpiarTodosLosCampos();
+            else
+            {
+                LimpiarTodosLosCampos();
             }
         }
 
@@ -2450,12 +2466,12 @@ namespace EMA
             }
         }
 
-
         private void LimpiarEscenario()
         {
             txtBoxNombreEsc.Text = string.Empty;
             txtBoxAforoEsc.Text = string.Empty;
             txtBoxUbicaciónEsc.Text = string.Empty;
+            lstBoxEscenarios.ItemsSource = null;
             EscenariosFiltrados.Clear();
         }
 
@@ -2755,6 +2771,22 @@ namespace EMA
         {
             About ventanaAbout = new About();
             ventanaAbout.Show();
+        }
+
+        private void LimpiarFestival()
+        {
+            txtNombre.Text = string.Empty;
+            dpFechaInicio.Text = string.Empty;
+            dpFechaFin.Text = string.Empty;
+            txtUbicacion.Text = string.Empty;
+            rbPlaneado.IsChecked = false;
+            rbNormal.IsChecked = false;
+            rbPasado.IsChecked = false;
+            rbAtrasado.IsChecked = false;
+            rbCancelado.IsChecked = false;
+            rbVIP.IsChecked = false;
+            txtPrecioEntradaNormal.Text = string.Empty;
+            txtPrecioEntradaVIP.Text = string.Empty;
         }
 
         private void LimpiarTodosLosCampos()
