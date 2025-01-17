@@ -21,7 +21,7 @@
 
 
         <!-- StackPanel con imágenes secundarias -->
-        <StackPanel Name="ImageStackPanel" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Height="110" MinWidth="150">
+        <StackPanel x:Name="ImageStackPanel" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Height="110" MinWidth="150">
             <Image Height="50" Width="50" Source="/ImagesPuntosInteres/ImagesPlano/icono_Baños.png" 
                    MouseMove="Image_MouseMove" Margin="5"/>
             <Image Height="50" Width="50" Source="/ImagesPuntosInteres/ImagesPlano/icono_CargaBatería.png" 

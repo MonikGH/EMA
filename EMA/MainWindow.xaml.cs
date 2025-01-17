@@ -34,7 +34,9 @@ namespace EMA
         private List<Festival> festivales;
         private List<ToolTip> toolTipActivos = new List<ToolTip>();
         private decimal tasaConversion = 1.0m; // Usa el sufijo 'm' para definir valores decimales.
-        private string simboloMoneda = "€"; 
+        private string simboloMoneda = "€";
+        private decimal tasaConversionC = 1.0m; // Usa el sufijo 'm' para definir valores decimales.
+        private string simboloMonedaC = "€";
         private Edicion edicionSeleccionada;
         private int estado = 0;
         private bool _isMouseOverPopup = false; // Bandera para saber si el ratón está sobre el Popup
@@ -262,7 +264,7 @@ namespace EMA
             }
 
             if (element is ComboBox moneyCombo &&
-                (moneyCombo.Name == "comboMoney"))
+                (moneyCombo.Name == "comboMoney"|| moneyCombo.Name == "comboMoneyC"))
             {
                 // Dejar habilitados estos botones específicos
                 moneyCombo.IsEnabled = true;
@@ -1721,8 +1723,8 @@ namespace EMA
                         grupo.Genero = txtBoxGenero.Text;
                         grupo.Biografia = txtBoxBiografia.Text;
                         grupo.Contacto = txtBoxContacto.Text;
-                        decimal cacheEnMonedaSeleccionada = decimal.Parse(txtBoxCache.Text.Replace(simboloMoneda, "").Trim());
-                        grupo.Cache = cacheEnMonedaSeleccionada / tasaConversion;
+                        decimal cacheEnMonedaSeleccionada = decimal.Parse(txtBoxCache.Text.Replace(simboloMonedaC, "").Trim());
+                        grupo.Cache = cacheEnMonedaSeleccionada / tasaConversionC;
                         grupo.Escenario = cmBoxEscenario.SelectedItem.ToString();
                         grupo.Dia = DateTime.Parse(dpDia.Text);
                         grupo.Hora = txtBoxHora.Text;
@@ -2316,7 +2318,7 @@ namespace EMA
                     txtBoxContacto.Text = grupoSeleccionado?.Contacto;
                     txtBoxCache.Text = grupoSeleccionado?.Cache.ToString();
                     // Convertir el cache al valor correspondiente
-                    txtBoxCache.Text = $"{(grupoSeleccionado.Cache * tasaConversion):F2} {simboloMoneda}";
+                    txtBoxCache.Text = $"{(grupoSeleccionado.Cache * tasaConversionC):F2} {simboloMonedaC}";
 
                     cmBoxEscenario.SelectedItem = grupoSeleccionado?.Escenario;
                     dpDia.Text = grupoSeleccionado.Dia.ToString();
@@ -2370,10 +2372,10 @@ namespace EMA
                 if (grupoSeleccionado != null)
                 {
                     // Convertir el valor de Cache al valor en la moneda seleccionada
-                    decimal cacheConvertido = grupoSeleccionado.Cache * tasaConversion;
+                    decimal cacheConvertido = grupoSeleccionado.Cache * tasaConversionC;
 
                     // Mostrar el valor convertido en el TextBox con el símbolo de moneda
-                    txtBoxCache.Text = $"{cacheConvertido:F2} {simboloMoneda}";
+                    txtBoxCache.Text = $"{cacheConvertido:F2} {simboloMonedaC}";
                 }
             }
         }
@@ -2779,6 +2781,64 @@ namespace EMA
                 case "£":
                     btnLibra_Click(sender, e);
                     break;
+            }
+        }
+
+        private void ComboBoxC_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectedCurrency = (sender as ComboBox)?.SelectedItem as string;
+            switch (selectedCurrency)
+            {
+                case "€":
+                    btnEurC_Click(sender, e);
+                    break;
+                case "$":
+                    btnDolarC_Click(sender, e);
+                    break;
+                case "£":
+                    btnLibraC_Click(sender, e);
+                    break;
+            }
+        }
+        private void btnEurC_Click(object sender, RoutedEventArgs e)
+        {
+            if (edicionSeleccionada != null)
+            {
+                tasaConversionC = 1.0m; // Los precios están ya en euros.
+                simboloMonedaC = "€";
+                ActualizarCache();
+            }
+            else
+            {
+                MessageBox.Show("No se ha seleccionado ninguna edición.", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void btnDolarC_Click(object sender, RoutedEventArgs e)
+        {
+            if (edicionSeleccionada != null)
+            {
+                tasaConversionC = 1.04m; // (ajusta según el tipo real).
+                simboloMonedaC = "$";
+                ActualizarCache();
+            }
+            else
+            {
+                MessageBox.Show("No se ha seleccionado ninguna edición.", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void btnLibraC_Click(object sender, RoutedEventArgs e)
+        {
+            if (edicionSeleccionada != null)
+            {
+                tasaConversionC = 0.83m; // (ajusta según el tipo real).
+                simboloMonedaC = "£";
+                ActualizarCache();
+            }
+            else
+            {
+                MessageBox.Show("No se ha seleccionado ninguna edición.", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 

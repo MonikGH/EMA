@@ -207,7 +207,6 @@
     <Resource Include="ImagesArtistas\Zetazen.jpg" />
     <Resource Include="ImagesArtistas\Waor.jpg" />
     <Resource Include="ImagesArtistas\Natos.jpg" />
-    <Resource Include="ImagesIconosUsuario\icono_About_Us.png" />
     <Resource Include="ImagesArtistas\MykeTowers.jpg" />
     <Resource Include="ImagesArtistas\BadBunny.jpg" />
     <Resource Include="ImagesArtistas\Duki.jpg" />
@@ -236,6 +235,7 @@
     <Resource Include="ImagesIconosUsuario\pen-to-square-solid.png" />
     <Resource Include="ImagesIconosUsuario\FotoPerfilAlberto.png" />
     <Resource Include="ImagesIconosUsuario\FotoPerfilElouan.png" />
+    <Resource Include="ImagesIconosUsuario\icono_About.png" />
     <Content Include="ImagesPatrocinadores\patrocinador2.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
