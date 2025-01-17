@@ -330,8 +330,12 @@
                             <Label Content="Fecha Fin:" FontSize="12" Margin="0,10,0,0" Grid.Row="3" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             <DatePicker x:Name="dpFechaFin" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center"/>
 
-                            <Label Content="Ubicación:" FontSize="12" Margin="0,10,0,0" Grid.Row="4" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            <TextBox x:Name="txtUbicacion" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center"/>
+                            <Label Content="Ubicación:" FontSize="12" Margin="0,10,0,0" 
+                                Grid.Row="4" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtUbicacion" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center"
+                                   AcceptsReturn="True" TextWrapping="Wrap" 
+                                    ScrollViewer.VerticalScrollBarVisibility="Auto" />
+
 
                             <Label Content="Estado:" FontSize="12" Margin="0,10,0,0" Grid.Row="5" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             <StackPanel Orientation="Horizontal" Grid.Row="5" Grid.Column="1" VerticalAlignment="Center" Margin="0,0,0,15">
