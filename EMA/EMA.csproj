@@ -235,8 +235,8 @@
     <Resource Include="ImagesIconosUsuario\pen-to-square-solid.png" />
     <Resource Include="ImagesIconosUsuario\FotoPerfilAlberto.png" />
     <Resource Include="ImagesIconosUsuario\FotoPerfilElouan.png" />
-    <Resource Include="ImagesIconosUsuario\icono_About.png" />
     <Resource Include="ImagesIconosUsuario\circle-info-solid.png" />
+    <Resource Include="ImagesIconosUsuario\icono_About_Us.png" />
     <Content Include="ImagesPatrocinadores\patrocinador2.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

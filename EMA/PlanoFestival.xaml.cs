@@ -210,5 +210,10 @@ namespace EMA
                 }
             }
         }
+
+        public void ToggleImageStackPanelEnable(bool activado)
+        {
+            ImageStackPanel.IsEnabled = activado;
+        }
     }
 }

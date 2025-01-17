@@ -2549,6 +2549,10 @@ namespace EMA
                     break;
             }
         }
+        public bool IsEscrituraPulsado()
+        {
+            return estado == 1;
+        }
 
         private void btnMapaPlanoPInteres_Click(object sender, RoutedEventArgs e)
         {
@@ -2564,6 +2568,8 @@ namespace EMA
                     // Creación y apertura de la ventana con el nombre del festival
                     PlanoFestival ventanaPlanoFestival = new PlanoFestival(nombreFestival);
                     ventanaPlanoFestival.Show();
+                    bool isEditMode = IsEscrituraPulsado();
+                    ventanaPlanoFestival.ToggleImageStackPanelEnable(isEditMode);
                 }
                 else
                 {

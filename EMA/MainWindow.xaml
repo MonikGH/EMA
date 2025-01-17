@@ -1415,7 +1415,7 @@
                     </Setter>
                     <Setter Property="Background">
                         <Setter.Value>
-                            <ImageBrush ImageSource="/ImagesIconosUsuario/icono_About.png" />
+                            <ImageBrush ImageSource="/ImagesIconosUsuario/icono_About_Us.png" />
                         </Setter.Value>
                     </Setter>
                     <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
