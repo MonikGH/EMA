@@ -159,6 +159,7 @@ namespace EMA
                     this.toolTipActivos.Remove(tt); // Elimina el ToolTip de la colección
                 }
             }
+            lblNombreFestival.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FF2A1C78"));
         }
 
 
@@ -791,6 +792,7 @@ namespace EMA
                         // Asignar los nombres de los artistas al ListBox
                         lstBoxArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).OrderBy(nombre => nombre).ToList();// Ordena alfabéticamente.ToList();
                         cmBoxEscenario.ItemsSource = edicionSeleccionada.Escenarios.Where(esc => !string.IsNullOrEmpty(esc.Nombre)).Select(es => es.Nombre).ToList();
+                        cmBoxEscArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).OrderBy(nombre => nombre).ToList();
                     }
                     else
                     {
@@ -981,18 +983,16 @@ namespace EMA
             }
             else
             {
-                if (string.IsNullOrWhiteSpace(txtNombre.Text) || txtNombre.Text.Length < 2)
+                if (txtNombre.Text.Length < 2)
                 {
-
                     sinErrores = false;
-
-                    // Crear el ToolTip solo si no se ha creado antes o si es necesario actualizarlo
-
-
                     txtNombre.ToolTip = this.createToolTip("⚠ El nombre debe tener al menos 2 caracteres.", txtNombre);
-                    // Cambiar el borde del TextBox a rojo para destacar el error
-                    txtNombre.BorderBrush = Brushes.Red;
-
+                    return sinErrores;
+                }
+                if (tieneNumeros(txtNombre.Text))
+                {
+                    sinErrores = false;
+                    txtNombre.ToolTip = this.createToolTip("⚠ El nombre no puede contener números.", txtNombre);
                 }
             }
             return sinErrores;
@@ -1176,6 +1176,7 @@ namespace EMA
                     edicion.Grupos.Remove(artista);
                     lstBoxArtistas.ItemsSource = null;
                     lstBoxArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).OrderBy(nombre => nombre).ToList();
+                    cmBoxEscArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).OrderBy(nombre => nombre).ToList();
                     LimpiarArtista();
 
                     MessageBox.Show("Artista eliminado correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -1745,6 +1746,7 @@ namespace EMA
                         var festival = festivales.FirstOrDefault(f => f.Nombre.Equals(FestivalLstB.SelectedItem.ToString()));
                         var edicionSeleccionada = festival.Ediciones.FirstOrDefault(ed => ed.Anio.Equals(EdicionLstB.SelectedItem.ToString()));
                         lstBoxArtistas.ItemsSource =edicionSeleccionada.Grupos.Select(g => g.Nombre).ToList();
+                        cmBoxEscArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(g => g.Nombre).ToList();
                         if (webOficialChanged)
                         {
                             webOficialChanged = false;
