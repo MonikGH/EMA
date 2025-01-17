@@ -34,6 +34,7 @@ namespace EMA
         public string ytLink { get; set; }
         public string igLink { get; set; }
         public string xLink { get; set; }
+        public string mapaLink { get; set; }
     }
 
     public class Artista

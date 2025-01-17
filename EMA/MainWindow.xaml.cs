@@ -23,6 +23,7 @@ using System.Security.Policy;
 using System.Linq.Expressions;
 using System.Windows.Controls.Primitives;
 using System.Windows.Threading;
+using System.Windows.Interop;
 
 namespace EMA
 {
@@ -164,7 +165,6 @@ namespace EMA
                     this.toolTipActivos.Remove(tt); // Elimina el ToolTip de la colección
                 }
             }
-            lblNombreFestival.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FF2A1C78"));
         }
 
 
@@ -339,6 +339,9 @@ namespace EMA
             txtBoxModWeb.Visibility = Visibility.Collapsed;
             txtBoxModMapa.Visibility = Visibility.Collapsed;
             btnModMapa.Visibility = Visibility.Collapsed;
+            btnAñadirArtista.Visibility = Visibility.Collapsed;
+            btnModificarArtista.Visibility = Visibility.Collapsed;
+            btnEliminarArtista.Visibility = Visibility.Collapsed;
             ToggleEditMode(false);
         } 
         private void ModoEscrituraBtn_Click(object sender, RoutedEventArgs e)
@@ -354,6 +357,9 @@ namespace EMA
             txtBoxModWeb.Visibility = Visibility.Visible;
             txtBoxModMapa.Visibility= Visibility.Visible;
             btnModMapa.Visibility = Visibility.Visible;
+            btnAñadirArtista.Visibility = Visibility.Visible;
+            btnEliminarArtista.Visibility = Visibility.Visible;
+            btnModificarArtista.Visibility = Visibility.Visible;
             txtBoxModRRSS.Text = "Pulse una red social para modificar el link";
             txtBoxModVideo.Text = "Introduzca una url y pulse el botón a la derecha para modificar";
             txtBoxModRRSSGrupos.Text = "Pulse una red social para modificar el link";
@@ -675,6 +681,7 @@ namespace EMA
                     ytLink = festival.Element("ytLink")?.Value,
                     igLink = festival.Element("igLink")?.Value,
                     xLink = festival.Element("xLink")?.Value,
+                    mapaLink = festival.Element("mapaLink")?.Value,
                     Ediciones = festival.Descendants("Edicion").Select(edicion => new Edicion
                     {
                         Anio = edicion.Element("Anio")?.Value,
@@ -800,6 +807,7 @@ namespace EMA
                     if (edicionSeleccionada.Grupos != null && edicionSeleccionada.Grupos.Count > 0)
                     {
                         // Asignar los nombres de los artistas al ListBox
+                        edicionSeleccionada.Escenarios.RemoveAll(es => string.IsNullOrWhiteSpace(es.Nombre));
                         lstBoxArtistas.ItemsSource = edicionSeleccionada.Grupos.Select(a => a.Nombre).OrderBy(nombre => nombre).ToList();// Ordena alfabéticamente.ToList();
                         cmBoxEscenario.ItemsSource = edicionSeleccionada.Escenarios.Where(esc => !string.IsNullOrEmpty(esc.Nombre)).Select(es => es.Nombre).ToList();
                     }
@@ -988,7 +996,6 @@ namespace EMA
                 // Crear el ToolTip solo si no se ha creado antes o si es necesario actualizarlo
 
                 txtNombre.ToolTip = this.createToolTip("⚠ El nombre es obligatorio.", txtNombre);
-                lblNombreFestival.Foreground = new SolidColorBrush(Colors.Red);
             }
             else
             {
@@ -1080,19 +1087,20 @@ namespace EMA
         {
             bool sinErrores = true;
 
-
-            if (ContieneSoloNumeros(txtBoxAforoEsc.Text))
+            if (!string.IsNullOrEmpty(txtBoxAforoEsc.Text))
             {
-                sinErrores = false;
-                txtBoxAforoEsc.ToolTip = createToolTip("⚠ El aforo son la cantidad de personas que admite dicho escenario.", txtBoxAforoEsc);
-            }
+                if (ContieneSoloNumeros(txtBoxAforoEsc.Text))
+                {
+                    sinErrores = false;
+                    txtBoxAforoEsc.ToolTip = createToolTip("⚠ El aforo es la cantidad de personas que admite dicho escenario.", txtBoxAforoEsc);
+                }
 
-            if (!tieneNumeros(txtBoxAforoEsc.Text))
-            {
-                sinErrores = false;
-                txtBoxAforoEsc.ToolTip = createToolTip("⚠ El aforo son la cantidad de personas que admite dicho escenario.", txtBoxAforoEsc);
+                if (!tieneNumeros(txtBoxAforoEsc.Text))
+                {
+                    sinErrores = false;
+                    txtBoxAforoEsc.ToolTip = createToolTip("⚠ El aforo es la cantidad de personas que admite dicho escenario.", txtBoxAforoEsc);
+                }
             }
-
 
             return sinErrores;
         }
@@ -1378,37 +1386,38 @@ namespace EMA
                 // Validar entrada del usuario
                 if (!ValidarEntradaEscenario())
                 {
-                    MessageBox.Show("Por favor, completa todos los campos antes de insertar.", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return;
-                }
-
-                string escenarioNombre = txtBoxNombreEsc.Text;
-                string anioEdicion = dpFechaInicio.SelectedDate?.Year.ToString();
-
-                if (EscenarioYaExiste(escenarioNombre))
-                {
-                    MessageBox.Show("Este escenario ya existe. Por favor, cambie el nombre o pulse modificar si quiere cambiarlo", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return;
+                    txtBoxNombreEsc.ToolTip = createToolTip("El nombre s obligatorio", txtBoxNombreEsc);
                 }
                 else
                 {
-                    if (ControlErroresEscenario())
+                    string escenarioNombre = txtBoxNombreEsc.Text;
+                    string anioEdicion = dpFechaInicio.SelectedDate?.Year.ToString();
+
+                    if (EscenarioYaExiste(escenarioNombre))
                     {
-                        CrearNuevoEscenario(FestivalLstB.SelectedItem.ToString(), EdicionLstB.SelectedItem.ToString());
-
-                        lstBoxEscenarios.ItemsSource = edicionSeleccionada != null
-                            ? edicionSeleccionada.Escenarios
-                                .Where(esc => !string.IsNullOrEmpty(esc.Nombre)) // Aseguramos que solo se seleccionen escenarios válidos
-                                .Select(esc => esc.Nombre) // Seleccionamos el nombre de cada escenario
-                                .OrderBy(nombre => nombre) // Ordena los escenarios alfabéticamente
-                                .Distinct() // Eliminamos posibles duplicados
-                                .ToList()
-                            : new List<string>(); // Si no hay edición seleccionada, el ListBox estará vacío.
-
-                        MessageBox.Show("Escenario añadido correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+                        MessageBox.Show("Este escenario ya existe. Por favor, cambie el nombre o pulse modificar si quiere cambiarlo", "Advertencia", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
                     }
+                    else
+                    {
+                        if (ControlErroresEscenario())
+                        {
+                            Escenario escenario = CrearNuevoEscenario(FestivalLstB.SelectedItem.ToString(), EdicionLstB.SelectedItem.ToString());
 
+                            lstBoxEscenarios.ItemsSource = edicionSeleccionada != null
+                                ? edicionSeleccionada.Escenarios
+                                    .Where(esc => !string.IsNullOrEmpty(esc.Nombre)) // Aseguramos que solo se seleccionen escenarios válidos
+                                    .Select(esc => esc.Nombre) // Seleccionamos el nombre de cada escenario
+                                    .OrderBy(nombre => nombre) // Ordena los escenarios alfabéticamente
+                                    .Distinct() // Eliminamos posibles duplicados
+                                    .ToList()
+                                : new List<string>(); // Si no hay edición seleccionada, el ListBox estará vacío.
+                            MessageBox.Show("Escenario añadido correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+                        }
+
+                    }
                 }
+                
             }
             catch (Exception ex)
             {
@@ -1416,11 +1425,12 @@ namespace EMA
             }
         }
 
-        private void CrearNuevoEscenario(string festival, string edicion)
+        private Escenario CrearNuevoEscenario(string festival, string edicion)
         {
+            Escenario esc = new Escenario();
             try
             {
-                Escenario esc = new Escenario();
+                
                 /* usuario.Nombre = string.IsNullOrWhiteSpace(txtNombre.Text) ? null : txtNombre.Text; Comentado por no ser necesario, ya que el nombre del escenario es siempre el
                 mismo, si tiene otro nombre, es porque será otro escenario*/
                 esc.Nombre = string.IsNullOrWhiteSpace(txtBoxNombreEsc.Text) ? null : txtBoxNombreEsc.Text;
@@ -1429,12 +1439,13 @@ namespace EMA
 
                 // Añadir escenario
                 festivales.FirstOrDefault(f => f.Nombre == festival)?.Ediciones.FirstOrDefault(e => e.Anio == edicion).Escenarios.Add(esc);
+                festivales.FirstOrDefault(f => f.Nombre == festival)?.Ediciones.FirstOrDefault(e => e.Anio == edicion).Escenarios.RemoveAll(es => string.IsNullOrWhiteSpace(es.Nombre));
             }
             catch
             {
 
             }
-
+            return esc;
         }
 
         private bool ValidarEntradaFestival()
@@ -1497,7 +1508,6 @@ namespace EMA
 
         private void CrearNuevoFestival()
         {
-            MessageBox.Show(txtNombre.Text);
             
             Festival nuevoFestival = new Festival();
 
@@ -1509,7 +1519,6 @@ namespace EMA
             };
 
             festivales.Add(nuevoFestival);
-            MessageBox.Show(nuevoFestival.Nombre);
 
             // Actualizar ListBox de festivales
             FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
@@ -1723,7 +1732,6 @@ namespace EMA
                         MessageBox.Show("El artista seleccionado no existe o no se ha seleccionado ninguno.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
-
                     if (ControlErroresGrupo())
                     {
                         // Modificar el artista
@@ -1761,6 +1769,7 @@ namespace EMA
                             hlWeb.NavigateUri = new Uri(webOficial);
                         }
                         txtBoxModWeb.Text = "Introduce una web y pulsa el botón a la derecha para modificarla";
+
                         MessageBox.Show("Información del artista modificada correctamente.", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
                 }
@@ -1850,7 +1859,12 @@ namespace EMA
                         // Modificar el escenario
                         escenari.Aforo = int.Parse(txtBoxAforoEsc.Text);
                         escenari.Ubicacion = txtBoxUbicaciónEsc.Text;
-
+                        if (mapaChanged)
+                        {
+                            mapaChanged = false;
+                            festivalSeleccionado.mapaLink = mapa;
+                            txtBoxModMapa.Text = "Introduzca una url y pulse el botón a la derecha para modificar";
+                        }
                         // Actualizar la lista de escenarios en la interfaz
                         lstBoxEscenarios.ItemsSource = null;
                         var festival = festivales.FirstOrDefault(f => f.Nombre.Equals(FestivalLstB.SelectedItem.ToString()));
@@ -2356,6 +2370,8 @@ namespace EMA
                         hlWeb.NavigateUri = new Uri(grupoSeleccionado.Web);
                     }
                     txtBoxModWeb.Text = "Introduce una web y pulsa el botón a la derecha para modificarla";
+                    edicionSeleccionada.Escenarios.RemoveAll(es => string.IsNullOrWhiteSpace(es.Nombre));
+                    cmBoxEscenario.ItemsSource = edicionSeleccionada.Escenarios.Select(es => es.Nombre).ToList();
                 }
                 else
                 {
@@ -2533,21 +2549,8 @@ namespace EMA
             }
 
             string nombreFestival = FestivalLstB.SelectedItem.ToString();
-
-            switch (nombreFestival)
-            {
-                case "Zodiak Festival":
-                    OpenUrl("https://www.google.com/maps/d/edit?mid=1oEqLAxB7PM3iUurUZ_ERXZC31Ar7FAA&usp=sharing");
-                    break;
-
-                case "Boombastic Festival":
-                    OpenUrl("https://www.google.com/maps/d/edit?mid=1yA9Pu0eZwtaTZgroz0uMdN6It5PrK7w&usp=sharing");
-                    break;
-
-                default:
-                    MessageBox.Show($"No se encontró un enlace para el festival seleccionado: {nombreFestival}", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    break;
-            }
+            Festival fes = festivales.FirstOrDefault(f => f.Nombre.Equals(nombreFestival));
+            OpenUrl(fes.mapaLink);
         }
         public bool IsEscrituraPulsado()
         {
@@ -2657,10 +2660,11 @@ namespace EMA
         private void cmBArtistas_SelectionChanged(object sender, SelectionChangedEventArgs e) // Combobox de los componentes(personas) de un grupo
         {
             var edicion = ObtenerEdicionSeleccionada();
-            string nombreGrupo = lstBoxArtistas.SelectedItem.ToString();
+            
 
-            if (cmBoxArtistas.SelectedItem != null)
+            if (cmBoxArtistas.SelectedItem != null && lstBoxArtistas.SelectedItem != null)
             {
+                string nombreGrupo = lstBoxArtistas.SelectedItem.ToString();
                 var nombreArtista = cmBoxArtistas.SelectedItem.ToString();
 
                 if (nombreGrupo != null)
@@ -2710,22 +2714,38 @@ namespace EMA
                         {
                             grupo.Artistas = new List<Artista>();
                         }
-
-                        Artista artista = new Artista();
-                        artista.ImagenRuta = null;
-                        artista.NombreReal = string.IsNullOrWhiteSpace(txtBoxNombreReal.Text) ? null : txtBoxNombreReal.Text;
-                        artista.Direccion = string.IsNullOrWhiteSpace(txtBoxDireccion.Text) ? null : txtBoxDireccion.Text;
-                        if (decimal.TryParse(txtBoxNumeroTelf.Text, out decimal numeroTelf))
+                        bool exists = false; 
+                        foreach (var item in cmBoxArtistas.Items)
                         {
-                            artista.NumeroTelf = numeroTelf;
+                            if (item.ToString() == txtBoxNombreReal.Text)
+                            {
+                                exists = true;
+                                break;
+                            }
                         }
-                        artista.Correo = string.IsNullOrWhiteSpace(txtBoxCorreo.Text) ? null : txtBoxCorreo.Text;
+                        if (!exists)
+                        {
+                            Artista artista = new Artista();
+                            artista.ImagenRuta = null;
+                            artista.NombreReal = string.IsNullOrWhiteSpace(txtBoxNombreReal.Text) ? null : txtBoxNombreReal.Text;
+                            artista.Direccion = string.IsNullOrWhiteSpace(txtBoxDireccion.Text) ? null : txtBoxDireccion.Text;
+                            if (decimal.TryParse(txtBoxNumeroTelf.Text, out decimal numeroTelf))
+                            {
+                                artista.NumeroTelf = numeroTelf;
+                            }
+                            artista.Correo = string.IsNullOrWhiteSpace(txtBoxCorreo.Text) ? null : txtBoxCorreo.Text;
 
-                        grupo.Artistas.Add(artista);
-                        cmBoxArtistas.ItemsSource = grupo.Artistas.Select(a => a.NombreReal).ToList();
-                        cmBoxArtistas.SelectedItem = artista.NombreReal;
-                        MessageBox.Show($"Artista añadido correctamente", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
-                        cmBoxArtistas.ItemsSource = (grupo.Artistas.Select(a => a.NombreReal).ToList()) ?? new List<string>();
+                            grupo.Artistas.Add(artista);
+                            cmBoxArtistas.ItemsSource = grupo.Artistas.Select(a => a.NombreReal).ToList();
+                            cmBoxArtistas.SelectedItem = artista.NombreReal;
+                            MessageBox.Show($"Artista añadido correctamente", "Éxito", MessageBoxButton.OK, MessageBoxImage.Information);
+                            cmBoxArtistas.ItemsSource = (grupo.Artistas.Select(a => a.NombreReal).ToList()) ?? new List<string>();
+                        }
+                        else
+                        {
+                            MessageBox.Show($"El artista ya existe", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
+
 
                     }
                     else
@@ -2994,14 +3014,30 @@ namespace EMA
         {
             if (edicionSeleccionada != null && lstBoxEscenarios.SelectedItem != null)
             {
-                webOficial = txtBoxModWeb.Text;
                 mapa = txtBoxModMapa.Text;
                 mapaChanged = true;
-                txtBoxModWeb.Text = "Correcto! Pulsa modificar para guardar los cambios";
+                txtBoxModMapa.Text = "Correcto! Pulsa modificar para guardar los cambios";
             }
             else
             {
-                MessageBox.Show("Selecciona un festival, una edición y un artista", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Selecciona un festival, una edición y un escenario", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        // Evento KeyDown para capturar atajos
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.M && (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
+            {
+                ModificarBtn_Click(null, null);
+            }
+            else if (e.Key == Key.I && (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
+            {
+                InsertarBtn_Click(null, null); // Simula clic en el botón 2
+            }
+            else if (e.Key == Key.E && (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
+            {
+                EliminarBtn_Click(null, null); // Simula clic en el botón 2
             }
         }
     }
