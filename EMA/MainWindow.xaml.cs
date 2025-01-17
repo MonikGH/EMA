@@ -143,7 +143,7 @@ namespace EMA
             // Configuración del temporizador
             _closePopupTimer = new DispatcherTimer
             {
-                Interval = TimeSpan.FromMilliseconds(4000) // Retraso antes de cerrar el Popup
+                Interval = TimeSpan.FromMilliseconds(1000) // Retraso antes de cerrar el Popup
             };
             _closePopupTimer.Tick += ClosePopupTimer_Tick;
         }
@@ -970,18 +970,30 @@ namespace EMA
             bool sinErrores = true;
 
             // Validar el campo txtNombre
-            if (string.IsNullOrWhiteSpace(txtNombre.Text) || txtNombre.Text.Length < 2)
+            if (string.IsNullOrWhiteSpace(txtNombre.Text))
             {
 
                 sinErrores = false;
-
                 // Crear el ToolTip solo si no se ha creado antes o si es necesario actualizarlo
 
+                txtNombre.ToolTip = this.createToolTip("⚠ El nombre es obligatorio.", txtNombre);
+                lblNombreFestival.Foreground = new SolidColorBrush(Colors.Red);
+            }
+            else
+            {
+                if (string.IsNullOrWhiteSpace(txtNombre.Text) || txtNombre.Text.Length < 2)
+                {
 
-                txtNombre.ToolTip = this.createToolTip("⚠ El nombre debe tener al menos 2 caracteres.", txtNombre);
-                // Cambiar el borde del TextBox a rojo para destacar el error
-                txtNombre.BorderBrush = Brushes.Red;
+                    sinErrores = false;
 
+                    // Crear el ToolTip solo si no se ha creado antes o si es necesario actualizarlo
+
+
+                    txtNombre.ToolTip = this.createToolTip("⚠ El nombre debe tener al menos 2 caracteres.", txtNombre);
+                    // Cambiar el borde del TextBox a rojo para destacar el error
+                    txtNombre.BorderBrush = Brushes.Red;
+
+                }
             }
             return sinErrores;
         }

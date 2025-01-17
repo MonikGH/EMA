@@ -319,7 +319,7 @@
                                 </Button.Style>
                             </Button>
 
-                            <Label Content="Nombre:" FontSize="12" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            <Label x:Name="lblNombreFestival" Content="* Nombre:" FontSize="12" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             <TextBox x:Name="txtNombre" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center">
                             </TextBox>
 
