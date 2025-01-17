@@ -174,6 +174,40 @@
                         <Button.Effect>
                             <DropShadowEffect/>
                         </Button.Effect>
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <ImageBrush ImageSource="/ImagesIconosUsuario/img_iconoayuda.png" />
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="RenderTransform">
+                                            <Setter.Value>
+                                                <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Opacity" Value="0.8"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
                     </Button>
                     <!-- Botón de YouTube -->
                     <Button x:Name="btnYoutubeD" MinWidth="32"  Margin="0,5,90,0" VerticalAlignment="Top" Grid.Column="2" Grid.Row="0" HorizontalAlignment="Right" MinHeight="32" Click="btnYoutube_Click" ToolTip="Enlace a YouTube" Height="27" RenderTransformOrigin="0.5,0.5" Width="30">
@@ -352,6 +386,43 @@
                                 <Button.Background>
                                     <ImageBrush ImageSource="/ImagesIconosUsuario/pen-to-square-solid.png"/>
                                 </Button.Background>
+                                <Button.Effect>
+                                    <DropShadowEffect/>
+                                </Button.Effect>
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <ImageBrush ImageSource="/ImagesIconosUsuario/img_iconoayuda.png" />
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                                        <Setter Property="RenderTransform">
+                                            <Setter.Value>
+                                                <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Setter Property="Opacity" Value="0.8"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
                             </Button>
                             <TextBox x:Name="txtBoxModVideo"  Visibility="Collapsed" Grid.Row="5" Grid.Column="1" Height="25" BorderBrush="Black" BorderThickness="2" VerticalAlignment="Center" HorizontalAlignment="Left" Width="500" Margin="150,10,0,0"></TextBox>
                         </Grid>
@@ -533,6 +604,40 @@
                             <Button.Effect>
                                 <DropShadowEffect/>
                             </Button.Effect>
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="Background">
+                                        <Setter.Value>
+                                            <ImageBrush ImageSource="/ImagesIconosUsuario/img_iconoayuda.png" />
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                                    <Setter Property="RenderTransform">
+                                        <Setter.Value>
+                                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="RenderTransform">
+                                                <Setter.Value>
+                                                    <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Setter Property="Opacity" Value="0.8"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
                         </Button>
                         <!-- Botón de YouTube -->
                         <Button x:Name="btnYoutubeA" MinWidth="32" MinHeight="32" ToolTip="Enlace a Youtube" Click="btnYoutubeGrupo_Click">
@@ -722,6 +827,43 @@
                                         <Button.Background>
                                             <ImageBrush ImageSource="/ImagesIconosUsuario/pen-to-square-solid.png"/>
                                         </Button.Background>
+                                        <Button.Effect>
+                                            <DropShadowEffect/>
+                                        </Button.Effect>
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="{TemplateBinding Background}">
+                                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Setter Property="Background">
+                                                    <Setter.Value>
+                                                        <ImageBrush ImageSource="/ImagesIconosUsuario/img_iconoayuda.png" />
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                                                <Setter Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="RenderTransform">
+                                                            <Setter.Value>
+                                                                <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                        <Setter Property="Opacity" Value="0.8"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
                                     </Button>
                                     <Label Grid.Row="5" Grid.Column="0" FontSize="12" Content="Caché:" Foreground="#FF2A1C78" VerticalAlignment="Center" HorizontalAlignment="Right"/>
                                     <TextBox Grid.Row="5" Grid.Column="1" x:Name="txtBoxCache" FontSize="12" Margin="5,5,103,5"/>
@@ -959,7 +1101,50 @@
 
                     <!-- StackPanel de Botones Sociales -->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="10" MinWidth="33">
+                        <TextBox x:Name="txtBoxModMapa" HorizontalAlignment="Right" VerticalAlignment="Top" Height="25" Margin="0,10,20,0" Width="400" BorderBrush="Black" BorderThickness="2"></TextBox>
 
+                        <Button x:Name="btnModMapa" ToolTip="Guardar Link" Height="30" Margin="0,0,35,0"  Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Click="btnModMapa_Click" BorderBrush="Transparent" RenderTransformOrigin="0.5,0.5" Width="25">
+                            <Button.Background>
+                                <ImageBrush ImageSource="/ImagesIconosUsuario/save.png"/>
+                            </Button.Background>
+                            <Button.Effect>
+                                <DropShadowEffect/>
+                            </Button.Effect>
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="Background">
+                                        <Setter.Value>
+                                            <ImageBrush ImageSource="/ImagesIconosUsuario/img_iconoayuda.png" />
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                                    <Setter Property="RenderTransform">
+                                        <Setter.Value>
+                                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="RenderTransform">
+                                                <Setter.Value>
+                                                    <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Setter Property="Opacity" Value="0.8"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
                         <!-- Botón de MyMaps -->
                         <Button x:Name="btnMyMaps" MinWidth="32" MinHeight="32" Margin="4,0,0,0" Click="btnMyMaps_Click">
                             <Button.Effect>
@@ -1048,7 +1233,7 @@
                                 <Label Grid.Row="1" Grid.Column="0" Content="Aforo Máximo:" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#FF2A1C78" FontSize="12"/>
                                 <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtBoxAforoEsc" Margin="5" HorizontalAlignment="Stretch"/>
 
-                                    <Label Grid.Row="2" Grid.Column="0" Content="Ubicación:" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#FF2A1C78" FontSize="12"/>
+                                <Label Grid.Row="2" Grid.Column="0" Content="Ubicación:" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#FF2A1C78" FontSize="12"/>
                                 <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtBoxUbicaciónEsc" Margin="5" HorizontalAlignment="Stretch"/>
                             </Grid>
                         </GroupBox>
@@ -1211,8 +1396,11 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </StackPanel>
-        <Button x:Name="btnAboutUs" Grid.Column="1" Width="80" Height="80" HorizontalAlignment="Right"
-                Grid.Row="2" VerticalAlignment="Top" Margin="0,30,55,0" BorderBrush="{x:Null}" Click="btnAboutUs_Click">
+        <Button x:Name="btnAboutUs" Grid.Column="1" Width="38" Height="29" HorizontalAlignment="Right"
+                Grid.Row="2" VerticalAlignment="Top" Margin="0,100,30,0" BorderBrush="{x:Null}" Click="btnAboutUs_Click">
+            <Button.Background>
+                <ImageBrush ImageSource="/ImagesIconosUsuario/circle-info-solid.png"/>
+            </Button.Background>
 
             <Button.Style>
                 <Style TargetType="Button">

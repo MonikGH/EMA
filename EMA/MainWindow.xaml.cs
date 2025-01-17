@@ -67,6 +67,9 @@ namespace EMA
         string webOficial = "";
         bool webOficialChanged = false;
 
+        string mapa = "";
+        bool mapaChanged = false;
+
 
         // Variables para manejar el arrastre del carrusel de escenarios
         private bool _isDragging = false;
@@ -334,6 +337,8 @@ namespace EMA
             btnRRSSGrupos.Visibility = Visibility.Collapsed;
             btnModWeb.Visibility = Visibility.Collapsed;
             txtBoxModWeb.Visibility = Visibility.Collapsed;
+            txtBoxModMapa.Visibility = Visibility.Collapsed;
+            btnModMapa.Visibility = Visibility.Collapsed;
             ToggleEditMode(false);
         } 
         private void ModoEscrituraBtn_Click(object sender, RoutedEventArgs e)
@@ -347,10 +352,13 @@ namespace EMA
             btnRRSSGrupos.Visibility = Visibility.Visible;
             btnModWeb.Visibility = Visibility.Visible;
             txtBoxModWeb.Visibility = Visibility.Visible;
+            txtBoxModMapa.Visibility= Visibility.Visible;
+            btnModMapa.Visibility = Visibility.Visible;
             txtBoxModRRSS.Text = "Pulse una red social para modificar el link";
             txtBoxModVideo.Text = "Introduzca una url y pulse el botón a la derecha para modificar";
             txtBoxModRRSSGrupos.Text = "Pulse una red social para modificar el link";
             txtBoxModWeb.Text = "Introduzca una url y pulse el botón a la derecha para modificar";
+            txtBoxModMapa.Text = "Introduzca una url y pulse el botón a la derecha para modificar";
             ToggleEditMode(true);
         }
 
@@ -733,7 +741,7 @@ namespace EMA
             {
                 string nombreFestival = FestivalLstB.SelectedItem.ToString();
                 var festivalSeleccionado = festivales.FirstOrDefault(f => f.Nombre == nombreFestival);
-
+                txtNombre.Text = FestivalLstB.SelectedItem.ToString();
                 if (festivalSeleccionado != null)
                 {
                     // Llenar el ListBox de ediciones con los años
@@ -1287,25 +1295,22 @@ namespace EMA
         {
             try
             {
-                // Validar entrada del usuario
-                if (!ValidarEntradaFestival())
+                if (ControlErroresFestival())
                 {
-                    txtNombre.ToolTip = createToolTip("⚠ Este campo es obligatorio", txtNombre);
-                    return;
-                }
+                    string festivalNombre = txtNombre.Text;
+                    string anioEdicion = dpFechaInicio.SelectedDate?.Year.ToString();
 
-                string festivalNombre = txtNombre.Text;
-                string anioEdicion = dpFechaInicio.SelectedDate?.Year.ToString();
+                    if (FestivalYaExiste(festivalNombre) && anioEdicion != null)
+                    {
+                        // Añadir nueva edición si el festival ya existe
+                        AgregarEdicionAFestival(festivalNombre, anioEdicion);
+                    }
+                    else
+                    {
+                        CrearNuevoFestival();
+                    }
+                }
                 
-                if (FestivalYaExiste(festivalNombre) && anioEdicion != null)
-                {
-                    // Añadir nueva edición si el festival ya existe
-                    AgregarEdicionAFestival(festivalNombre, anioEdicion);
-                }
-                else
-                {
-                    CrearNuevoFestival();
-                }
             }
             catch (Exception ex)
             {
@@ -1640,31 +1645,34 @@ namespace EMA
                     MessageBox.Show("El festival seleccionado no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
-
-                // Verificar si también se seleccionó una edición
-                if (EdicionLstB.SelectedItem != null)
+                if (ControlErroresFestival())
                 {
-                    string anioEdicion = EdicionLstB.SelectedItem.ToString();
-
-                    if (festivalSeleccionado.Ediciones.FirstOrDefault(e => e.Anio == anioEdicion) == null)
+                    // Verificar si también se seleccionó una edición
+                    if (EdicionLstB.SelectedItem != null)
                     {
-                        MessageBox.Show("La edición seleccionada no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                        return;
-                    }
+                        string anioEdicion = EdicionLstB.SelectedItem.ToString();
 
-                    // Modificar la edición
-                    ModificarEdicion(festivalSeleccionado, festivalSeleccionado.Ediciones.FirstOrDefault(e => e.Anio == anioEdicion));
-                    EdicionLstB.ItemsSource = festivalSeleccionado.Ediciones.Select(e => e.Anio).ToList();
-                }
-                else
-                {
-                    if (ControlErroresFestival())
+                        if (festivalSeleccionado.Ediciones.FirstOrDefault(e => e.Anio == anioEdicion) == null)
+                        {
+                            MessageBox.Show("La edición seleccionada no existe.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            return;
+                        }
+
+                        // Modificar la edición
+                        ModificarEdicion(festivalSeleccionado, festivalSeleccionado.Ediciones.FirstOrDefault(e => e.Anio == anioEdicion));
+                        EdicionLstB.ItemsSource = festivalSeleccionado.Ediciones.Select(e => e.Anio).ToList();
+                    }
+                    else
                     {
-                        // Modificar solo la información del festival
-                        ModificarFestival(festivalSeleccionado);
-                        FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
+                        if (ControlErroresFestival())
+                        {
+                            // Modificar solo la información del festival
+                            ModificarFestival(festivalSeleccionado);
+                            FestivalLstB.ItemsSource = festivales.Select(f => f.Nombre).ToList();
+                        }
                     }
                 }
+                
             }
             catch (Exception ex)
             {
@@ -2973,6 +2981,21 @@ namespace EMA
                 {
                     MessageBox.Show($"Selecciona un festival y una edición", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
+            }
+        }
+
+        private void btnModMapa_Click(object sender, RoutedEventArgs e)
+        {
+            if (edicionSeleccionada != null && lstBoxEscenarios.SelectedItem != null)
+            {
+                webOficial = txtBoxModWeb.Text;
+                mapa = txtBoxModMapa.Text;
+                mapaChanged = true;
+                txtBoxModWeb.Text = "Correcto! Pulsa modificar para guardar los cambios";
+            }
+            else
+            {
+                MessageBox.Show("Selecciona un festival, una edición y un artista", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }
