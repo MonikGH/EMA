@@ -73,13 +73,6 @@ git clone https://github.com/MonikGH/EMA.git
 1. Abre `EMA.sln` en Visual Studio.
 2. Compila y ejecuta con **F5**.
 
-## 👥 Equipo
-
-| Nombre | Contacto |
-|---|---|
-| **Mónica Novillo González** | [@MonikGH](https://github.com/MonikGH) |
-| **Alberto Lillo García** | |
-| **Elouan Rabaud Coca** | |
 
 ---
 
