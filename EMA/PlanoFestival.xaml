@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EMA"
+        Loaded="Window_Loaded"
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen"
         ResizeMode="CanMinimize"
@@ -13,15 +14,16 @@
         <Image Name="MainImage" 
                Width="1100" Height="650" Margin="5,-40,0,0" 
                HorizontalAlignment="Center" VerticalAlignment="Center" 
-               Source="/ImagesPuntosInteres/ImagesPlano/img_Plano_Ciudad_Deportiva_Tomelloso (Zodiak Festival).png" 
                Stretch="Fill"
                AllowDrop="True" 
                Drop="MainImage_Drop"/>
 
+
+
         <!-- StackPanel con imágenes secundarias -->
-        <StackPanel Name="ImageStackPanel" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Height="110" MinWidth="150">
+        <StackPanel x:Name="ImageStackPanel" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Height="110" MinWidth="150">
             <Image Height="50" Width="50" Source="/ImagesPuntosInteres/ImagesPlano/icono_Baños.png" 
-                   MouseMove="Image_MouseMove"/>
+                   MouseMove="Image_MouseMove" Margin="5"/>
             <Image Height="50" Width="50" Source="/ImagesPuntosInteres/ImagesPlano/icono_CargaBatería.png" 
                    MouseMove="Image_MouseMove"/>
             <Image Height="50" Width="50" Source="/ImagesPuntosInteres/ImagesPlano/icono_EntradaRecinto.png" 
@@ -38,7 +40,10 @@
                    MouseMove="Image_MouseMove"/>
             <Image Height="50" Width="50" Source="/ImagesPuntosInteres/ImagesPlano/icono_SalidaRecinto.png" 
                    MouseMove="Image_MouseMove"/>
+            <Image Height="50" Width="50" Source="/ImagesPuntosInteres/ImagesPlano/icono_Copas.png" 
+                   MouseMove="Image_MouseMove"/>
         </StackPanel>
+        <Label Content="Elimina elementos del plano haciendo click sobre estos." FontFamily="Arial Black" FontSize="16" Margin="20" HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
 
 

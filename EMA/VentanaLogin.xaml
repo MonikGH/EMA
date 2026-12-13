@@ -8,14 +8,21 @@
         WindowStartupLocation="CenterScreen"
         ResizeMode="CanMinimize"
         KeyDown="Window_KeyDown"
-        Title="Login" Height="444" Width="486" Icon="/ImagesIconosUsuario/icono_EMA.png">
+        Title="Login" Height="490" Width="486" Icon="/ImagesIconosUsuario/icono_EMA.png">
 
     <Grid>
+        <Grid.Background>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="#FF9580BE" Offset="1"/>
+                <GradientStop Color="#FFFEFEFE" Offset="0.897"/>
+            </LinearGradientBrush>
+        </Grid.Background>
         <!-- Definiciones proporcionales de filas -->
         <Grid.RowDefinitions>
-            <RowDefinition Height="1*" />
-            <RowDefinition Height="3*" />
-            <RowDefinition Height="2*" />
+            <RowDefinition Height="39*" />
+            <RowDefinition Height="37*"/>
+            <RowDefinition Height="289*" />
+            <RowDefinition Height="109*" />
         </Grid.RowDefinitions>
 
         <!-- Definiciones proporcionales de columnas -->
@@ -26,14 +33,51 @@
         </Grid.ColumnDefinitions>
 
         <!-- Logo en la parte superior -->
-        <Image Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" 
-       Source="/ImagesIconosUsuario/img_logomarca.png"  Margin="55,20,10,-50"/>
+        <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Top" Height="145" Width="200" Margin="0,-5,0,0" Grid.RowSpan="3">
+            <!-- Texto principal "EMA" -->
+
+            <!-- Subtítulo "Bienvenido..." -->
+            <!-- Texto principal "EMA" -->
+
+            <!-- Subtítulo "Bienvenido..." -->
+            <!-- Texto principal "EMA" -->
+
+            <!-- Subtítulo "Bienvenido..." -->
+            <!-- Texto principal "EMA" -->
+
+            <!-- Subtítulo "Bienvenido..." -->
+            <!-- Texto principal "EMA" -->
+            <TextBlock Text="EMA"
+               FontFamily="Segoe UI Black"
+               FontSize="78"
+               Foreground="#FF2A1C78"
+               Width="184">
+                <TextBlock.Effect>
+                    <DropShadowEffect Color="DarkGray" BlurRadius="15" ShadowDepth="5" Opacity="0.8" />
+                </TextBlock.Effect>
+            </TextBlock>
+
+            <!-- Subtítulo "Bienvenido..." -->
+            <TextBlock Text="Bienvenido..."
+               FontFamily="Segoe UI Light"
+               FontSize="20"
+               Foreground="Gray"
+               HorizontalAlignment="Center"
+               Margin="0,5,0,0">
+                <TextBlock.Effect>
+                    <DropShadowEffect Color="LightGray" BlurRadius="10" ShadowDepth="2" Opacity="0.6" />
+                </TextBlock.Effect>
+            </TextBlock>
+        </StackPanel>
 
         <!-- Botones de ayuda a la izquierda -->
-        <StackPanel Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Right" Height="135" Width="115" Margin="0,0,0,15">
             <!-- Botón Correo Electrónico -->
             <Button x:Name="btnCorreoElectronico" Width="40" Height="40" BorderBrush="{x:Null}"
-            Click="btnCorreoElectronico_Click" Margin="75, 50, 0, 10">
+            Click="btnCorreoElectronico_Click" HorizontalAlignment="Right" Margin="0, 25, 0, 0">
+                <Button.Effect>
+                    <DropShadowEffect/>
+                </Button.Effect>
                 <Button.Style>
                     <Style TargetType="Button">
                         <Setter Property="Template">
@@ -72,7 +116,10 @@
 
             <!-- Botón Contraseña -->
             <Button x:Name="btnContraseña" Width="40" Height="40" BorderBrush="{x:Null}"
-            Click="btnContraseña_Click" Margin="75, 15, 0, -20">
+            Click="btnContraseña_Click" Margin="75, 30, 0, -20">
+                <Button.Effect>
+                    <DropShadowEffect/>
+                </Button.Effect>
                 <Button.Style>
                     <Style TargetType="Button">
                         <Setter Property="Template">
@@ -111,24 +158,27 @@
         </StackPanel>
 
         <!-- Formulario en el centro -->
-        <Grid Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="0,50,0,0">
+        <Grid Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
             <Label Content="Correo Electrónico" FontFamily="Arial Black" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="25,0,0,0" />
-            <TextBox x:Name="txtBoxCorreo" Grid.Row="1" VerticalAlignment="Center" TextWrapping="Wrap" Margin="30,0,-30,20" PreviewKeyDown="txtBoxCorreo_PreviewKeyDown"/>
+            <TextBox x:Name="txtBoxCorreo" Grid.Row="1" VerticalAlignment="Top" TextWrapping="Wrap" Margin="30,5,0,20" PreviewKeyDown="txtBoxCorreo_PreviewKeyDown" FontSize="16"/>
 
 
-            <Label Grid.Row="2" Content="Contraseña" FontFamily="Arial Black" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="24,10,0,10"/>
-            <TextBox x:Name="txtBoxContrasenia" Grid.Row="3" VerticalAlignment="Center" TextWrapping="Wrap" Margin="30,0,-30,0" PreviewKeyDown="txtBoxContrasenia_PreviewKeyDown"/>
-             
+            <Label Grid.Row="2" Content="Contraseña" FontFamily="Arial Black" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16" Margin="25,0,0,0"/>
+            <TextBox x:Name="txtBoxContrasenia" Grid.Row="3" VerticalAlignment="Center" TextWrapping="Wrap" Margin="30,5,0,20" PreviewKeyDown="txtBoxContrasenia_PreviewKeyDown" FontSize="16"/>
+
             <Button x:Name="btnVisualizacionContraseña" HorizontalAlignment="Right"
-                    Width="20" Height="20" VerticalAlignment="Bottom" BorderBrush="{x:Null}"
-                    Margin="0,0,-69,-2" Grid.Row="3" Click="btnVisualizacionContraseña_Click" >
+                    Width="20" Height="20" VerticalAlignment="Top" BorderBrush="{x:Null}"
+                    Margin="0,33,-25,0" Grid.Row="2" Click="btnVisualizacionContraseña_Click" RenderTransformOrigin="0.245,0.602" Grid.RowSpan="2" >
+                <Button.Effect>
+                    <DropShadowEffect/>
+                </Button.Effect>
                 <Button.Style>
                     <Style TargetType="Button">
                         <Setter Property="Template">
@@ -164,14 +214,15 @@
                     </Style>
                 </Button.Style>
             </Button>
-            <Label x:Name="lblCorreoError" Content="El correo electrónico no es correcto"  Margin="27,18,0,43" 
+            
+            <Label x:Name="lblCorreoError" Content="⚠ El correo electrónico no es correcto" Margin="0,30,0,0" 
             Grid.Row="1" FontFamily="Arial Black" 
             Visibility="Collapsed"
             Foreground="Red" 
             FontSize="10" Grid.RowSpan="2"/>
 
-            <Label x:Name="lblCredencialesError" Grid.Column="1" Content="Credenciales Incorrectas" 
-            Margin="27,18,0,43" Grid.Row="1"
+            <Label x:Name="lblCredencialesError" Content="⚠ Credenciales Incorrectas" 
+            Margin="0,30,0,0" Grid.Row="3"
             Visibility="Collapsed"
             FontFamily="Arial Black"
             Foreground="Red" 
@@ -180,10 +231,84 @@
         </Grid>
 
         <!-- Botón de iniciar sesión -->
-        <Button x:Name="btnIniciarSesion" Content="Iniciar Sesión" FontFamily="Arial Black" 
-        Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Top"
-        Width="200" Height="50" Margin="54,43,0,0" Click="btnIniciarSesion_Click" Grid.ColumnSpan="2" />
+        <Button x:Name="btnIniciarSesion" 
+        Content="Iniciar Sesión" 
+        FontFamily="Arial Black" 
+        Grid.Row="3" 
+        Grid.Column="1" 
+        HorizontalAlignment="Center" 
+        VerticalAlignment="Top"
+        Width="200" 
+        Height="50" 
+        Click="btnIniciarSesion_Click">
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+            <Button.Style>
+                <Style TargetType="Button">
+                    <!-- Plantilla personalizada -->
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Content="{TemplateBinding Content}"></ContentPresenter>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
 
+                    <!-- Propiedades iniciales -->
+                    <Setter Property="Background" Value="#FF2A1C78"/>
+                    <!-- Azul oscuro -->
+                    <Setter Property="BorderBrush" Value="#FF1A6ED8"/>
+                    <!-- Azul claro -->
+                    <Setter Property="BorderThickness" Value="2"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="FontSize" Value="16"/>
+                    <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                        </Setter.Value>
+                    </Setter>
 
+                    <!-- Triggers para animaciones -->
+                    <Style.Triggers>
+                        <!-- Efecto de hover (iluminar y agrandar) -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#FF1A6ED8"/>
+                            <!-- Azul más claro -->
+                            <Setter Property="BorderBrush" Value="#FF2A1C78"/>
+                            <!-- Invertir colores -->
+                            <Setter Property="Foreground" Value="LightGray"/>
+                            <!-- Texto más claro -->
+                            <Setter Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="1.1" ScaleY="1.1"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+
+                        <!-- Efecto de presionado (reducir tamaño) -->
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Background" Value="#FF174785"/>
+                            <!-- Azul más oscuro -->
+                            <Setter Property="Foreground" Value="White"/>
+                            <!-- Texto blanco -->
+                            <Setter Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
     </Grid>
 </Window>

@@ -5,44 +5,95 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EMA"
         mc:Ignorable="d"
-            Height="260" Width="480" Icon="/ImagesIconosUsuario/img_logomarca.png">
-    <Grid>
-        <Label x:Name="lblCorreo" Content="CORREO ELECTRÓNICO" HorizontalAlignment="Center" Margin="0,25,50,0" VerticalAlignment="Top" FontFamily="Comic Sans MS" FontSize="24"/>
-        <Label x:Name="lblMensajeCorreo" 
-       Margin="-10" 
-       HorizontalAlignment="Center" 
-       VerticalAlignment="Center" 
-       Width="300" 
-       Height="Auto" 
-       FontFamily="Comic Sans MS" 
-       FontSize="16" 
-       HorizontalContentAlignment="Center" 
-       VerticalContentAlignment="Center">
-            <TextBlock Text="Introduzca el correo electrónico con el que se registró en la aplicación" 
-               TextWrapping="Wrap" 
-               TextAlignment="Center"/>
-        </Label>
-        <Border Margin="10" CornerRadius="5">
-            <Border.Effect>
-                <DropShadowEffect Color="DarkGray" 
-                      BlurRadius="20" 
-                      ShadowDepth="10" 
-                      Opacity="0.7" />
-            </Border.Effect>
+        Height="260" Width="480" Icon="/ImagesIconosUsuario/icono_EMA.png">
 
-            <Button x:Name="btnVolverCorreo" Content="VOLVER" HorizontalAlignment="Center" 
-        VerticalAlignment="Bottom" Height="35" Margin="25" Width="96" 
-        FontFamily="Comic Sans MS" FontSize="16"
-        Click="Button_Click"/>
-        </Border>
-        <Border Margin="10" CornerRadius="5">
+    <Window.Resources>
+        <!-- Definir el estilo RoundedButtonStyle -->
+        <Style x:Key="RoundedButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="Black" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="Foreground" Value="Black" />
+            <Setter Property="FontFamily" Value="Comic Sans MS" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                <GradientStop Color="White" Offset="0.897"/>
+                <GradientStop Color="#FF9580BE" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+        <!-- Etiqueta de encabezado -->
+        <Label x:Name="lblCorreo" 
+               Content="CORREO ELECTRÓNICO" 
+               HorizontalAlignment="Center" 
+               Margin="0,27,0,0" 
+               VerticalAlignment="Top" 
+               FontFamily="Arial Black" 
+               FontSize="24" />
+
+        <!-- Mensaje con información -->
+        <Label x:Name="lblMensajeCorreo" 
+               Margin="0,-20,0,0" 
+               HorizontalAlignment="Center" 
+               VerticalAlignment="Center" 
+               Width="300" 
+               FontFamily="Arial Black" 
+               FontSize="16" 
+               HorizontalContentAlignment="Center" 
+               VerticalContentAlignment="Center">
+            <TextBlock 
+                       TextWrapping="Wrap" 
+                       TextAlignment="Center"><Run Text="Introduzca el correo electrónico con el que se registró en la aplicación"/><Run Language="es-es" Text="."/></TextBlock>
+        </Label>
+
+        <!-- Botón Volver -->
+        <Button x:Name="btnVolverCorreo" 
+                Content="Volver" 
+                HorizontalAlignment="Center" 
+                VerticalAlignment="Bottom" 
+                Height="35" 
+                Margin="25" 
+                Width="96" 
+                Style="{StaticResource RoundedButtonStyle}"
+                FontFamily="Arial Black"
+                Click="Button_Click" 
+                Foreground="White" 
+                Background="#FF2A1C78" 
+                BorderBrush="#FF2A1C78" 
+                BorderThickness="3" >
+            <Button.Effect>
+                <DropShadowEffect/>
+            </Button.Effect>
+        </Button>
+
+        <!-- Imagen con sombra -->
+        <Border Margin="10" CornerRadius="5" HorizontalAlignment="Right" VerticalAlignment="Top">
             <Border.Effect>
                 <DropShadowEffect Color="DarkGray" 
-                      BlurRadius="20" 
-                      ShadowDepth="10" 
-                      Opacity="0.7" />
+                                  BlurRadius="20" 
+                                  ShadowDepth="10" 
+                                  Opacity="0.7" />
             </Border.Effect>
-            <Image Source="/ImagesIconosUsuario/img_iconoengranaje.png" Margin = "0,0,19,0" Width ="55" Height="55" HorizontalAlignment="Right" VerticalAlignment="Top" RenderTransformOrigin="0.476,0.303"/>
+            <Image Source="/ImagesIconosUsuario/img_iconoengranaje.png" 
+                   Width="55" 
+                   Height="55" 
+                   RenderTransformOrigin="0.476,0.303" />
         </Border>
     </Grid>
 </Window>

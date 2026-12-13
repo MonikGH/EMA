@@ -20,8 +20,9 @@ namespace EMA
         public decimal PrecioNormal { get; set; }
         public string VideoPromocional { get; set; }
         public List<string> Galeria { get; set; }
+        public List<string> ImgEscP { get; set; }
         public List<string> Patrocinadores { get; set; }
-        public List<Artista> Artistas { get; set; }
+        public List<Grupo> Grupos { get; set; }
         public List<Escenario> Escenarios { get; set; }
     }
 
@@ -30,9 +31,22 @@ namespace EMA
         public string Nombre { get; set; }
         public string Ubicacion { get; set; }
         public List<Edicion> Ediciones { get; set; }
+        public string ytLink { get; set; }
+        public string igLink { get; set; }
+        public string xLink { get; set; }
+        public string mapaLink { get; set; }
     }
 
     public class Artista
+    {
+        public string ImagenRuta { get; set; }
+        public string NombreReal { get; set; }
+        public string Direccion { get; set; }
+        public decimal NumeroTelf { get; set; }
+        public string Correo { get; set; }
+    }
+
+    public class Grupo
     {
         public string Nombre { get; set; }
         public string Genero { get; set; }
@@ -43,23 +57,34 @@ namespace EMA
         public DateTime Dia { get; set; }
         public string Hora { get; set; }
         public string Estado { get; set; }
-        public string ImagenRuta { get; set; }
-        public string NombreReal { get; set; }
-        public string Direccion { get; set; }
-        public decimal NumeroTelf { get; set; }
-        public string Correo { get; set; }
         public string Alojamiento { get; set; }
-        public List<string> Peticiones { get; set; }
+        public string Peticiones { get; set; }
+        public List<Artista> Artistas { get; set; }
+        public string ytLink { get; set; }
+        public string igLink { get; set; }
+        public string xLink { get; set; }
+        public string Web {  get; set; }
     }
-
+   
     public class Escenario
     {
         public string Nombre { get; set; }
-        public string Aforo { get; set; }
+        public int Aforo { get; set; }
         public string Ubicacion { get; set; }
-        public string ArtistaGrupo { get; set; }
-        public string Día { get; set; }
+        public string Grupo { get; set; }
+        public DateTime Dia { get; set; }
         public string Hora { get; set; }
     }
+
+    [Serializable]
+    public class SavedImage // Clase que sirve para guardar las posiciones de las imagenes(elementos) en el canvas de los planos de los festivales.
+    {
+        public string Source { get; set; }
+        public double X { get; set; }
+        public double Y { get; set; }
+    }
+
+
+
 }
 

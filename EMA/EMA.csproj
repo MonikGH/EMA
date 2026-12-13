@@ -59,6 +59,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="About.xaml.cs">
+      <DependentUpon>About.xaml</DependentUpon>
+    </Compile>
     <Compile Include="AvisoEliminacion.xaml.cs">
       <DependentUpon>AvisoEliminacion.xaml</DependentUpon>
     </Compile>
@@ -74,15 +77,16 @@
     <Compile Include="PlanoFestival.xaml.cs">
       <DependentUpon>PlanoFestival.xaml</DependentUpon>
     </Compile>
-    <Compile Include="PruebaCarrusel.xaml.cs">
-      <DependentUpon>PruebaCarrusel.xaml</DependentUpon>
-    </Compile>
     <Compile Include="VentanaLogin.xaml.cs">
       <DependentUpon>VentanaLogin.xaml</DependentUpon>
     </Compile>
     <Compile Include="VentanaUsuario.xaml.cs">
       <DependentUpon>VentanaUsuario.xaml</DependentUpon>
     </Compile>
+    <Page Include="About.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="AvisoEliminacion.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -113,10 +117,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="PlanoFestival.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="PruebaCarrusel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -151,6 +151,7 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <None Include="savedImages.bin" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -171,6 +172,10 @@
     <Resource Include="ImagesIconosUsuario\icono_EMA.png" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="ImagesPuntosInteres\Plano_Boombastic.png" />
+    <Resource Include="ImagesPuntosInteres\ImagesPlano\img_Plano_Recinto_La_Morgal %28Boombastic Festival%29.png" />
+    <Resource Include="ImagesPuntosInteres\Plano_OriginalZodiak.png" />
+    <Resource Include="ImagesPuntosInteres\ImagesPlano\icono_Copas.png" />
     <Resource Include="ImagesPuntosInteres\ImagesPlano\img_Plano_Ciudad_Deportiva_Tomelloso %28Zodiak Festival%29.png" />
     <Resource Include="ImagesPuntosInteres\img_MapaPlanoPuntosdeInterés.png" />
     <Resource Include="ImagesPuntosInteres\ImagesPlano\icono_Baños.png" />
@@ -192,16 +197,46 @@
     <Resource Include="ImagesPatrocinadores\patrocinador1.png" />
     <Resource Include="ImagesIconosUsuario\boton_siguiente.png" />
     <Resource Include="ImagesIconosUsuario\boton_anterior.png" />
-    <Resource Include="ImagesIconosUsuario\img_logomarca.png" />
     <Resource Include="ImagesIconosUsuario\img_iconoengranaje.png" />
     <Resource Include="ImagesIconosUsuario\img_iconoayuda.png" />
     <Resource Include="ImagesIconosUsuario\calendar-icon.jpg" />
     <Resource Include="ImagesIconosUsuario\FotoPerfilMonica.jpeg" />
-    <Resource Include="ImagesArtistas\NatosYWaor.jpg" />
     <Resource Include="ImagesIconosUsuario\icono_MYMAPS.png" />
     <Resource Include="ImagesIconosUsuario\icono_folder.png" />
     <Resource Include="ImagesIconosUsuario\icono_visualizacion.png" />
     <Resource Include="ImagesArtistas\Zetazen.jpg" />
+    <Resource Include="ImagesArtistas\Waor.jpg" />
+    <Resource Include="ImagesArtistas\Natos.jpg" />
+    <Resource Include="ImagesArtistas\MykeTowers.jpg" />
+    <Resource Include="ImagesArtistas\BadBunny.jpg" />
+    <Resource Include="ImagesArtistas\Duki.jpg" />
+    <Resource Include="ImagesArtistas\ElAlfa.jpg" />
+    <Resource Include="ImagesArtistas\images.jpeg" />
+    <Resource Include="ImagesArtistas\Jhayco.jpg" />
+    <Resource Include="ImagesArtistas\JuanchoMarques.jpg" />
+    <Resource Include="ImagesArtistas\Judeline.jpg" />
+    <Resource Include="ImagesArtistas\KiddKeo.jpg" />
+    <Resource Include="ImagesArtistas\MiloJ.jpg" />
+    <Resource Include="ImagesArtistas\NickiNicole.jpg" />
+    <Resource Include="ImagesArtistas\PauloLondra.jpg" />
+    <Resource Include="ImagesArtistas\Quevedo.jpg" />
+    <Resource Include="ImagesArtistas\RauwAlejandro.jpg" />
+    <Resource Include="ImagesArtistas\RecycledJ.jpg" />
+    <Resource Include="ImagesArtistas\Rosalia.jpg" />
+    <Resource Include="ImagesArtistas\saiko.jpg" />
+    <Resource Include="ImagesArtistas\XinaMora.jpg" />
+    <Resource Include="ImagesArtistas\YanBlock.jpg" />
+    <Resource Include="ImagesArtistas\YoungMiko.jpg" />
+    <Resource Include="ImagesArtistas\YSYA.jpg" />
+    <Resource Include="ImagesArtistas\LolaIndigo.jpg" />
+    <Resource Include="ImagesArtistas\Trueno.jpg" />
+    <Resource Include="ImagesCarteles\cartel_boombastic.png" />
+    <Resource Include="ImagesIconosUsuario\save.png" />
+    <Resource Include="ImagesIconosUsuario\pen-to-square-solid.png" />
+    <Resource Include="ImagesIconosUsuario\FotoPerfilAlberto.png" />
+    <Resource Include="ImagesIconosUsuario\FotoPerfilElouan.png" />
+    <Resource Include="ImagesIconosUsuario\circle-info-solid.png" />
+    <Resource Include="ImagesIconosUsuario\icono_About_Us.png" />
     <Content Include="ImagesPatrocinadores\patrocinador2.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

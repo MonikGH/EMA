@@ -36,7 +36,7 @@ namespace EMA
         {
             if (sender is Button boton)
             {
-                boton.Background = new SolidColorBrush(Colors.Thistle);
+                boton.Background = new SolidColorBrush(Colors.LightSteelBlue); // Cambio color al botón
             }
         }
 
@@ -45,7 +45,7 @@ namespace EMA
             if (sender is Button boton)
             {
                 // Establecer el background al color definido en el recurso "Degradado"
-                boton.Background = (Brush)FindResource("Degradado");
+                boton.Background = (Brush)FindResource("Degradado"); // Cambio color al botón
             }
         }
 
@@ -53,7 +53,7 @@ namespace EMA
         {
             if (sender is Button boton)
             {
-                boton.Background = new SolidColorBrush(Colors.Thistle);
+                boton.Background = new SolidColorBrush(Colors.LightSteelBlue); // Cambio color al botón
             }
         }
 
@@ -62,7 +62,7 @@ namespace EMA
             if (sender is Button boton)
             {
                 // Establecer el background al color definido
-                boton.Background = new SolidColorBrush(Colors.Purple);
+                boton.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FF2A1C78")); // Cambio color al botón
             }
         }
 

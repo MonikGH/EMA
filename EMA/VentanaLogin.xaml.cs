@@ -85,7 +85,7 @@ namespace EMA
             string email = this.txtBoxCorreo.Text;
             return String.Equals(email, "monica.novillo@alu.uclm.es") ||
                    String.Equals(email, "elouan.rabaud@alu.uclm.es") ||
-                   String.Equals(email, "alberto.lillo@alu.uclm.es") ||
+                   String.Equals(email, "alberto.lillo1@alu.uclm.es") ||
                    String.Equals(email, "test");
         }
 

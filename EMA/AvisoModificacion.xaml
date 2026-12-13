@@ -12,7 +12,7 @@
         Title="AvisoModificacion" 
         Height="200" 
         Width="388" 
-        Icon="/ImagesIconosUsuario/img_logomarca.png">
+        Icon="/ImagesIconosUsuario/icono_EMA.png">
 
     <!-- Recursos compartidos -->
     <Window.Resources>
@@ -46,7 +46,7 @@
 
     <Border CornerRadius="52" BorderThickness="8" BorderBrush="Black">
 
-        <Border CornerRadius="35" BorderThickness="20" BorderBrush="{StaticResource Degradado}">
+        <Border CornerRadius="35" BorderThickness="20" BorderBrush="{StaticResource Degradado}" Background="White">
 
             <Grid Background="{StaticResource Degradado}">
                 <Grid.ColumnDefinitions>
@@ -81,17 +81,23 @@
 
                 <!-- Botones en la parte inferior -->
 
-                <Button x:Name="btnCancelarAvisoModi" Content="Cancelar" Width="158" Height="32" HorizontalAlignment="Left" Margin="10,0,0,0"
-                    Grid.Row="1" VerticalAlignment="Center"
-                    Foreground="Purple" FontFamily="Arial Black" FontSize="16" BorderBrush="Purple"
+                <Button x:Name="btnCancelarAvisoModi" Content="Cancelar" Width="158" Height="32" HorizontalAlignment="Left" Margin="5,107,0,0" VerticalAlignment="Top"
+                    Foreground="#FF2A1C78" FontFamily="Arial Black" FontSize="16" BorderBrush="#FF2A1C78"
                     BorderThickness="3" Click="btnCancelarAvisoModi_Click" Style="{StaticResource RoundedButtonStyle}"
-                    MouseEnter="btnCancelarAvisoModi_MouseEnter" MouseLeave="btnCancelarAvisoModi_MouseLeave" />
+                    MouseEnter="btnCancelarAvisoModi_MouseEnter" MouseLeave="btnCancelarAvisoModi_MouseLeave" Grid.RowSpan="2" >
+                    <Button.Effect>
+                        <DropShadowEffect/>
+                    </Button.Effect>
+                </Button>
 
-                <Button x:Name="btnAvisoModi" Content="Modificar" Width="158" Height="32" HorizontalAlignment="Left" Margin="168,0,0,0"
-                    Grid.Row="1" VerticalAlignment="Center"
-                    Foreground="White" FontFamily="Arial Black" Background="Purple"
-                    FontSize="16" BorderBrush="Purple" BorderThickness="3" 
-                    Style="{StaticResource RoundedButtonStyle}" MouseEnter="btnAvisoModi_MouseEnter" MouseLeave="btnAvisoModi_MouseLeave" Click="btnAvisoModi_Click" />
+                <Button x:Name="btnAvisoModi" Content="Modificar" Width="158" Height="32" HorizontalAlignment="Left" Margin="168,107,0,0" VerticalAlignment="Top"
+                    Foreground="White" FontFamily="Arial Black" Background="#FF2A1C78"
+                    FontSize="16" BorderBrush="#FF2A1C78" BorderThickness="3" 
+                    Style="{StaticResource RoundedButtonStyle}" MouseEnter="btnAvisoModi_MouseEnter" MouseLeave="btnAvisoModi_MouseLeave" Click="btnAvisoModi_Click" Grid.RowSpan="2" >
+                    <Button.Effect>
+                        <DropShadowEffect/>
+                    </Button.Effect>
+                </Button>
             </Grid>
         </Border>
     </Border>
